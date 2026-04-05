@@ -28,8 +28,7 @@ st.set_page_config(
     page_title="NanoGPT", layout="wide", initial_sidebar_state="expanded"
 )
 
-# Force CPU device
-device = "cpu"
+device = "cuda" if torch.cuda.is_available() else "cpu"
 
 from bigram import (
     BigramLanguageModel,
@@ -446,7 +445,7 @@ with tab1:
         .properties(width="container", height=400)
     )
 
-    st.altair_chart(chart_for_example, use_container_width=True)
+    st.altair_chart(chart_for_example, width="stretch")
 
     # Add a description
     st.caption(
@@ -575,7 +574,7 @@ with tab1:
     # Combine the charts
     final_chart = chart_for_training_records + val_line
 
-    st.altair_chart(final_chart, use_container_width=True)
+    st.altair_chart(final_chart, width="stretch")
 
     # Add a description
     st.caption(
@@ -1145,7 +1144,7 @@ with tab2:
         + bigram_with_self_attention_val_line
     )
 
-    st.altair_chart(bigram_with_self_attention_final_chart, use_container_width=True)
+    st.altair_chart(bigram_with_self_attention_final_chart, width="stretch")
 
     # Add a description
     st.caption(
@@ -1332,7 +1331,7 @@ with tab2:
     )
 
     st.altair_chart(
-        bigram_with_simple_multi_head_attention_final_chart, use_container_width=True
+        bigram_with_simple_multi_head_attention_final_chart, width="stretch"
     )
 
     # Add a description
@@ -1517,7 +1516,7 @@ with tab2:
 
     st.altair_chart(
         bigram_with_simple_multi_head_attention_and_feed_forward_final_chart,
-        use_container_width=True,
+        width="stretch",
     )
 
     # Add a description

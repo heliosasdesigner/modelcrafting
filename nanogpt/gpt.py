@@ -472,7 +472,7 @@ class BigramLanguageWithSimpleMultiHeadAttentionAndFeedForwardModel(nn.Module):
 
 
 def create_Bigram_with_Single_Head_Attention_model(
-    vocab_size, n_embd, block_size, device="cuda"
+    vocab_size, n_embd, block_size, device=device
 ):
     model = BigramLanguageWithSingleHeadAttentionModel(vocab_size, n_embd, block_size)
     model = model.to(device)
@@ -481,7 +481,7 @@ def create_Bigram_with_Single_Head_Attention_model(
 
 
 def create_Bigram_with_Simple_Multi_Head_Attention_model(
-    vocab_size, n_embd, block_size, n_head, device="cuda"
+    vocab_size, n_embd, block_size, n_head, device=device
 ):
     model = BigramLanguageWithSimpleMultiHeadAttentionModel(
         vocab_size, n_embd, block_size, n_head
@@ -492,7 +492,7 @@ def create_Bigram_with_Simple_Multi_Head_Attention_model(
 
 
 def create_Bigram_with_Simple_Multi_Head_Attention_And_Feed_Forward_model(
-    vocab_size, n_embd, block_size, n_head, device="cuda"
+    vocab_size, n_embd, block_size, n_head, device=device
 ):
     model = BigramLanguageWithSimpleMultiHeadAttentionAndFeedForwardModel(
         vocab_size, n_embd, block_size, n_head
@@ -574,7 +574,7 @@ class GPTLanguageModel(nn.Module):
         return idx
 
 
-def create_gpt_model(vocab_size, device="cuda"):
+def create_gpt_model(vocab_size, device=device):
     model = GPTLanguageModel(vocab_size)
     model = model.to(device)
     params = sum(p.numel() for p in model.parameters())

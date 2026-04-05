@@ -16,26 +16,32 @@ The project follows a progressive learning path:
 
 ### Prerequisites
 
-- Python 3.x
-- PyTorch
+- Python 3.10+
 - CUDA (optional, for GPU acceleration)
 
 ### Installation
 
-1. **Create a virtual environment:**
+1. **Create a conda environment:**
    ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   conda create -n modelcrafting python=3.10 -y
+   conda activate modelcrafting
    ```
 
 2. **Install dependencies:**
    ```bash
-   pip install torch
+   pip install torch streamlit pandas altair numpy
    ```
 
 3. **Prepare the dataset:**
    - Place your training text file in the `data` directory
    - The current implementation uses `tiny_shakespeare.txt`
+
+### Running the Streamlit App
+
+```bash
+cd nanogpt
+streamlit run main.py
+```
 
 ## 📚 Implementation Details
 

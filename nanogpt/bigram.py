@@ -2,8 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-# Force CPU device
-device = "cpu"
+device = "cuda" if torch.cuda.is_available() else "cpu"
 
 batch_size = 32  # How many independent sequences will we process in parallel?
 block_size = 8  # What is the maximum context length for predictions?
@@ -16,7 +15,7 @@ n_embd = 32  # Number of embedding dimension
 # ------------------------------------------------------------
 
 # Import the data
-with open("data/tiny_shakespeare.txt", "r", encoding="utf-8") as file:
+with open("./data/tiny_shakespeare.txt", "r", encoding="utf-8") as file:
     text = file.read()
 
 
@@ -132,7 +131,7 @@ class BigramLanguageModel(nn.Module):
         return idx
 
 
-def create_Bigram_model(device="cuda"):
+def create_Bigram_model(device=device):
     model = BigramLanguageModel()
     model = model.to(device)
     return model

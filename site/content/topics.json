@@ -1,0 +1,774 @@
+{
+  "generatedAt": "2026-05-04T17:04:50.849132",
+  "totalTopics": 43,
+  "coreCount": 18,
+  "exploreCount": 25,
+  "coreCategories": [
+    "Data",
+    "Attention",
+    "Architecture",
+    "Training",
+    "Reference"
+  ],
+  "exploreCategories": [
+    "Design Choices",
+    "Stable Training",
+    "Long & Cheap Context",
+    "Scale Capacity",
+    "Better Generation",
+    "Fast Inference",
+    "Adapt to Tasks",
+    "Beyond Attention",
+    "Beyond Text"
+  ],
+  "exploreQuestions": {
+    "Design Choices": "What are the fundamental architecture decisions?",
+    "Stable Training": "How do we stop training from blowing up?",
+    "Long & Cheap Context": "How do we handle more tokens affordably?",
+    "Scale Capacity": "How do models get bigger without linear cost?",
+    "Better Generation": "How do we make output quality better?",
+    "Fast Inference": "How do we make generation faster?",
+    "Adapt to Tasks": "How do we specialize a model cheaply?",
+    "Beyond Attention": "Can we move past quadratic attention?",
+    "Beyond Text": "How do transformers handle other modalities?"
+  },
+  "learningOrder": [
+    "Transformer Families",
+    "Scaling Laws & Chinchilla",
+    "RoPE & ALiBi",
+    "Pre-LN & RMSNorm",
+    "SwiGLU & GLU Variants",
+    "DeepNorm & DeepNet",
+    "FlashAttention",
+    "KV Cache",
+    "Multi-Query & Grouped-Query Attention",
+    "Mixture of Experts (MoE)",
+    "RAG",
+    "Instruction Tuning & RLHF",
+    "DPO",
+    "LoRA & QLoRA",
+    "Mamba & State-Space Models"
+  ],
+  "topics": [
+    {
+      "id": "01---data-preparation-tokenization",
+      "title": "01 - Data Preparation & Tokenization",
+      "category": "Data",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 1,
+      "summary": "The project uses Tiny Shakespeare, a concatenation of all of Shakespeare's works into a single text file.",
+      "prereqs": [],
+      "order": 1
+    },
+    {
+      "id": "02---batching-data-loading",
+      "title": "02 - Batching & Data Loading",
+      "category": "Data",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 2,
+      "summary": "Block size is the maximum number of tokens the model \"sees\" at once during training or inference.",
+      "prereqs": [],
+      "order": 2
+    },
+    {
+      "id": "06---the-math-behind-self-attention",
+      "title": "06 - The Math Behind Self-Attention",
+      "category": "Attention",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 6,
+      "summary": "We want each token's representation to be a weighted combination of preceding tokens (including itself). This is the core idea behind attention — tokens \"communicate\" by aggregating information from their context.",
+      "prereqs": [],
+      "order": 6
+    },
+    {
+      "id": "07---self-attention-mechanism",
+      "title": "07 - Self-Attention Mechanism",
+      "category": "Attention",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 7,
+      "summary": "In 06 - The Math Behind Self-Attention, we showed that uniform averaging of past tokens can be done via matrix multiplication. Self-attention replaces uniform weights with learned, data-dependent weights.",
+      "prereqs": [],
+      "order": 7
+    },
+    {
+      "id": "08---multi-head-attention",
+      "title": "08 - Multi-Head Attention",
+      "category": "Attention",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 8,
+      "summary": "A single attention head learns one set of Q/K/V projections, which means it can only capture one type of relationship between tokens. Language has many simultaneous relationship types:",
+      "prereqs": [],
+      "order": 8
+    },
+    {
+      "id": "14---attention-score-functions",
+      "title": "14 - Attention Score Functions",
+      "category": "Attention",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 14,
+      "summary": "The attention mechanism follows a universal pipeline:",
+      "prereqs": [],
+      "order": 14
+    },
+    {
+      "id": "09---feed-forward-networks",
+      "title": "09 - Feed-Forward Networks",
+      "category": "Architecture",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 9,
+      "summary": "Self-attention (07 - Self-Attention Mechanism) is powerful but has a fundamental limitation: it's essentially a weighted average — a linear operation over value vectors. Even with multiple heads (08 - Multi-Head Attention), the output is a linear combination of inputs.",
+      "prereqs": [],
+      "order": 9
+    },
+    {
+      "id": "10---residual-connections-layer-normalization",
+      "title": "10 - Residual Connections & Layer Normalization",
+      "category": "Architecture",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 10,
+      "summary": "Stages 1-4 build a single-layer model: one attention pass, one FFN pass. But the full GPT (12 - Full GPT Architecture) stacks 6, 12, or even 96 layers.",
+      "prereqs": [],
+      "order": 10
+    },
+    {
+      "id": "11---the-transformer-block",
+      "title": "11 - The Transformer Block",
+      "category": "Architecture",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 11,
+      "summary": "A Transformer block is the fundamental repeating unit of a Transformer. It combines all the components from the previous notes into a single, self-contained module:",
+      "prereqs": [],
+      "order": 11
+    },
+    {
+      "id": "12---full-gpt-architecture",
+      "title": "12 - Full GPT Architecture",
+      "category": "Architecture",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 12,
+      "summary": "Stage 5 assembles everything into the full GPT architecture:",
+      "prereqs": [],
+      "order": 12
+    },
+    {
+      "id": "13---positional-encoding",
+      "title": "13 - Positional Encoding",
+      "category": "Architecture",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 13,
+      "summary": "Self-attention (06 - The Math Behind Self-Attention) treats its input as an unordered set of vectors. It has no inherent notion of sequence order.",
+      "prereqs": [],
+      "order": 13
+    },
+    {
+      "id": "15---encoder-vs-decoder-architectures",
+      "title": "15 - Encoder vs Decoder Architectures",
+      "category": "Architecture",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 15,
+      "summary": "The original \"Attention is All You Need\" paper introduced an encoder-decoder architecture. Since then, the community has found that using only the encoder or only the decoder works better for specific task families.",
+      "prereqs": [],
+      "order": 15
+    },
+    {
+      "id": "03---logits-loss-text-generation",
+      "title": "03 - Logits, Loss & Text Generation",
+      "category": "Training",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 3,
+      "summary": "Logits are the raw, unnormalized scores output by the model before any activation function is applied. The name comes from \"log-odds\" in statistics.",
+      "prereqs": [],
+      "order": 3
+    },
+    {
+      "id": "04---training-loop-optimization",
+      "title": "04 - Training Loop & Optimization",
+      "category": "Training",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 4,
+      "summary": "The training loop is the core algorithm that teaches the model. Every step follows the same pattern: forward → loss → backward → update.",
+      "prereqs": [],
+      "order": 4
+    },
+    {
+      "id": "05---stage-1---bigram-language-model",
+      "title": "05 - Stage 1 - Bigram Language Model",
+      "category": "Training",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 5,
+      "summary": "A bigram language model predicts the next token based only on the current token. It has no memory of prior context — the prediction for token at position `t` depends solely on the token at position `t`, ignoring everything before it.",
+      "prereqs": [],
+      "order": 5
+    },
+    {
+      "id": "16---hyperparameter-reference",
+      "title": "16 - Hyperparameter Reference",
+      "category": "Reference",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 16,
+      "summary": "Kaplan et al. (2020) discovered that model performance follows predictable power laws:",
+      "prereqs": [],
+      "order": 16
+    },
+    {
+      "id": "17---pytorch-essentials-for-transformers",
+      "title": "17 - PyTorch Essentials for Transformers",
+      "category": "Reference",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 17,
+      "summary": "During training, randomly sets a fraction of elements to zero:",
+      "prereqs": [],
+      "order": 17
+    },
+    {
+      "id": "18---faq-common-pitfalls",
+      "title": "18 - FAQ & Common Pitfalls",
+      "category": "Reference",
+      "tier": "core",
+      "depth": "implemented",
+      "depthEmoji": "✅",
+      "noteNumber": 18,
+      "summary": "RuntimeError: Expected all tensors to be on the same device",
+      "prereqs": [],
+      "order": 18
+    },
+    {
+      "id": "modern-llm-recipe",
+      "title": "Modern LLM Recipe",
+      "category": "Design Choices",
+      "categoryQuestion": "What are the fundamental architecture decisions?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "The modern \"default strong open LLM\" is a decoder-only transformer with pre-norm RMSNorm, RoPE, SwiGLU FFN, FlashAttention kernels, GQA/MQA for KV-cache savings, instruction tuning, preference alignment, and sometimes MoE.",
+      "prereqs": [
+        "12 - Full GPT Architecture"
+      ],
+      "learningOrder": null,
+      "openQuestionsCount": 5,
+      "openQuestionsRemaining": 5
+    },
+    {
+      "id": "pretraining-objectives",
+      "title": "Pretraining Objectives",
+      "category": "Design Choices",
+      "categoryQuestion": "What are the fundamental architecture decisions?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "A model is defined by architecture + objective — changing what you ask it to learn (next-token, masked LM, span corruption, contrastive, multi-token) dramatically changes what intelligence you get.",
+      "prereqs": [
+        "04 - Training Loop & Optimization",
+        "03 - Logits, Loss & Text Generation"
+      ],
+      "learningOrder": null,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "transformer-families",
+      "title": "Transformer Families",
+      "category": "Design Choices",
+      "categoryQuestion": "What are the fundamental architecture decisions?",
+      "tier": "explore",
+      "depth": "concept",
+      "depthEmoji": "🟡",
+      "summary": "\"Transformer\" is not one architecture — it's three families (encoder-only like BERT, decoder-only like GPT, encoder-decoder like T5), each defined by its masking pattern and training objective.",
+      "prereqs": [
+        "07 - Self-Attention Mechanism",
+        "15 - Encoder vs Decoder Architectures"
+      ],
+      "learningOrder": 1,
+      "openQuestionsCount": 5,
+      "openQuestionsRemaining": 5
+    },
+    {
+      "id": "deepnorm-deepnet",
+      "title": "DeepNorm & DeepNet",
+      "category": "Stable Training",
+      "categoryQuestion": "How do we stop training from blowing up?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "DeepNet introduced residual-scaling strategies that stabilize transformers up to 1,000 layers, far beyond what standard pre-LN can handle.",
+      "prereqs": [
+        "12 - Full GPT Architecture",
+        "10 - Residual Connections & Layer Normalization"
+      ],
+      "learningOrder": 6,
+      "openQuestionsCount": 5,
+      "openQuestionsRemaining": 5
+    },
+    {
+      "id": "pre-ln-rmsnorm",
+      "title": "Pre-LN & RMSNorm",
+      "category": "Stable Training",
+      "categoryQuestion": "How do we stop training from blowing up?",
+      "tier": "explore",
+      "depth": "concept",
+      "depthEmoji": "🟡",
+      "summary": "Where you place LayerNorm matters (pre-norm trains easier than post-norm), and RMSNorm simplifies LayerNorm by removing mean-centering while keeping rescaling.",
+      "prereqs": [
+        "10 - Residual Connections & Layer Normalization"
+      ],
+      "learningOrder": 4,
+      "openQuestionsCount": 5,
+      "openQuestionsRemaining": 5
+    },
+    {
+      "id": "swiglu-glu-variants",
+      "title": "SwiGLU & GLU Variants",
+      "category": "Stable Training",
+      "categoryQuestion": "How do we stop training from blowing up?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "Replacing the plain ReLU/GELU activation in the FFN with a gated linear unit (GLU) variant — especially SwiGLU — consistently improves transformer quality.",
+      "prereqs": [
+        "09 - Feed-Forward Networks"
+      ],
+      "learningOrder": 5,
+      "openQuestionsCount": 5,
+      "openQuestionsRemaining": 5
+    },
+    {
+      "id": "flashattention",
+      "title": "FlashAttention",
+      "category": "Long & Cheap Context",
+      "categoryQuestion": "How do we handle more tokens affordably?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "FlashAttention computes exactly the same attention result but rearranges the computation to be IO-aware — minimizing expensive memory transfers between GPU HBM and SRAM.",
+      "prereqs": [
+        "07 - Self-Attention Mechanism",
+        "06 - The Math Behind Self-Attention"
+      ],
+      "learningOrder": 7,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "longformer-sparse-attention",
+      "title": "Longformer & Sparse Attention",
+      "category": "Long & Cheap Context",
+      "categoryQuestion": "How do we handle more tokens affordably?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "Longformer replaces full quadratic attention with local window attention plus selected global attention tokens, making long-document processing affordable.",
+      "prereqs": [
+        "07 - Self-Attention Mechanism",
+        "08 - Multi-Head Attention"
+      ],
+      "learningOrder": null,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "rope-alibi",
+      "title": "RoPE & ALiBi",
+      "category": "Long & Cheap Context",
+      "categoryQuestion": "How do we handle more tokens affordably?",
+      "tier": "explore",
+      "depth": "concept",
+      "depthEmoji": "🟡",
+      "summary": "RoPE rotates query/key vectors to encode relative position; ALiBi adds linear attention biases — both solve the extrapolation problem that learned absolute embeddings (which I implemented) cannot.",
+      "prereqs": [
+        "13 - Positional Encoding",
+        "07 - Self-Attention Mechanism"
+      ],
+      "learningOrder": 3,
+      "openQuestionsCount": 7,
+      "openQuestionsRemaining": 7
+    },
+    {
+      "id": "transformer-xl",
+      "title": "Transformer-XL",
+      "category": "Long & Cheap Context",
+      "categoryQuestion": "How do we handle more tokens affordably?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "Transformer-XL adds segment-level recurrence so the model can reuse hidden states from previous segments, breaking the fixed-length context limitation.",
+      "prereqs": [
+        "13 - Positional Encoding",
+        "02 - Batching & Data Loading"
+      ],
+      "learningOrder": null,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "mixture-of-experts-moe",
+      "title": "Mixture of Experts (MoE)",
+      "category": "Scale Capacity",
+      "categoryQuestion": "How do models get bigger without linear cost?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "Replace one big feed-forward network with multiple smaller \"expert\" networks and a router that picks which ones to use per token.",
+      "prereqs": [
+        "Scaling Laws & Chinchilla",
+        "09 - Feed-Forward Networks",
+        "11 - The Transformer Block"
+      ],
+      "learningOrder": 10,
+      "openQuestionsCount": 7,
+      "openQuestionsRemaining": 7
+    },
+    {
+      "id": "scaling-laws-chinchilla",
+      "title": "Scaling Laws & Chinchilla",
+      "category": "Scale Capacity",
+      "categoryQuestion": "How do models get bigger without linear cost?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "Loss follows predictable power-law relationships with model size, dataset size, and compute — and Chinchilla showed most large models were undertrained on data relative to their parameter count.",
+      "prereqs": [
+        "16 - Hyperparameter Reference",
+        "04 - Training Loop & Optimization"
+      ],
+      "learningOrder": 2,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "dpo",
+      "title": "DPO",
+      "category": "Better Generation",
+      "categoryQuestion": "How do we make output quality better?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "DPO aligns language models with human preferences by directly optimizing a preference-based loss function, eliminating the need for a separate reward model and RL training loop.",
+      "prereqs": [
+        "04 - Training Loop & Optimization"
+      ],
+      "learningOrder": 13,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "instruction-tuning-rlhf",
+      "title": "Instruction Tuning & RLHF",
+      "category": "Better Generation",
+      "categoryQuestion": "How do we make output quality better?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "A pretrained LM is not automatically a good assistant — instruction tuning teaches it to follow instructions, and RLHF (Reinforcement Learning from Human Feedback) aligns it with human preferences via a reward model.",
+      "prereqs": [
+        "04 - Training Loop & Optimization",
+        "03 - Logits, Loss & Text Generation"
+      ],
+      "learningOrder": 12,
+      "openQuestionsCount": 7,
+      "openQuestionsRemaining": 7
+    },
+    {
+      "id": "multi-token-prediction",
+      "title": "Multi-token Prediction",
+      "category": "Better Generation",
+      "categoryQuestion": "How do we make output quality better?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "Instead of training a model to predict only the next token, multi-token prediction trains it to predict multiple future tokens simultaneously, improving sample efficiency and sometimes inference speed.",
+      "prereqs": [
+        "12 - Full GPT Architecture",
+        "03 - Logits, Loss & Text Generation"
+      ],
+      "learningOrder": null,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "kv-cache",
+      "title": "KV Cache",
+      "category": "Fast Inference",
+      "categoryQuestion": "How do we make generation faster?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "During autoregressive generation, KV cache stores previously computed key and value tensors so they don't need to be recomputed for every new token — the fundamental optimization that makes generation viable.",
+      "prereqs": [
+        "07 - Self-Attention Mechanism",
+        "08 - Multi-Head Attention"
+      ],
+      "learningOrder": 8,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "multi-query-grouped-query-attention",
+      "title": "Multi-Query & Grouped-Query Attention",
+      "category": "Fast Inference",
+      "categoryQuestion": "How do we make generation faster?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "MQA shares one set of key/value heads across all query heads; GQA is the middle ground with fewer KV groups than query heads — both dramatically reduce KV cache size and memory bandwidth at inference.",
+      "prereqs": [
+        "07 - Self-Attention Mechanism",
+        "08 - Multi-Head Attention"
+      ],
+      "learningOrder": 9,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "multi-head-latent-attention-mla",
+      "title": "Multi-head Latent Attention (MLA)",
+      "category": "Fast Inference",
+      "categoryQuestion": "How do we make generation faster?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "MLA (from DeepSeek-V2) compresses the KV cache into a low-dimensional latent representation, achieving massive KV-cache savings while maintaining multi-head attention quality.",
+      "prereqs": [
+        "08 - Multi-Head Attention"
+      ],
+      "learningOrder": null,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "lora-qlora",
+      "title": "LoRA & QLoRA",
+      "category": "Adapt to Tasks",
+      "categoryQuestion": "How do we specialize a model cheaply?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "LoRA freezes all base model weights and inserts small low-rank trainable matrices into layers; QLoRA goes further by quantizing the frozen model to 4-bit, making fine-tuning of large models feasible on consumer hardware.",
+      "prereqs": [
+        "12 - Full GPT Architecture",
+        "04 - Training Loop & Optimization"
+      ],
+      "learningOrder": 14,
+      "openQuestionsCount": 7,
+      "openQuestionsRemaining": 7
+    },
+    {
+      "id": "rag",
+      "title": "RAG",
+      "category": "Adapt to Tasks",
+      "categoryQuestion": "How do we specialize a model cheaply?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "RAG combines a parametric language model with a non-parametric retriever/index so the model can fetch relevant passages at generation time instead of relying solely on what's encoded in its weights.",
+      "prereqs": [
+        "12 - Full GPT Architecture",
+        "03 - Logits, Loss & Text Generation"
+      ],
+      "learningOrder": 11,
+      "openQuestionsCount": 7,
+      "openQuestionsRemaining": 7
+    },
+    {
+      "id": "mamba-state-space-models",
+      "title": "Mamba & State-Space Models",
+      "category": "Beyond Attention",
+      "categoryQuestion": "Can we move past quadratic attention?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "Mamba replaces attention with selective state-space layers that process sequences in linear time, achieving strong long-sequence performance without the quadratic cost of attention.",
+      "prereqs": [],
+      "learningOrder": 15,
+      "openQuestionsCount": 7,
+      "openQuestionsRemaining": 7
+    },
+    {
+      "id": "titans-memory-modules",
+      "title": "Titans & Memory Modules",
+      "category": "Beyond Attention",
+      "categoryQuestion": "Can we move past quadratic attention?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "Titans proposes a learned long-term memory module that works alongside attention, addressing the limitation that attention is excellent short-term exact memory but expensive and bounded.",
+      "prereqs": [
+        "07 - Self-Attention Mechanism",
+        "12 - Full GPT Architecture"
+      ],
+      "learningOrder": null,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "clip",
+      "title": "CLIP",
+      "category": "Beyond Text",
+      "categoryQuestion": "How do transformers handle other modalities?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "CLIP learns shared vision-language representations by training an image encoder and a text encoder to match image-text pairs using contrastive loss, enabling powerful zero-shot visual classification.",
+      "prereqs": [
+        "12 - Full GPT Architecture",
+        "ViT (Vision Transformer)"
+      ],
+      "learningOrder": null,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "flamingo-llava",
+      "title": "Flamingo & LLaVA",
+      "category": "Beyond Text",
+      "categoryQuestion": "How do transformers handle other modalities?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "Flamingo and LLaVA connect pretrained vision encoders to language models for multimodal chat — Flamingo via cross-attention, LLaVA via simpler projection + instruction tuning.",
+      "prereqs": [
+        "CLIP",
+        "12 - Full GPT Architecture",
+        "ViT (Vision Transformer)"
+      ],
+      "learningOrder": null,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    },
+    {
+      "id": "vit-vision-transformer",
+      "title": "ViT (Vision Transformer)",
+      "category": "Beyond Text",
+      "categoryQuestion": "How do transformers handle other modalities?",
+      "tier": "explore",
+      "depth": "name-only",
+      "depthEmoji": "🔴",
+      "summary": "ViT treats image patches as tokens and feeds them into a standard transformer, showing that the same architecture used for language works for vision with minimal modification.",
+      "prereqs": [
+        "01 - Data Preparation & Tokenization",
+        "11 - The Transformer Block"
+      ],
+      "learningOrder": null,
+      "openQuestionsCount": 6,
+      "openQuestionsRemaining": 6
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2016",
+      "name": "LayerNorm",
+      "desc": "Normalization idea that became central to transformer training"
+    },
+    {
+      "year": "2017",
+      "name": "Transformer",
+      "desc": "Attention replaces recurrence for sequence modeling"
+    },
+    {
+      "year": "2018",
+      "name": "GPT-1, BERT",
+      "desc": "Generative pretraining vs bidirectional understanding"
+    },
+    {
+      "year": "2019",
+      "name": "Transformer-XL, T5",
+      "desc": "Longer context, unified text-to-text framing"
+    },
+    {
+      "year": "2020",
+      "name": "GPT-3, Scaling Laws, RAG",
+      "desc": "Scale + in-context learning + retrieval"
+    },
+    {
+      "year": "2021",
+      "name": "Switch Transformer, RoPE, ALiBi",
+      "desc": "Sparse scaling, better positions"
+    },
+    {
+      "year": "2022",
+      "name": "InstructGPT, Chinchilla, FlashAttention",
+      "desc": "Alignment, compute-optimal, fast kernels"
+    },
+    {
+      "year": "2023",
+      "name": "LLaMA, GQA, QLoRA, Mamba",
+      "desc": "Open LLM recipe, efficient adaptation, attention alternatives"
+    },
+    {
+      "year": "2024–25",
+      "name": "DeepSeekMoE, Mamba-2, Titans",
+      "desc": "Sparse specialization, KV-cache compression, memory modules"
+    }
+  ],
+  "architectureDiagram": "token ids (B, T)\n     │\n     ├──► Token Embedding    (vocab_size, n_embd)\n     ├──► Position Embedding (block_size, n_embd)\n     │\n     ▼\n     x = tok_emb + pos_emb\n     │\n     ▼\n┌──── Transformer Block (×N) ─────────────────────────────────┐\n│  x = x + MultiHeadAttention(LayerNorm(x))                   │\n│  x = x + FeedForward(LayerNorm(x))                          │\n└──────────────────────────────────────────────────────────────┘\n     │\n     ▼\n     Final LayerNorm → Linear Head → Logits → Softmax → Loss",
+  "modelStages": [
+    {
+      "stage": 1,
+      "name": "Bigram",
+      "params": "4,225",
+      "context": "1 token",
+      "components": "Embedding only"
+    },
+    {
+      "stage": 2,
+      "name": "+ Self-Attention",
+      "params": "~9K",
+      "context": "8 tokens",
+      "components": "+ Q/K/V + Pos Emb"
+    },
+    {
+      "stage": 3,
+      "name": "+ Multi-Head",
+      "params": "~9K",
+      "context": "8 tokens",
+      "components": "+ 4 parallel heads"
+    },
+    {
+      "stage": 4,
+      "name": "+ Feed-Forward",
+      "params": "~10K",
+      "context": "8 tokens",
+      "components": "+ MLP layer"
+    },
+    {
+      "stage": 5,
+      "name": "Full GPT",
+      "params": "~10.8M",
+      "context": "256 tokens",
+      "components": "6 blocks, 6 heads, dropout, LayerNorm"
+    }
+  ]
+}

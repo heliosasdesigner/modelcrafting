@@ -1,0 +1,81 @@
+{
+  "id": "flamingo-llava",
+  "title": "Flamingo & LLaVA",
+  "tier": "explore",
+  "category": "Beyond Text",
+  "categoryQuestion": "How do transformers handle other modalities?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "Flamingo and LLaVA connect pretrained vision encoders to language models for multimodal chat — Flamingo via cross-attention, LLaVA via simpler projection + instruction tuning.",
+  "prereqs": [
+    "CLIP",
+    "12 - Full GPT Architecture",
+    "ViT (Vision Transformer)"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Flamingo & LLaVA",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "\nFlamingo and LLaVA connect pretrained vision encoders to language models for multimodal chat — Flamingo via cross-attention, LLaVA via simpler projection + instruction tuning.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "\nThis is how ChatGPT/Claude can \"see\" images. Understanding these architectures shows how vision and language models are connected without training everything from scratch.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "\n- builds-on [[12 - Full GPT Architecture]] — both use a frozen or partially frozen LLM as the language backbone\n- builds-on [[CLIP]] — both use CLIP-style vision encoders to process images\n- builds-on [[ViT (Vision Transformer)]] — the vision encoder is typically a ViT\n- Flamingo: bridges pretrained vision and language with cross-attention layers, enabling few-shot multimodal learning with interleaved image/text\n- LLaVA: simpler approach — project vision encoder output into the LLM's embedding space via a linear/MLP projection, then instruction-tune\n- LLaVA popularized visual instruction tuning: train on (image, question, answer) data\n- Both keep the vision encoder and LLM mostly frozen — only train the connection layers\n- Not sure how cross-attention bridges vision and language in Flamingo\n- Not sure how much multimodal training data is needed\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "\n- [ ] How does Flamingo's cross-attention bridge between vision and language?\n- [ ] How does LLaVA's projection layer work? Just a linear layer?\n- [ ] How much multimodal training data is needed? What format?\n- [ ] Why did LLaVA's simpler approach become more popular than Flamingo's?\n- [ ] How do modern multimodal models (GPT-4V, Claude) differ from LLaVA?\n- [ ] Could I connect a ViT to my GPT model to make it multimodal?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "\n- Alayrac et al. 2022 — [Flamingo: a Visual Language Model for Few-Shot Learning](https://arxiv.org/abs/2204.14198)\n- Liu et al. 2023 — [Visual Instruction Tuning (LLaVA)](https://arxiv.org/abs/2304.08485)"
+    }
+  ],
+  "rawMarkdown": "# Flamingo & LLaVA\n\n## One sentence\n\nFlamingo and LLaVA connect pretrained vision encoders to language models for multimodal chat — Flamingo via cross-attention, LLaVA via simpler projection + instruction tuning.\n\n## Why I care\n\nThis is how ChatGPT/Claude can \"see\" images. Understanding these architectures shows how vision and language models are connected without training everything from scratch.\n\n## My current understanding\n\n- builds-on [[12 - Full GPT Architecture]] — both use a frozen or partially frozen LLM as the language backbone\n- builds-on [[CLIP]] — both use CLIP-style vision encoders to process images\n- builds-on [[ViT (Vision Transformer)]] — the vision encoder is typically a ViT\n- Flamingo: bridges pretrained vision and language with cross-attention layers, enabling few-shot multimodal learning with interleaved image/text\n- LLaVA: simpler approach — project vision encoder output into the LLM's embedding space via a linear/MLP projection, then instruction-tune\n- LLaVA popularized visual instruction tuning: train on (image, question, answer) data\n- Both keep the vision encoder and LLM mostly frozen — only train the connection layers\n- Not sure how cross-attention bridges vision and language in Flamingo\n- Not sure how much multimodal training data is needed\n\n## Open questions\n\n- [ ] How does Flamingo's cross-attention bridge between vision and language?\n- [ ] How does LLaVA's projection layer work? Just a linear layer?\n- [ ] How much multimodal training data is needed? What format?\n- [ ] Why did LLaVA's simpler approach become more popular than Flamingo's?\n- [ ] How do modern multimodal models (GPT-4V, Claude) differ from LLaVA?\n- [ ] Could I connect a ViT to my GPT model to make it multimodal?\n\n## Notes\n\n## Resources\n\n- Alayrac et al. 2022 — [Flamingo: a Visual Language Model for Few-Shot Learning](https://arxiv.org/abs/2204.14198)\n- Liu et al. 2023 — [Visual Instruction Tuning (LLaVA)](https://arxiv.org/abs/2304.08485)",
+  "processedMarkdown": "# Flamingo & LLaVA\n\n## One sentence\n\nFlamingo and LLaVA connect pretrained vision encoders to language models for multimodal chat — Flamingo via cross-attention, LLaVA via simpler projection + instruction tuning.\n\n## Why I care\n\nThis is how ChatGPT/Claude can \"see\" images. Understanding these architectures shows how vision and language models are connected without training everything from scratch.\n\n## My current understanding\n\n- builds-on <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a> — both use a frozen or partially frozen LLM as the language backbone\n- builds-on <a href=\"topic.html?id=clip\" class=\"wikilink\">CLIP</a> — both use CLIP-style vision encoders to process images\n- builds-on <a href=\"topic.html?id=vit-vision-transformer\" class=\"wikilink\">ViT (Vision Transformer)</a> — the vision encoder is typically a ViT\n- Flamingo: bridges pretrained vision and language with cross-attention layers, enabling few-shot multimodal learning with interleaved image/text\n- LLaVA: simpler approach — project vision encoder output into the LLM's embedding space via a linear/MLP projection, then instruction-tune\n- LLaVA popularized visual instruction tuning: train on (image, question, answer) data\n- Both keep the vision encoder and LLM mostly frozen — only train the connection layers\n- Not sure how cross-attention bridges vision and language in Flamingo\n- Not sure how much multimodal training data is needed\n\n## Open questions\n\n- [ ] How does Flamingo's cross-attention bridge between vision and language?\n- [ ] How does LLaVA's projection layer work? Just a linear layer?\n- [ ] How much multimodal training data is needed? What format?\n- [ ] Why did LLaVA's simpler approach become more popular than Flamingo's?\n- [ ] How do modern multimodal models (GPT-4V, Claude) differ from LLaVA?\n- [ ] Could I connect a ViT to my GPT model to make it multimodal?\n\n## Notes\n\n## Resources\n\n- Alayrac et al. 2022 — [Flamingo: a Visual Language Model for Few-Shot Learning](https://arxiv.org/abs/2204.14198)\n- Liu et al. 2023 — [Visual Instruction Tuning (LLaVA)](https://arxiv.org/abs/2304.08485)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How does Flamingo's cross-attention bridge between vision and language?"
+    },
+    {
+      "done": false,
+      "text": "How does LLaVA's projection layer work? Just a linear layer?"
+    },
+    {
+      "done": false,
+      "text": "How much multimodal training data is needed? What format?"
+    },
+    {
+      "done": false,
+      "text": "Why did LLaVA's simpler approach become more popular than Flamingo's?"
+    },
+    {
+      "done": false,
+      "text": "How do modern multimodal models (GPT-4V, Claude) differ from LLaVA?"
+    },
+    {
+      "done": false,
+      "text": "Could I connect a ViT to my GPT model to make it multimodal?"
+    }
+  ],
+  "learningOrder": null
+}

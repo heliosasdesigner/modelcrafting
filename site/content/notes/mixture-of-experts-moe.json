@@ -1,0 +1,85 @@
+{
+  "id": "mixture-of-experts-moe",
+  "title": "Mixture of Experts (MoE)",
+  "tier": "explore",
+  "category": "Scale Capacity",
+  "categoryQuestion": "How do models get bigger without linear cost?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "Replace one big feed-forward network with multiple smaller \"expert\" networks and a router that picks which ones to use per token.",
+  "prereqs": [
+    "Scaling Laws & Chinchilla",
+    "09 - Feed-Forward Networks",
+    "11 - The Transformer Block"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Mixture of Experts (MoE)",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "\nReplace one big feed-forward network with multiple smaller \"expert\" networks and a router that picks which ones to use per token.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "\nIt's how models scale to massive parameter counts without proportionally scaling compute — used in GPT-4, Mixtral, DeepSeek. Directly extends the FFN layer I already built.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "\n- builds-on [[09 - Feed-Forward Networks]] — MoE replaces the single FFN with N parallel expert FFNs\n- builds-on [[11 - The Transformer Block]] — MoE lives inside the block, swapping the FFN step\n- builds-on [[Scaling Laws & Chinchilla]] — MoE is one answer to \"how do we scale affordably\"\n- Something about a \"gate\" or \"router\" that decides which expert handles each token\n- Only some experts activate per token, so total compute stays manageable even with huge parameter counts\n- Switch Transformer (Fedus et al.): showed you can activate only part of a very large model per token, giving enormous parameter counts while keeping compute manageable\n- DeepSeekMoE: pushed specialization more aggressively with fine-grained expert segmentation and shared experts\n- DeepSeek-V2/V3: combine MoE with [[Multi-head Latent Attention (MLA)]], load-balancing refinements, and [[Multi-token Prediction]]\n- The catch: MoE introduces routing, load balancing, communication cost, and training instability — papers like Switch and DeepSeekMoE are not just \"more parameters\" but attempts to make sparse scaling actually work\n- Not sure how routing actually works mechanically\n- No idea how gradients flow when most experts are inactive for a given token\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "\n- [ ] How does the router/gate decide which expert to use?\n- [ ] What stops all tokens from routing to the same expert (load balancing)?\n- [ ] How do gradients work when most experts are inactive?\n- [ ] What's the difference between top-1 and top-2 routing?\n- [ ] Could I add MoE to my current GPT code? What in `gpt.py` would change?\n- [ ] What's the minimum scale where MoE actually makes sense vs dense?\n- [ ] How does Mixtral's MoE differ from the original Switch Transformer?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": "\n\n"
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "\n- Shazeer et al. 2017 — *\"Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer\"*\n- Fedus et al. 2021 — [Switch Transformers: Scaling to Trillion Parameter Models](https://arxiv.org/abs/2101.03961)\n- Jiang et al. 2024 — *\"Mixtral of Experts\"*\n- Dai et al. 2024 — [DeepSeekMoE: Towards Ultimate Expert Specialization](https://arxiv.org/abs/2401.06066)\n- DeepSeek-AI 2024 — [DeepSeek-V2: A Strong, Economical, and Efficient MoE Language Model](https://arxiv.org/abs/2405.04434)"
+    }
+  ],
+  "rawMarkdown": "# Mixture of Experts (MoE)\n\n## One sentence\n\nReplace one big feed-forward network with multiple smaller \"expert\" networks and a router that picks which ones to use per token.\n\n## Why I care\n\nIt's how models scale to massive parameter counts without proportionally scaling compute — used in GPT-4, Mixtral, DeepSeek. Directly extends the FFN layer I already built.\n\n## My current understanding\n\n- builds-on [[09 - Feed-Forward Networks]] — MoE replaces the single FFN with N parallel expert FFNs\n- builds-on [[11 - The Transformer Block]] — MoE lives inside the block, swapping the FFN step\n- builds-on [[Scaling Laws & Chinchilla]] — MoE is one answer to \"how do we scale affordably\"\n- Something about a \"gate\" or \"router\" that decides which expert handles each token\n- Only some experts activate per token, so total compute stays manageable even with huge parameter counts\n- Switch Transformer (Fedus et al.): showed you can activate only part of a very large model per token, giving enormous parameter counts while keeping compute manageable\n- DeepSeekMoE: pushed specialization more aggressively with fine-grained expert segmentation and shared experts\n- DeepSeek-V2/V3: combine MoE with [[Multi-head Latent Attention (MLA)]], load-balancing refinements, and [[Multi-token Prediction]]\n- The catch: MoE introduces routing, load balancing, communication cost, and training instability — papers like Switch and DeepSeekMoE are not just \"more parameters\" but attempts to make sparse scaling actually work\n- Not sure how routing actually works mechanically\n- No idea how gradients flow when most experts are inactive for a given token\n\n## Open questions\n\n- [ ] How does the router/gate decide which expert to use?\n- [ ] What stops all tokens from routing to the same expert (load balancing)?\n- [ ] How do gradients work when most experts are inactive?\n- [ ] What's the difference between top-1 and top-2 routing?\n- [ ] Could I add MoE to my current GPT code? What in `gpt.py` would change?\n- [ ] What's the minimum scale where MoE actually makes sense vs dense?\n- [ ] How does Mixtral's MoE differ from the original Switch Transformer?\n\n## Notes\n\n\n\n## Resources\n\n- Shazeer et al. 2017 — *\"Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer\"*\n- Fedus et al. 2021 — [Switch Transformers: Scaling to Trillion Parameter Models](https://arxiv.org/abs/2101.03961)\n- Jiang et al. 2024 — *\"Mixtral of Experts\"*\n- Dai et al. 2024 — [DeepSeekMoE: Towards Ultimate Expert Specialization](https://arxiv.org/abs/2401.06066)\n- DeepSeek-AI 2024 — [DeepSeek-V2: A Strong, Economical, and Efficient MoE Language Model](https://arxiv.org/abs/2405.04434)",
+  "processedMarkdown": "# Mixture of Experts (MoE)\n\n## One sentence\n\nReplace one big feed-forward network with multiple smaller \"expert\" networks and a router that picks which ones to use per token.\n\n## Why I care\n\nIt's how models scale to massive parameter counts without proportionally scaling compute — used in GPT-4, Mixtral, DeepSeek. Directly extends the FFN layer I already built.\n\n## My current understanding\n\n- builds-on <a href=\"topic.html?id=09---feed-forward-networks\" class=\"wikilink\">09 - Feed-Forward Networks</a> — MoE replaces the single FFN with N parallel expert FFNs\n- builds-on <a href=\"topic.html?id=11---the-transformer-block\" class=\"wikilink\">11 - The Transformer Block</a> — MoE lives inside the block, swapping the FFN step\n- builds-on <a href=\"topic.html?id=scaling-laws-chinchilla\" class=\"wikilink\">Scaling Laws & Chinchilla</a> — MoE is one answer to \"how do we scale affordably\"\n- Something about a \"gate\" or \"router\" that decides which expert handles each token\n- Only some experts activate per token, so total compute stays manageable even with huge parameter counts\n- Switch Transformer (Fedus et al.): showed you can activate only part of a very large model per token, giving enormous parameter counts while keeping compute manageable\n- DeepSeekMoE: pushed specialization more aggressively with fine-grained expert segmentation and shared experts\n- DeepSeek-V2/V3: combine MoE with <a href=\"topic.html?id=multi-head-latent-attention-mla\" class=\"wikilink\">Multi-head Latent Attention (MLA)</a>, load-balancing refinements, and <a href=\"topic.html?id=multi-token-prediction\" class=\"wikilink\">Multi-token Prediction</a>\n- The catch: MoE introduces routing, load balancing, communication cost, and training instability — papers like Switch and DeepSeekMoE are not just \"more parameters\" but attempts to make sparse scaling actually work\n- Not sure how routing actually works mechanically\n- No idea how gradients flow when most experts are inactive for a given token\n\n## Open questions\n\n- [ ] How does the router/gate decide which expert to use?\n- [ ] What stops all tokens from routing to the same expert (load balancing)?\n- [ ] How do gradients work when most experts are inactive?\n- [ ] What's the difference between top-1 and top-2 routing?\n- [ ] Could I add MoE to my current GPT code? What in `gpt.py` would change?\n- [ ] What's the minimum scale where MoE actually makes sense vs dense?\n- [ ] How does Mixtral's MoE differ from the original Switch Transformer?\n\n## Notes\n\n\n\n## Resources\n\n- Shazeer et al. 2017 — *\"Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer\"*\n- Fedus et al. 2021 — [Switch Transformers: Scaling to Trillion Parameter Models](https://arxiv.org/abs/2101.03961)\n- Jiang et al. 2024 — *\"Mixtral of Experts\"*\n- Dai et al. 2024 — [DeepSeekMoE: Towards Ultimate Expert Specialization](https://arxiv.org/abs/2401.06066)\n- DeepSeek-AI 2024 — [DeepSeek-V2: A Strong, Economical, and Efficient MoE Language Model](https://arxiv.org/abs/2405.04434)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How does the router/gate decide which expert to use?"
+    },
+    {
+      "done": false,
+      "text": "What stops all tokens from routing to the same expert (load balancing)?"
+    },
+    {
+      "done": false,
+      "text": "How do gradients work when most experts are inactive?"
+    },
+    {
+      "done": false,
+      "text": "What's the difference between top-1 and top-2 routing?"
+    },
+    {
+      "done": false,
+      "text": "Could I add MoE to my current GPT code? What in `gpt.py` would change?"
+    },
+    {
+      "done": false,
+      "text": "What's the minimum scale where MoE actually makes sense vs dense?"
+    },
+    {
+      "done": false,
+      "text": "How does Mixtral's MoE differ from the original Switch Transformer?"
+    }
+  ],
+  "learningOrder": 10
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModelCrafting — Building Transformers from Scratch</title>
+    <meta name="description" content="A hands-on knowledge base for learning transformer architectures, from bigram models to full GPT — built with nanoGPT.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+
+    <!-- KaTeX for math -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <!-- Mermaid.js for flowcharts -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: false, theme: 'dark', themeVariables: { primaryColor: '#3b82f6', primaryTextColor: '#f1f5f9', primaryBorderColor: '#3b82f6', lineColor: '#64748b', secondaryColor: '#1a1f2e', tertiaryColor: '#111827', fontFamily: 'Inter, sans-serif' }});</script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo" onclick="navigate('home')" style="cursor: pointer;" title="Go to Home">
+                <span class="logo-icon">⚡</span>
+                <div>
+                    <h1 class="logo-text">ModelCrafting</h1>
+                    <p class="logo-sub">Transformers from Scratch</p>
+                </div>
+            </div>
+            <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">✕</button>
+        </div>
+
+        <div class="sidebar-search">
+            <input type="text" id="search-input" placeholder="Search topics..." autocomplete="off">
+            <div id="search-results" class="search-results"></div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <!-- Populated by JS -->
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="progress-summary" id="progress-summary">
+                <!-- Populated by JS -->
+            </div>
+            <div class="sidebar-links">
+                <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener" class="sidebar-link">
+                    📺 Karpathy's Video
+                </a>
+                <a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener" class="sidebar-link">
+                    🔗 nanoGPT Repo
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main content -->
+    <main class="main" id="main-content">
+        <!-- Top bar -->
+        <header class="topbar">
+            <button class="menu-btn" id="menu-btn" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="breadcrumbs" id="breadcrumbs">
+                <span class="breadcrumb-home">ModelCrafting</span>
+            </div>
+        </header>
+
+        <!-- Page content container -->
+        <div class="page-container" id="page-container">
+            <!-- Landing page (default) -->
+            <div class="landing" id="landing-page">
+                <!-- Hero -->
+                <section class="hero">
+                    <div class="hero-glow"></div>
+                    <div class="hero-content">
+                        <p class="hero-label">Learning Journey</p>
+                        <h2 class="hero-title">Building GPT<br><span class="gradient-text">From Scratch</span></h2>
+                        <p class="hero-desc">A hands-on exploration of transformer architectures, starting from Andrej Karpathy's nanoGPT and expanding into modern techniques.</p>
+                        <div class="hero-stats" id="hero-stats">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="hero-diagram">
+                        <div id="arch-flow" class="mermaid-container"></div>
+                    </div>
+                </section>
+
+                <!-- Architecture Flow (full width) -->
+                <section class="section">
+                    <h3 class="section-title">🏗️ GPT Architecture Flow</h3>
+                    <p class="section-desc">How data flows through the transformer — from raw text to generated output</p>
+                    <div class="chart-row">
+                        <div class="chart-card chart-card-wide" id="arch-mermaid-card">
+                            <div id="arch-mermaid" class="mermaid-container"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Model Evolution Flow + Chart -->
+                <section class="section">
+                    <h3 class="section-title">📈 Model Evolution</h3>
+                    <p class="section-desc">Progressive stages from the simplest language model to a full GPT</p>
+                    
+                    <div class="model-stages" id="model-stages" style="margin-bottom: 24px;">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div class="chart-row">
+                        <div class="chart-card chart-card-wide">
+                            <div id="evolution-flow" class="mermaid-container"></div>
+                        </div>
+                    </div>
+                    <div class="chart-row" style="margin-top:20px">
+                        <div class="chart-card chart-card-wide">
+                            <h4 class="chart-title">Parameter Growth</h4>
+                            <div style="position: relative; height: 300px; width: 100%;">
+                                <canvas id="params-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card chart-card-wide">
+                            <h4 class="chart-title">Component Stack</h4>
+                            <div style="position: relative; height: 300px; width: 100%;">
+                                <canvas id="components-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Core Topics -->
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="badge badge-core">Core</span>
+                        What I Built
+                    </h3>
+                    <p class="section-desc">Knowledge verified by implementation — each note tied to code I wrote and ran</p>
+                    <div class="topic-grid" id="core-topics">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Explore Topics -->
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="badge badge-explore">Explore</span>
+                        What I'm Studying
+                    </h3>
+                    <p class="section-desc">Concepts I'm learning — each note tracks understanding depth</p>
+                    <div class="depth-legend">
+                        <span class="depth-chip depth-name-only">🔴 Name Only</span>
+                        <span class="depth-chip depth-concept">🟡 Concept</span>
+                        <span class="depth-chip depth-deep">🟢 Deep</span>
+                        <span class="depth-chip depth-implemented">✅ Implemented</span>
+                    </div>
+                    <div class="explore-categories" id="explore-topics">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Learning Path -->
+                <section class="section">
+                    <h3 class="section-title">📍 Recommended Learning Path</h3>
+                    <p class="section-desc">From current Core knowledge, the suggested progression</p>
+                    <div class="learning-path" id="learning-path">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Timeline -->
+                <section class="section">
+                    <h3 class="section-title">🗓️ Milestone Timeline</h3>
+                    <div class="timeline" id="timeline">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Topic page (shown when viewing a topic) -->
+            <div class="topic-page" id="topic-page" style="display: none;">
+                <div class="topic-header" id="topic-header">
+                    <!-- Populated by JS -->
+                </div>
+                <article class="topic-content" id="topic-content">
+                    <!-- Populated by JS -->
+                </article>
+                <aside class="topic-sidebar" id="topic-sidebar">
+                    <!-- Populated by JS -->
+                </aside>
+            </div>
+
+            <!-- Stage Index page (shown when viewing a specific stage) -->
+            <div class="stage-page" id="stage-page" style="display: none;">
+                <div class="topic-header core-header" id="stage-header">
+                    <!-- Populated by JS -->
+                </div>
+                
+                <section class="section" style="margin-top: 32px;">
+                    <div class="chart-row">
+                        <div class="chart-card chart-card-wide" style="min-height: 400px;">
+                            <div id="stage-diagram-container" class="mermaid-container"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="badge badge-core">Components</span>
+                        Stage Implementation
+                    </h3>
+                    <p class="section-desc">The specific building blocks implemented in this stage</p>
+                    <div class="topic-grid" id="stage-topics-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

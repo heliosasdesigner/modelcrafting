@@ -1,0 +1,84 @@
+{
+  "id": "lora-qlora",
+  "title": "LoRA & QLoRA",
+  "tier": "explore",
+  "category": "Adapt to Tasks",
+  "categoryQuestion": "How do we specialize a model cheaply?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "LoRA freezes all base model weights and inserts small low-rank trainable matrices into layers; QLoRA goes further by quantizing the frozen model to 4-bit, making fine-tuning of large models feasible on consumer hardware.",
+  "prereqs": [
+    "12 - Full GPT Architecture",
+    "04 - Training Loop & Optimization"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "LoRA & QLoRA",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "LoRA freezes all base model weights and inserts small low-rank trainable matrices into layers; QLoRA goes further by quantizing the frozen model to 4-bit, making fine-tuning of large models feasible on consumer hardware.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "This is what makes \"train your own model adaptation\" accessible. Before LoRA, fine-tuning meant duplicating the entire model. Now you can adapt a 65B model on a single GPU.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[12 - Full GPT Architecture]] — LoRA adds small matrices alongside the existing weight matrices\n- builds-on [[04 - Training Loop & Optimization]] — only the LoRA matrices get gradients; base model is frozen\n- LoRA: for a weight matrix W, add a parallel path A·B where A and B are low-rank (r << d). Train only A and B.\n- Trainable parameters drop dramatically (e.g., from billions to millions)\n- The low-rank assumption: fine-tuning updates are low-rank, so you don't need full-rank gradient updates\n- QLoRA: quantize the frozen model to 4-bit (NF4 quantization), then apply LoRA on top\n- This reduces memory so much that a 65B model fits on one 48GB GPU\n- Not sure which layers get LoRA adapters (all of them? just attention?)\n- Not sure what \"rank\" means here practically\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] What rank (r) is typically used? How does rank affect quality?\n- [ ] Which layers get LoRA adapters? Only attention? FFN too?\n- [ ] How does the A·B decomposition work? What's the initialization?\n- [ ] What is NF4 quantization in QLoRA?\n- [ ] How do you merge LoRA weights back into the base model for deployment?\n- [ ] Can I add LoRA to my GPT model for fine-tuning experiments?\n- [ ] How does LoRA compare to full fine-tuning in quality?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Hu et al. 2021 — [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)\n- Dettmers et al. 2023 — [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)"
+    }
+  ],
+  "rawMarkdown": "# LoRA & QLoRA\n\n## One sentence\nLoRA freezes all base model weights and inserts small low-rank trainable matrices into layers; QLoRA goes further by quantizing the frozen model to 4-bit, making fine-tuning of large models feasible on consumer hardware.\n\n## Why I care\nThis is what makes \"train your own model adaptation\" accessible. Before LoRA, fine-tuning meant duplicating the entire model. Now you can adapt a 65B model on a single GPU.\n\n## My current understanding\n- builds-on [[12 - Full GPT Architecture]] — LoRA adds small matrices alongside the existing weight matrices\n- builds-on [[04 - Training Loop & Optimization]] — only the LoRA matrices get gradients; base model is frozen\n- LoRA: for a weight matrix W, add a parallel path A·B where A and B are low-rank (r << d). Train only A and B.\n- Trainable parameters drop dramatically (e.g., from billions to millions)\n- The low-rank assumption: fine-tuning updates are low-rank, so you don't need full-rank gradient updates\n- QLoRA: quantize the frozen model to 4-bit (NF4 quantization), then apply LoRA on top\n- This reduces memory so much that a 65B model fits on one 48GB GPU\n- Not sure which layers get LoRA adapters (all of them? just attention?)\n- Not sure what \"rank\" means here practically\n\n## Open questions\n- [ ] What rank (r) is typically used? How does rank affect quality?\n- [ ] Which layers get LoRA adapters? Only attention? FFN too?\n- [ ] How does the A·B decomposition work? What's the initialization?\n- [ ] What is NF4 quantization in QLoRA?\n- [ ] How do you merge LoRA weights back into the base model for deployment?\n- [ ] Can I add LoRA to my GPT model for fine-tuning experiments?\n- [ ] How does LoRA compare to full fine-tuning in quality?\n\n## Notes\n\n## Resources\n- Hu et al. 2021 — [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)\n- Dettmers et al. 2023 — [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)",
+  "processedMarkdown": "# LoRA & QLoRA\n\n## One sentence\nLoRA freezes all base model weights and inserts small low-rank trainable matrices into layers; QLoRA goes further by quantizing the frozen model to 4-bit, making fine-tuning of large models feasible on consumer hardware.\n\n## Why I care\nThis is what makes \"train your own model adaptation\" accessible. Before LoRA, fine-tuning meant duplicating the entire model. Now you can adapt a 65B model on a single GPU.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a> — LoRA adds small matrices alongside the existing weight matrices\n- builds-on <a href=\"topic.html?id=04---training-loop-optimization\" class=\"wikilink\">04 - Training Loop & Optimization</a> — only the LoRA matrices get gradients; base model is frozen\n- LoRA: for a weight matrix W, add a parallel path A·B where A and B are low-rank (r << d). Train only A and B.\n- Trainable parameters drop dramatically (e.g., from billions to millions)\n- The low-rank assumption: fine-tuning updates are low-rank, so you don't need full-rank gradient updates\n- QLoRA: quantize the frozen model to 4-bit (NF4 quantization), then apply LoRA on top\n- This reduces memory so much that a 65B model fits on one 48GB GPU\n- Not sure which layers get LoRA adapters (all of them? just attention?)\n- Not sure what \"rank\" means here practically\n\n## Open questions\n- [ ] What rank (r) is typically used? How does rank affect quality?\n- [ ] Which layers get LoRA adapters? Only attention? FFN too?\n- [ ] How does the A·B decomposition work? What's the initialization?\n- [ ] What is NF4 quantization in QLoRA?\n- [ ] How do you merge LoRA weights back into the base model for deployment?\n- [ ] Can I add LoRA to my GPT model for fine-tuning experiments?\n- [ ] How does LoRA compare to full fine-tuning in quality?\n\n## Notes\n\n## Resources\n- Hu et al. 2021 — [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)\n- Dettmers et al. 2023 — [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "What rank (r) is typically used? How does rank affect quality?"
+    },
+    {
+      "done": false,
+      "text": "Which layers get LoRA adapters? Only attention? FFN too?"
+    },
+    {
+      "done": false,
+      "text": "How does the A·B decomposition work? What's the initialization?"
+    },
+    {
+      "done": false,
+      "text": "What is NF4 quantization in QLoRA?"
+    },
+    {
+      "done": false,
+      "text": "How do you merge LoRA weights back into the base model for deployment?"
+    },
+    {
+      "done": false,
+      "text": "Can I add LoRA to my GPT model for fine-tuning experiments?"
+    },
+    {
+      "done": false,
+      "text": "How does LoRA compare to full fine-tuning in quality?"
+    }
+  ],
+  "learningOrder": 14
+}

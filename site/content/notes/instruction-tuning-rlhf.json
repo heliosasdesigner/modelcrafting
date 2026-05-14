@@ -1,0 +1,84 @@
+{
+  "id": "instruction-tuning-rlhf",
+  "title": "Instruction Tuning & RLHF",
+  "tier": "explore",
+  "category": "Better Generation",
+  "categoryQuestion": "How do we make output quality better?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "A pretrained LM is not automatically a good assistant — instruction tuning teaches it to follow instructions, and RLHF (Reinforcement Learning from Human Feedback) aligns it with human preferences via a reward model.",
+  "prereqs": [
+    "04 - Training Loop & Optimization",
+    "03 - Logits, Loss & Text Generation"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Instruction Tuning & RLHF",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "A pretrained LM is not automatically a good assistant — instruction tuning teaches it to follow instructions, and RLHF (Reinforcement Learning from Human Feedback) aligns it with human preferences via a reward model.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "This is the gap between a base model (what I built) and a chat model (what people actually use). InstructGPT showed a smaller aligned model can be preferred over a much larger base model.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[03 - Logits, Loss & Text Generation]] — generation is what gets aligned\n- builds-on [[04 - Training Loop & Optimization]] — RLHF adds new training stages beyond basic pretraining\n- The pipeline: pretrain → instruction tune (supervised on demonstrations) → RLHF (optimize for human preferences)\n- Instruction tuning: fine-tune on (instruction, response) pairs. Model learns to follow directions.\n- RLHF: train a reward model on human preference comparisons, then use RL (PPO) to optimize the LM against that reward\n- InstructGPT: showed this pipeline makes models dramatically more helpful\n- Not sure how the reward model works\n- Not sure how PPO actually updates the language model\n- Don't understand why RL is needed — why not just fine-tune on good examples?\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] How is the reward model trained? What data does it need?\n- [ ] How does PPO update the language model? What's the RL loop?\n- [ ] Why can't you just fine-tune on the best examples instead of using RL?\n- [ ] What is the KL penalty and why is it needed to prevent reward hacking?\n- [ ] How much data does RLHF need compared to pretraining?\n- [ ] Is RLHF being replaced by DPO and other simpler methods?\n- [ ] contrast [[DPO]] — DPO is supposed to be simpler, how?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Ouyang et al. 2022 — [Training language models to follow instructions with human feedback (InstructGPT)](https://arxiv.org/abs/2203.02155)"
+    }
+  ],
+  "rawMarkdown": "# Instruction Tuning & RLHF\n\n## One sentence\nA pretrained LM is not automatically a good assistant — instruction tuning teaches it to follow instructions, and RLHF (Reinforcement Learning from Human Feedback) aligns it with human preferences via a reward model.\n\n## Why I care\nThis is the gap between a base model (what I built) and a chat model (what people actually use). InstructGPT showed a smaller aligned model can be preferred over a much larger base model.\n\n## My current understanding\n- builds-on [[03 - Logits, Loss & Text Generation]] — generation is what gets aligned\n- builds-on [[04 - Training Loop & Optimization]] — RLHF adds new training stages beyond basic pretraining\n- The pipeline: pretrain → instruction tune (supervised on demonstrations) → RLHF (optimize for human preferences)\n- Instruction tuning: fine-tune on (instruction, response) pairs. Model learns to follow directions.\n- RLHF: train a reward model on human preference comparisons, then use RL (PPO) to optimize the LM against that reward\n- InstructGPT: showed this pipeline makes models dramatically more helpful\n- Not sure how the reward model works\n- Not sure how PPO actually updates the language model\n- Don't understand why RL is needed — why not just fine-tune on good examples?\n\n## Open questions\n- [ ] How is the reward model trained? What data does it need?\n- [ ] How does PPO update the language model? What's the RL loop?\n- [ ] Why can't you just fine-tune on the best examples instead of using RL?\n- [ ] What is the KL penalty and why is it needed to prevent reward hacking?\n- [ ] How much data does RLHF need compared to pretraining?\n- [ ] Is RLHF being replaced by DPO and other simpler methods?\n- [ ] contrast [[DPO]] — DPO is supposed to be simpler, how?\n\n## Notes\n\n## Resources\n- Ouyang et al. 2022 — [Training language models to follow instructions with human feedback (InstructGPT)](https://arxiv.org/abs/2203.02155)",
+  "processedMarkdown": "# Instruction Tuning & RLHF\n\n## One sentence\nA pretrained LM is not automatically a good assistant — instruction tuning teaches it to follow instructions, and RLHF (Reinforcement Learning from Human Feedback) aligns it with human preferences via a reward model.\n\n## Why I care\nThis is the gap between a base model (what I built) and a chat model (what people actually use). InstructGPT showed a smaller aligned model can be preferred over a much larger base model.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=03---logits-loss-text-generation\" class=\"wikilink\">03 - Logits, Loss & Text Generation</a> — generation is what gets aligned\n- builds-on <a href=\"topic.html?id=04---training-loop-optimization\" class=\"wikilink\">04 - Training Loop & Optimization</a> — RLHF adds new training stages beyond basic pretraining\n- The pipeline: pretrain → instruction tune (supervised on demonstrations) → RLHF (optimize for human preferences)\n- Instruction tuning: fine-tune on (instruction, response) pairs. Model learns to follow directions.\n- RLHF: train a reward model on human preference comparisons, then use RL (PPO) to optimize the LM against that reward\n- InstructGPT: showed this pipeline makes models dramatically more helpful\n- Not sure how the reward model works\n- Not sure how PPO actually updates the language model\n- Don't understand why RL is needed — why not just fine-tune on good examples?\n\n## Open questions\n- [ ] How is the reward model trained? What data does it need?\n- [ ] How does PPO update the language model? What's the RL loop?\n- [ ] Why can't you just fine-tune on the best examples instead of using RL?\n- [ ] What is the KL penalty and why is it needed to prevent reward hacking?\n- [ ] How much data does RLHF need compared to pretraining?\n- [ ] Is RLHF being replaced by DPO and other simpler methods?\n- [ ] contrast <a href=\"topic.html?id=dpo\" class=\"wikilink\">DPO</a> — DPO is supposed to be simpler, how?\n\n## Notes\n\n## Resources\n- Ouyang et al. 2022 — [Training language models to follow instructions with human feedback (InstructGPT)](https://arxiv.org/abs/2203.02155)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How is the reward model trained? What data does it need?"
+    },
+    {
+      "done": false,
+      "text": "How does PPO update the language model? What's the RL loop?"
+    },
+    {
+      "done": false,
+      "text": "Why can't you just fine-tune on the best examples instead of using RL?"
+    },
+    {
+      "done": false,
+      "text": "What is the KL penalty and why is it needed to prevent reward hacking?"
+    },
+    {
+      "done": false,
+      "text": "How much data does RLHF need compared to pretraining?"
+    },
+    {
+      "done": false,
+      "text": "Is RLHF being replaced by DPO and other simpler methods?"
+    },
+    {
+      "done": false,
+      "text": "contrast [[DPO]] — DPO is supposed to be simpler, how?"
+    }
+  ],
+  "learningOrder": 12
+}

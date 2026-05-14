@@ -1,0 +1,80 @@
+{
+  "id": "multi-token-prediction",
+  "title": "Multi-token Prediction",
+  "tier": "explore",
+  "category": "Better Generation",
+  "categoryQuestion": "How do we make output quality better?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "Instead of training a model to predict only the next token, multi-token prediction trains it to predict multiple future tokens simultaneously, improving sample efficiency and sometimes inference speed.",
+  "prereqs": [
+    "12 - Full GPT Architecture",
+    "03 - Logits, Loss & Text Generation"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Multi-token Prediction",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "Instead of training a model to predict only the next token, multi-token prediction trains it to predict multiple future tokens simultaneously, improving sample efficiency and sometimes inference speed.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "Next-token prediction is all I know from my GPT. This is a newer training objective (used in DeepSeek-V3) that challenges the assumption that predicting one token at a time is optimal.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[03 - Logits, Loss & Text Generation]] — my model predicts exactly one next token per position\n- builds-on [[12 - Full GPT Architecture]] — the lm_head outputs logits for one token; multi-token needs more\n- Standard: one output head predicts next token. Loss on that one prediction.\n- Multi-token: multiple output heads, each predicting a different future token (next, next+1, next+2, etc.)\n- This makes training more sample-efficient — each position contributes more gradient signal\n- May also enable faster inference via speculative decoding\n- Used in DeepSeek-V3 and Meta's research\n- Not sure how multiple prediction heads are structured\n- Not sure how losses from different heads are combined\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] How are the multiple prediction heads structured? Separate linear layers?\n- [ ] How are losses from different future positions weighted and combined?\n- [ ] Why does predicting more tokens make training more efficient?\n- [ ] How does this connect to speculative decoding for faster inference?\n- [ ] Does multi-token prediction change the model architecture or just the training loss?\n- [ ] Could I add multi-token prediction to my GPT training loop?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Gloeckle et al. 2024 — [Better & Faster Large Language Models via Multi-token Prediction](https://arxiv.org/abs/2404.19737)"
+    }
+  ],
+  "rawMarkdown": "# Multi-token Prediction\n\n## One sentence\nInstead of training a model to predict only the next token, multi-token prediction trains it to predict multiple future tokens simultaneously, improving sample efficiency and sometimes inference speed.\n\n## Why I care\nNext-token prediction is all I know from my GPT. This is a newer training objective (used in DeepSeek-V3) that challenges the assumption that predicting one token at a time is optimal.\n\n## My current understanding\n- builds-on [[03 - Logits, Loss & Text Generation]] — my model predicts exactly one next token per position\n- builds-on [[12 - Full GPT Architecture]] — the lm_head outputs logits for one token; multi-token needs more\n- Standard: one output head predicts next token. Loss on that one prediction.\n- Multi-token: multiple output heads, each predicting a different future token (next, next+1, next+2, etc.)\n- This makes training more sample-efficient — each position contributes more gradient signal\n- May also enable faster inference via speculative decoding\n- Used in DeepSeek-V3 and Meta's research\n- Not sure how multiple prediction heads are structured\n- Not sure how losses from different heads are combined\n\n## Open questions\n- [ ] How are the multiple prediction heads structured? Separate linear layers?\n- [ ] How are losses from different future positions weighted and combined?\n- [ ] Why does predicting more tokens make training more efficient?\n- [ ] How does this connect to speculative decoding for faster inference?\n- [ ] Does multi-token prediction change the model architecture or just the training loss?\n- [ ] Could I add multi-token prediction to my GPT training loop?\n\n## Notes\n\n## Resources\n- Gloeckle et al. 2024 — [Better & Faster Large Language Models via Multi-token Prediction](https://arxiv.org/abs/2404.19737)",
+  "processedMarkdown": "# Multi-token Prediction\n\n## One sentence\nInstead of training a model to predict only the next token, multi-token prediction trains it to predict multiple future tokens simultaneously, improving sample efficiency and sometimes inference speed.\n\n## Why I care\nNext-token prediction is all I know from my GPT. This is a newer training objective (used in DeepSeek-V3) that challenges the assumption that predicting one token at a time is optimal.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=03---logits-loss-text-generation\" class=\"wikilink\">03 - Logits, Loss & Text Generation</a> — my model predicts exactly one next token per position\n- builds-on <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a> — the lm_head outputs logits for one token; multi-token needs more\n- Standard: one output head predicts next token. Loss on that one prediction.\n- Multi-token: multiple output heads, each predicting a different future token (next, next+1, next+2, etc.)\n- This makes training more sample-efficient — each position contributes more gradient signal\n- May also enable faster inference via speculative decoding\n- Used in DeepSeek-V3 and Meta's research\n- Not sure how multiple prediction heads are structured\n- Not sure how losses from different heads are combined\n\n## Open questions\n- [ ] How are the multiple prediction heads structured? Separate linear layers?\n- [ ] How are losses from different future positions weighted and combined?\n- [ ] Why does predicting more tokens make training more efficient?\n- [ ] How does this connect to speculative decoding for faster inference?\n- [ ] Does multi-token prediction change the model architecture or just the training loss?\n- [ ] Could I add multi-token prediction to my GPT training loop?\n\n## Notes\n\n## Resources\n- Gloeckle et al. 2024 — [Better & Faster Large Language Models via Multi-token Prediction](https://arxiv.org/abs/2404.19737)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How are the multiple prediction heads structured? Separate linear layers?"
+    },
+    {
+      "done": false,
+      "text": "How are losses from different future positions weighted and combined?"
+    },
+    {
+      "done": false,
+      "text": "Why does predicting more tokens make training more efficient?"
+    },
+    {
+      "done": false,
+      "text": "How does this connect to speculative decoding for faster inference?"
+    },
+    {
+      "done": false,
+      "text": "Does multi-token prediction change the model architecture or just the training loss?"
+    },
+    {
+      "done": false,
+      "text": "Could I add multi-token prediction to my GPT training loop?"
+    }
+  ],
+  "learningOrder": null
+}

@@ -1,0 +1,260 @@
+{
+  "id": "17---pytorch-essentials-for-transformers",
+  "title": "17 - PyTorch Essentials for Transformers",
+  "tier": "core",
+  "category": "Reference",
+  "depth": "implemented",
+  "depthEmoji": "✅",
+  "summary": "During training, randomly sets a fraction of elements to zero:",
+  "prereqs": [],
+  "sections": [
+    {
+      "level": 1,
+      "title": "PyTorch Essentials for Transformers",
+      "content": "\n> Part of [[00 - Building GPT From Scratch]] — Reference\n> Related: [[04 - Training Loop & Optimization]] | [[12 - Full GPT Architecture]]\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "1. Dropout",
+      "content": ""
+    },
+    {
+      "level": 3,
+      "title": "What It Does",
+      "content": "\nDuring **training**, randomly sets a fraction of elements to zero:\n\n```python\nself.dropout = nn.Dropout(p=0.2)"
+    },
+    {
+      "level": 1,
+      "title": "20% of values randomly zeroed each forward pass",
+      "content": ""
+    },
+    {
+      "level": 1,
+      "title": "Remaining values scaled by 1/(1-p) = 1.25 to maintain expected sum",
+      "content": "```\n\nDuring **evaluation** (`model.eval()`), dropout is **disabled** — all values pass through unchanged.\n"
+    },
+    {
+      "level": 3,
+      "title": "Where Dropout Is Applied in Transformers",
+      "content": "\n```python"
+    },
+    {
+      "level": 1,
+      "title": "1. After attention weights (before multiplying with V)",
+      "content": "wei = self.dropout(F.softmax(wei, dim=-1))\n"
+    },
+    {
+      "level": 1,
+      "title": "2. After the output projection in multi-head attention",
+      "content": "out = self.dropout(self.proj(out))\n"
+    },
+    {
+      "level": 1,
+      "title": "3. After the second linear layer in FFN",
+      "content": "self.net = nn.Sequential(\n    nn.Linear(n_embd, 4 * n_embd),\n    nn.ReLU(),\n    nn.Linear(4 * n_embd, n_embd),\n    nn.Dropout(dropout),  # ← here\n)\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "Why Dropout Works",
+      "content": "\n- Forces the model to not rely on any single feature too heavily\n- Acts as an implicit ensemble — each forward pass trains a different \"sub-network\"\n- Improves generalization (reduces overfitting)\n- Particularly important for small datasets like Tiny Shakespeare\n"
+    },
+    {
+      "level": 3,
+      "title": "The Scaling Factor",
+      "content": "\nWhen dropout with probability `p` is applied:\n- A fraction `p` of values become 0\n- Remaining values are multiplied by `1/(1-p)`\n- This ensures the **expected value** of each element stays the same during training and inference\n\n```\nTraining:  x = [1.0, 0.0, 1.25, 1.25, 0.0]  (p=0.2, some zeroed, rest scaled)\nInference: x = [1.0, 1.0, 1.0,  1.0,  1.0]  (no dropout, original values)\nBoth have expected sum = 5.0\n```\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "2. `register_buffer`",
+      "content": ""
+    },
+    {
+      "level": 3,
+      "title": "What It Does",
+      "content": "\n```python\nself.register_buffer(\"tril\", torch.tril(torch.ones(block_size, block_size)))\n```\n\nStores a tensor as part of the module's state that is **NOT a learnable parameter**.\n"
+    },
+    {
+      "level": 3,
+      "title": "Buffer vs Parameter vs Regular Attribute",
+      "content": "\n| Storage | `nn.Parameter` | `register_buffer` | Regular attribute (`self.x = tensor`) |\n|---------|----------------|-------------------|--------------------------------------|\n| In `model.parameters()` | Yes | No | No |\n| In `model.state_dict()` | Yes | Yes | No |\n| Moved by `model.to(device)` | Yes | Yes | No |\n| Receives gradients | Yes | No | No |\n| Saved/loaded with model | Yes | Yes | No |\n"
+    },
+    {
+      "level": 3,
+      "title": "When to Use Each",
+      "content": "\n- **`nn.Parameter`**: Learnable weights (Q/K/V projections, embedding tables, etc.)\n- **`register_buffer`**: Constants needed during computation (causal mask, positional encodings if fixed)\n- **Regular attribute**: Scalar config values (dropout rate, head_size) — things that don't need to move to GPU\n"
+    },
+    {
+      "level": 3,
+      "title": "Why the Causal Mask Is a Buffer",
+      "content": "\n```python\nself.register_buffer(\"tril\", torch.tril(torch.ones(block_size, block_size)))\n```\n\nThe triangular mask:\n- Is **constant** — never changes during training (no gradients needed)\n- Must be on the **same device** as the model tensors (needs `.to(device)`)\n- Should be **saved** with the model checkpoint\n- → Perfect use case for `register_buffer`\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "3. Device Management",
+      "content": ""
+    },
+    {
+      "level": 3,
+      "title": "The Core Rule",
+      "content": "\nAll tensors participating in a computation **must be on the same device**.\n\n```python"
+    },
+    {
+      "level": 1,
+      "title": "Check device",
+      "content": "device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n"
+    },
+    {
+      "level": 1,
+      "title": "Move model to device",
+      "content": "model = model.to(device)\n"
+    },
+    {
+      "level": 1,
+      "title": "Move data to device",
+      "content": "x, y = x.to(device), y.to(device)\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "The `ensure_device` Helper",
+      "content": "\n```python\ndef ensure_device(data, device):\n    \"\"\"Ensure data is on the specified device.\"\"\"\n    if data.device != device:\n        return data.to(device)\n    return data\n```\n\nAvoids redundant `.to()` calls when data is already on the correct device.\n"
+    },
+    {
+      "level": 3,
+      "title": "Common Device Errors",
+      "content": "\n| Error | Cause | Fix |\n|-------|-------|-----|\n| `RuntimeError: Expected all tensors to be on the same device` | Model on CUDA, data on CPU (or vice versa) | `.to(device)` on both |\n| `RuntimeError: CUDA out of memory` | Tensor too large for GPU | Reduce batch_size, use gradient checkpointing |\n| Model gives wrong device after loading | Loaded with `map_location` mismatch | `torch.load(path, map_location=device)` |\n"
+    },
+    {
+      "level": 3,
+      "title": "Getting Device from Model",
+      "content": "\n```python\ndevice = next(model.parameters()).device\n```\n\nGrabs the device of the first parameter — reliable way to match new tensors to the model's device.\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "4. Reproducibility",
+      "content": "\n```python\ndef set_seed(seed=1337):\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    os.environ[\"PYTHONHASHSEED\"] = str(seed)\n    random.seed(seed)\n    np.random.seed(seed)\n    torch.manual_seed(seed)\n    if device == \"cuda\":\n        torch.cuda.manual_seed(seed)\n        torch.cuda.manual_seed_all(seed)       # for multi-GPU\n        torch.backends.cudnn.deterministic = True\n        torch.backends.cudnn.benchmark = False\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "What Each Line Controls",
+      "content": "\n| Line | Controls |\n|------|----------|\n| `PYTHONHASHSEED` | Python dict/set ordering |\n| `random.seed` | Python's `random` module |\n| `np.random.seed` | NumPy's random number generator |\n| `torch.manual_seed` | PyTorch CPU random ops |\n| `torch.cuda.manual_seed` | PyTorch CUDA random ops (current GPU) |\n| `torch.cuda.manual_seed_all` | PyTorch CUDA random ops (all GPUs) |\n| `cudnn.deterministic = True` | Forces deterministic CUDA algorithms |\n| `cudnn.benchmark = False` | Disables auto-tuning (which can be non-deterministic) |\n\n> [!warning] Performance Trade-off\n> `deterministic = True` and `benchmark = False` can **reduce training speed** by 10-20% because:\n> - Deterministic algorithms are often slower than their non-deterministic counterparts\n> - Benchmark mode auto-selects the fastest algorithm for each operation\n>\n> Use these settings for debugging and verification only. Disable in production training.\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "5. `model.eval()` vs `torch.no_grad()`",
+      "content": "\nThese serve **different purposes** and are often used together:\n"
+    },
+    {
+      "level": 3,
+      "title": "`model.eval()`",
+      "content": "\n```python\nmodel.eval()\n```\n\nChanges the **behavior** of certain layers:\n- **Dropout**: Disabled (all neurons active)\n- **BatchNorm**: Uses running statistics instead of batch statistics\n- Does **NOT** disable gradient computation\n"
+    },
+    {
+      "level": 3,
+      "title": "`torch.no_grad()`",
+      "content": "\n```python\nwith torch.no_grad():\n    logits, loss = model(x, y)\n```\n\nDisables **gradient tracking**:\n- No computational graph is built\n- Saves memory (no need to store intermediate values for backprop)\n- Faster forward passes\n- Does **NOT** change layer behavior (dropout still active if model is in train mode)\n"
+    },
+    {
+      "level": 3,
+      "title": "Using Them Together (Evaluation)",
+      "content": "\n```python\nmodel.eval()                  # disable dropout, use running stats\nwith torch.no_grad():         # disable gradient tracking\n    logits, loss = model(x, y)\nmodel.train()                 # re-enable training behavior\n```\n\n| Scenario | `model.eval()` | `torch.no_grad()` |\n|----------|----------------|-------------------|\n| Training | No | No |\n| Validation/evaluation | Yes | Yes |\n| Generation/inference | Yes | Yes |\n| Debugging forward pass | Maybe | Optional |\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "6. `.item()` — Extracting Python Numbers",
+      "content": "\n```python\nloss_value = loss.item()  # tensor(2.4531) → 2.4531 (Python float)\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "Why Use `.item()`?",
+      "content": "\nWithout `.item()`, you store the full tensor with its computational graph:\n\n```python"
+    },
+    {
+      "level": 1,
+      "title": "BAD — stores tensor + computational graph → memory leak",
+      "content": "losses.append(loss)\n"
+    },
+    {
+      "level": 1,
+      "title": "GOOD — stores just the number",
+      "content": "losses.append(loss.item())\n```\n\nOnly works on **single-element tensors**. For multi-element tensors, use `.tolist()`.\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "7. `nn.Sequential` vs `nn.ModuleList`",
+      "content": ""
+    },
+    {
+      "level": 3,
+      "title": "`nn.Sequential`",
+      "content": "\n```python\nself.blocks = nn.Sequential(\n    *[Block(n_embd, n_head=n_head) for _ in range(n_layer)]\n)\n"
+    },
+    {
+      "level": 1,
+      "title": "Usage: automatic chaining",
+      "content": "x = self.blocks(x)  # passes through all blocks sequentially\n```\n\n- Automatically chains modules: output of one is input to next\n- Simple and clean for linear pipelines\n"
+    },
+    {
+      "level": 3,
+      "title": "`nn.ModuleList`",
+      "content": "\n```python\nself.heads = nn.ModuleList(\n    [Head(n_embd, head_size) for _ in range(num_heads)]\n)\n"
+    },
+    {
+      "level": 1,
+      "title": "Usage: manual iteration",
+      "content": "out = torch.cat([h(x) for h in self.heads], dim=-1)\n```\n\n- Stores modules in a list but does **not** chain them automatically\n- Use when you need custom forward logic (parallel execution, skipping, etc.)\n"
+    },
+    {
+      "level": 3,
+      "title": "Why Not a Plain Python List?",
+      "content": "\n```python"
+    },
+    {
+      "level": 1,
+      "title": "BAD — parameters won't be found by model.parameters()",
+      "content": "self.heads = [Head() for _ in range(4)]\n"
+    },
+    {
+      "level": 1,
+      "title": "GOOD — properly registered as submodules",
+      "content": "self.heads = nn.ModuleList([Head() for _ in range(4)])\n```\n\nPlain lists don't register contained modules with PyTorch's parameter tracking system. Use `nn.ModuleList` or `nn.Sequential`.\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "8. Tensor Operations Cheat Sheet",
+      "content": "\n| Operation | Code | Output Shape |\n|-----------|------|-------------|\n| Matrix multiply | `A @ B` or `torch.matmul(A, B)` | Standard matmul rules |\n| Transpose last two dims | `A.transpose(-2, -1)` | Swaps T and C in (B, T, C) |\n| Reshape (no copy) | `A.view(B*T, C)` | Same data, different shape |\n| Concatenate | `torch.cat([a, b], dim=-1)` | Joins along specified dim |\n| Stack | `torch.stack([a, b])` | Creates new dimension |\n| Broadcast add | `(B,T,C) + (T,C)` | Broadcasts across batch |\n| Lower triangular | `torch.tril(A)` | Zeros above diagonal |\n| Random integers | `torch.randint(high, (size,))` | Uniform random ints |\n| Range | `torch.arange(n)` | `[0, 1, ..., n-1]` |\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "9. Common Debugging Patterns",
+      "content": ""
+    },
+    {
+      "level": 3,
+      "title": "Check Tensor Shapes",
+      "content": "\n```python\nprint(f\"x shape: {x.shape}, device: {x.device}, dtype: {x.dtype}\")\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "Check for NaN/Inf",
+      "content": "\n```python\nassert not torch.isnan(loss), \"Loss is NaN!\"\nassert not torch.isinf(loss), \"Loss is Inf!\"\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "Check Gradient Flow",
+      "content": "\n```python\nfor name, param in model.named_parameters():\n    if param.grad is not None:\n        print(f\"{name}: grad mean={param.grad.mean():.6f}, \"\n              f\"grad std={param.grad.std():.6f}\")\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "Check Parameter Devices",
+      "content": "\n```python\nfor name, param in model.named_parameters():\n    print(f\"{name} is on device: {param.device}\")\n```\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "Related Notes",
+      "content": "\n- **Training loop**: [[04 - Training Loop & Optimization]]\n- **Dropout in context**: [[10 - Residual Connections & Layer Normalization]]\n- **Buffers for mask**: [[07 - Self-Attention Mechanism]]\n- **Model architecture**: [[12 - Full GPT Architecture]]\n"
+    }
+  ],
+  "rawMarkdown": "# PyTorch Essentials for Transformers\n\n> Part of [[00 - Building GPT From Scratch]] — Reference\n> Related: [[04 - Training Loop & Optimization]] | [[12 - Full GPT Architecture]]\n\n---\n\n## 1. Dropout\n\n### What It Does\n\nDuring **training**, randomly sets a fraction of elements to zero:\n\n```python\nself.dropout = nn.Dropout(p=0.2)\n# 20% of values randomly zeroed each forward pass\n# Remaining values scaled by 1/(1-p) = 1.25 to maintain expected sum\n```\n\nDuring **evaluation** (`model.eval()`), dropout is **disabled** — all values pass through unchanged.\n\n### Where Dropout Is Applied in Transformers\n\n```python\n# 1. After attention weights (before multiplying with V)\nwei = self.dropout(F.softmax(wei, dim=-1))\n\n# 2. After the output projection in multi-head attention\nout = self.dropout(self.proj(out))\n\n# 3. After the second linear layer in FFN\nself.net = nn.Sequential(\n    nn.Linear(n_embd, 4 * n_embd),\n    nn.ReLU(),\n    nn.Linear(4 * n_embd, n_embd),\n    nn.Dropout(dropout),  # ← here\n)\n```\n\n### Why Dropout Works\n\n- Forces the model to not rely on any single feature too heavily\n- Acts as an implicit ensemble — each forward pass trains a different \"sub-network\"\n- Improves generalization (reduces overfitting)\n- Particularly important for small datasets like Tiny Shakespeare\n\n### The Scaling Factor\n\nWhen dropout with probability `p` is applied:\n- A fraction `p` of values become 0\n- Remaining values are multiplied by `1/(1-p)`\n- This ensures the **expected value** of each element stays the same during training and inference\n\n```\nTraining:  x = [1.0, 0.0, 1.25, 1.25, 0.0]  (p=0.2, some zeroed, rest scaled)\nInference: x = [1.0, 1.0, 1.0,  1.0,  1.0]  (no dropout, original values)\nBoth have expected sum = 5.0\n```\n\n---\n\n## 2. `register_buffer`\n\n### What It Does\n\n```python\nself.register_buffer(\"tril\", torch.tril(torch.ones(block_size, block_size)))\n```\n\nStores a tensor as part of the module's state that is **NOT a learnable parameter**.\n\n### Buffer vs Parameter vs Regular Attribute\n\n| Storage | `nn.Parameter` | `register_buffer` | Regular attribute (`self.x = tensor`) |\n|---------|----------------|-------------------|--------------------------------------|\n| In `model.parameters()` | Yes | No | No |\n| In `model.state_dict()` | Yes | Yes | No |\n| Moved by `model.to(device)` | Yes | Yes | No |\n| Receives gradients | Yes | No | No |\n| Saved/loaded with model | Yes | Yes | No |\n\n### When to Use Each\n\n- **`nn.Parameter`**: Learnable weights (Q/K/V projections, embedding tables, etc.)\n- **`register_buffer`**: Constants needed during computation (causal mask, positional encodings if fixed)\n- **Regular attribute**: Scalar config values (dropout rate, head_size) — things that don't need to move to GPU\n\n### Why the Causal Mask Is a Buffer\n\n```python\nself.register_buffer(\"tril\", torch.tril(torch.ones(block_size, block_size)))\n```\n\nThe triangular mask:\n- Is **constant** — never changes during training (no gradients needed)\n- Must be on the **same device** as the model tensors (needs `.to(device)`)\n- Should be **saved** with the model checkpoint\n- → Perfect use case for `register_buffer`\n\n---\n\n## 3. Device Management\n\n### The Core Rule\n\nAll tensors participating in a computation **must be on the same device**.\n\n```python\n# Check device\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n\n# Move model to device\nmodel = model.to(device)\n\n# Move data to device\nx, y = x.to(device), y.to(device)\n```\n\n### The `ensure_device` Helper\n\n```python\ndef ensure_device(data, device):\n    \"\"\"Ensure data is on the specified device.\"\"\"\n    if data.device != device:\n        return data.to(device)\n    return data\n```\n\nAvoids redundant `.to()` calls when data is already on the correct device.\n\n### Common Device Errors\n\n| Error | Cause | Fix |\n|-------|-------|-----|\n| `RuntimeError: Expected all tensors to be on the same device` | Model on CUDA, data on CPU (or vice versa) | `.to(device)` on both |\n| `RuntimeError: CUDA out of memory` | Tensor too large for GPU | Reduce batch_size, use gradient checkpointing |\n| Model gives wrong device after loading | Loaded with `map_location` mismatch | `torch.load(path, map_location=device)` |\n\n### Getting Device from Model\n\n```python\ndevice = next(model.parameters()).device\n```\n\nGrabs the device of the first parameter — reliable way to match new tensors to the model's device.\n\n---\n\n## 4. Reproducibility\n\n```python\ndef set_seed(seed=1337):\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    os.environ[\"PYTHONHASHSEED\"] = str(seed)\n    random.seed(seed)\n    np.random.seed(seed)\n    torch.manual_seed(seed)\n    if device == \"cuda\":\n        torch.cuda.manual_seed(seed)\n        torch.cuda.manual_seed_all(seed)       # for multi-GPU\n        torch.backends.cudnn.deterministic = True\n        torch.backends.cudnn.benchmark = False\n```\n\n### What Each Line Controls\n\n| Line | Controls |\n|------|----------|\n| `PYTHONHASHSEED` | Python dict/set ordering |\n| `random.seed` | Python's `random` module |\n| `np.random.seed` | NumPy's random number generator |\n| `torch.manual_seed` | PyTorch CPU random ops |\n| `torch.cuda.manual_seed` | PyTorch CUDA random ops (current GPU) |\n| `torch.cuda.manual_seed_all` | PyTorch CUDA random ops (all GPUs) |\n| `cudnn.deterministic = True` | Forces deterministic CUDA algorithms |\n| `cudnn.benchmark = False` | Disables auto-tuning (which can be non-deterministic) |\n\n> [!warning] Performance Trade-off\n> `deterministic = True` and `benchmark = False` can **reduce training speed** by 10-20% because:\n> - Deterministic algorithms are often slower than their non-deterministic counterparts\n> - Benchmark mode auto-selects the fastest algorithm for each operation\n>\n> Use these settings for debugging and verification only. Disable in production training.\n\n---\n\n## 5. `model.eval()` vs `torch.no_grad()`\n\nThese serve **different purposes** and are often used together:\n\n### `model.eval()`\n\n```python\nmodel.eval()\n```\n\nChanges the **behavior** of certain layers:\n- **Dropout**: Disabled (all neurons active)\n- **BatchNorm**: Uses running statistics instead of batch statistics\n- Does **NOT** disable gradient computation\n\n### `torch.no_grad()`\n\n```python\nwith torch.no_grad():\n    logits, loss = model(x, y)\n```\n\nDisables **gradient tracking**:\n- No computational graph is built\n- Saves memory (no need to store intermediate values for backprop)\n- Faster forward passes\n- Does **NOT** change layer behavior (dropout still active if model is in train mode)\n\n### Using Them Together (Evaluation)\n\n```python\nmodel.eval()                  # disable dropout, use running stats\nwith torch.no_grad():         # disable gradient tracking\n    logits, loss = model(x, y)\nmodel.train()                 # re-enable training behavior\n```\n\n| Scenario | `model.eval()` | `torch.no_grad()` |\n|----------|----------------|-------------------|\n| Training | No | No |\n| Validation/evaluation | Yes | Yes |\n| Generation/inference | Yes | Yes |\n| Debugging forward pass | Maybe | Optional |\n\n---\n\n## 6. `.item()` — Extracting Python Numbers\n\n```python\nloss_value = loss.item()  # tensor(2.4531) → 2.4531 (Python float)\n```\n\n### Why Use `.item()`?\n\nWithout `.item()`, you store the full tensor with its computational graph:\n\n```python\n# BAD — stores tensor + computational graph → memory leak\nlosses.append(loss)\n\n# GOOD — stores just the number\nlosses.append(loss.item())\n```\n\nOnly works on **single-element tensors**. For multi-element tensors, use `.tolist()`.\n\n---\n\n## 7. `nn.Sequential` vs `nn.ModuleList`\n\n### `nn.Sequential`\n\n```python\nself.blocks = nn.Sequential(\n    *[Block(n_embd, n_head=n_head) for _ in range(n_layer)]\n)\n\n# Usage: automatic chaining\nx = self.blocks(x)  # passes through all blocks sequentially\n```\n\n- Automatically chains modules: output of one is input to next\n- Simple and clean for linear pipelines\n\n### `nn.ModuleList`\n\n```python\nself.heads = nn.ModuleList(\n    [Head(n_embd, head_size) for _ in range(num_heads)]\n)\n\n# Usage: manual iteration\nout = torch.cat([h(x) for h in self.heads], dim=-1)\n```\n\n- Stores modules in a list but does **not** chain them automatically\n- Use when you need custom forward logic (parallel execution, skipping, etc.)\n\n### Why Not a Plain Python List?\n\n```python\n# BAD — parameters won't be found by model.parameters()\nself.heads = [Head() for _ in range(4)]\n\n# GOOD — properly registered as submodules\nself.heads = nn.ModuleList([Head() for _ in range(4)])\n```\n\nPlain lists don't register contained modules with PyTorch's parameter tracking system. Use `nn.ModuleList` or `nn.Sequential`.\n\n---\n\n## 8. Tensor Operations Cheat Sheet\n\n| Operation | Code | Output Shape |\n|-----------|------|-------------|\n| Matrix multiply | `A @ B` or `torch.matmul(A, B)` | Standard matmul rules |\n| Transpose last two dims | `A.transpose(-2, -1)` | Swaps T and C in (B, T, C) |\n| Reshape (no copy) | `A.view(B*T, C)` | Same data, different shape |\n| Concatenate | `torch.cat([a, b], dim=-1)` | Joins along specified dim |\n| Stack | `torch.stack([a, b])` | Creates new dimension |\n| Broadcast add | `(B,T,C) + (T,C)` | Broadcasts across batch |\n| Lower triangular | `torch.tril(A)` | Zeros above diagonal |\n| Random integers | `torch.randint(high, (size,))` | Uniform random ints |\n| Range | `torch.arange(n)` | `[0, 1, ..., n-1]` |\n\n---\n\n## 9. Common Debugging Patterns\n\n### Check Tensor Shapes\n\n```python\nprint(f\"x shape: {x.shape}, device: {x.device}, dtype: {x.dtype}\")\n```\n\n### Check for NaN/Inf\n\n```python\nassert not torch.isnan(loss), \"Loss is NaN!\"\nassert not torch.isinf(loss), \"Loss is Inf!\"\n```\n\n### Check Gradient Flow\n\n```python\nfor name, param in model.named_parameters():\n    if param.grad is not None:\n        print(f\"{name}: grad mean={param.grad.mean():.6f}, \"\n              f\"grad std={param.grad.std():.6f}\")\n```\n\n### Check Parameter Devices\n\n```python\nfor name, param in model.named_parameters():\n    print(f\"{name} is on device: {param.device}\")\n```\n\n---\n\n## Related Notes\n\n- **Training loop**: [[04 - Training Loop & Optimization]]\n- **Dropout in context**: [[10 - Residual Connections & Layer Normalization]]\n- **Buffers for mask**: [[07 - Self-Attention Mechanism]]\n- **Model architecture**: [[12 - Full GPT Architecture]]\n",
+  "processedMarkdown": "# PyTorch Essentials for Transformers\n\n> Part of <a href=\"topic.html?id=index\" class=\"wikilink\">00 - Building GPT From Scratch</a> — Reference\n> Related: <a href=\"topic.html?id=04---training-loop-optimization\" class=\"wikilink\">04 - Training Loop & Optimization</a> | <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a>\n\n---\n\n## 1. Dropout\n\n### What It Does\n\nDuring **training**, randomly sets a fraction of elements to zero:\n\n```python\nself.dropout = nn.Dropout(p=0.2)\n# 20% of values randomly zeroed each forward pass\n# Remaining values scaled by 1/(1-p) = 1.25 to maintain expected sum\n```\n\nDuring **evaluation** (`model.eval()`), dropout is **disabled** — all values pass through unchanged.\n\n### Where Dropout Is Applied in Transformers\n\n```python\n# 1. After attention weights (before multiplying with V)\nwei = self.dropout(F.softmax(wei, dim=-1))\n\n# 2. After the output projection in multi-head attention\nout = self.dropout(self.proj(out))\n\n# 3. After the second linear layer in FFN\nself.net = nn.Sequential(\n    nn.Linear(n_embd, 4 * n_embd),\n    nn.ReLU(),\n    nn.Linear(4 * n_embd, n_embd),\n    nn.Dropout(dropout),  # ← here\n)\n```\n\n### Why Dropout Works\n\n- Forces the model to not rely on any single feature too heavily\n- Acts as an implicit ensemble — each forward pass trains a different \"sub-network\"\n- Improves generalization (reduces overfitting)\n- Particularly important for small datasets like Tiny Shakespeare\n\n### The Scaling Factor\n\nWhen dropout with probability `p` is applied:\n- A fraction `p` of values become 0\n- Remaining values are multiplied by `1/(1-p)`\n- This ensures the **expected value** of each element stays the same during training and inference\n\n```\nTraining:  x = [1.0, 0.0, 1.25, 1.25, 0.0]  (p=0.2, some zeroed, rest scaled)\nInference: x = [1.0, 1.0, 1.0,  1.0,  1.0]  (no dropout, original values)\nBoth have expected sum = 5.0\n```\n\n---\n\n## 2. `register_buffer`\n\n### What It Does\n\n```python\nself.register_buffer(\"tril\", torch.tril(torch.ones(block_size, block_size)))\n```\n\nStores a tensor as part of the module's state that is **NOT a learnable parameter**.\n\n### Buffer vs Parameter vs Regular Attribute\n\n| Storage | `nn.Parameter` | `register_buffer` | Regular attribute (`self.x = tensor`) |\n|---------|----------------|-------------------|--------------------------------------|\n| In `model.parameters()` | Yes | No | No |\n| In `model.state_dict()` | Yes | Yes | No |\n| Moved by `model.to(device)` | Yes | Yes | No |\n| Receives gradients | Yes | No | No |\n| Saved/loaded with model | Yes | Yes | No |\n\n### When to Use Each\n\n- **`nn.Parameter`**: Learnable weights (Q/K/V projections, embedding tables, etc.)\n- **`register_buffer`**: Constants needed during computation (causal mask, positional encodings if fixed)\n- **Regular attribute**: Scalar config values (dropout rate, head_size) — things that don't need to move to GPU\n\n### Why the Causal Mask Is a Buffer\n\n```python\nself.register_buffer(\"tril\", torch.tril(torch.ones(block_size, block_size)))\n```\n\nThe triangular mask:\n- Is **constant** — never changes during training (no gradients needed)\n- Must be on the **same device** as the model tensors (needs `.to(device)`)\n- Should be **saved** with the model checkpoint\n- → Perfect use case for `register_buffer`\n\n---\n\n## 3. Device Management\n\n### The Core Rule\n\nAll tensors participating in a computation **must be on the same device**.\n\n```python\n# Check device\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n\n# Move model to device\nmodel = model.to(device)\n\n# Move data to device\nx, y = x.to(device), y.to(device)\n```\n\n### The `ensure_device` Helper\n\n```python\ndef ensure_device(data, device):\n    \"\"\"Ensure data is on the specified device.\"\"\"\n    if data.device != device:\n        return data.to(device)\n    return data\n```\n\nAvoids redundant `.to()` calls when data is already on the correct device.\n\n### Common Device Errors\n\n| Error | Cause | Fix |\n|-------|-------|-----|\n| `RuntimeError: Expected all tensors to be on the same device` | Model on CUDA, data on CPU (or vice versa) | `.to(device)` on both |\n| `RuntimeError: CUDA out of memory` | Tensor too large for GPU | Reduce batch_size, use gradient checkpointing |\n| Model gives wrong device after loading | Loaded with `map_location` mismatch | `torch.load(path, map_location=device)` |\n\n### Getting Device from Model\n\n```python\ndevice = next(model.parameters()).device\n```\n\nGrabs the device of the first parameter — reliable way to match new tensors to the model's device.\n\n---\n\n## 4. Reproducibility\n\n```python\ndef set_seed(seed=1337):\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    os.environ[\"PYTHONHASHSEED\"] = str(seed)\n    random.seed(seed)\n    np.random.seed(seed)\n    torch.manual_seed(seed)\n    if device == \"cuda\":\n        torch.cuda.manual_seed(seed)\n        torch.cuda.manual_seed_all(seed)       # for multi-GPU\n        torch.backends.cudnn.deterministic = True\n        torch.backends.cudnn.benchmark = False\n```\n\n### What Each Line Controls\n\n| Line | Controls |\n|------|----------|\n| `PYTHONHASHSEED` | Python dict/set ordering |\n| `random.seed` | Python's `random` module |\n| `np.random.seed` | NumPy's random number generator |\n| `torch.manual_seed` | PyTorch CPU random ops |\n| `torch.cuda.manual_seed` | PyTorch CUDA random ops (current GPU) |\n| `torch.cuda.manual_seed_all` | PyTorch CUDA random ops (all GPUs) |\n| `cudnn.deterministic = True` | Forces deterministic CUDA algorithms |\n| `cudnn.benchmark = False` | Disables auto-tuning (which can be non-deterministic) |\n\n<div class=\"callout callout-warning\">\n<div class=\"callout-header\">🚨 Warning</div>\n<div class=\"callout-body\">`deterministic = True` and `benchmark = False` can **reduce training speed** by 10-20% because:\n- Deterministic algorithms are often slower than their non-deterministic counterparts\n- Benchmark mode auto-selects the fastest algorithm for each operation\n\nUse these settings for debugging and verification only. Disable in production training.</div>\n</div>\n\n---\n\n## 5. `model.eval()` vs `torch.no_grad()`\n\nThese serve **different purposes** and are often used together:\n\n### `model.eval()`\n\n```python\nmodel.eval()\n```\n\nChanges the **behavior** of certain layers:\n- **Dropout**: Disabled (all neurons active)\n- **BatchNorm**: Uses running statistics instead of batch statistics\n- Does **NOT** disable gradient computation\n\n### `torch.no_grad()`\n\n```python\nwith torch.no_grad():\n    logits, loss = model(x, y)\n```\n\nDisables **gradient tracking**:\n- No computational graph is built\n- Saves memory (no need to store intermediate values for backprop)\n- Faster forward passes\n- Does **NOT** change layer behavior (dropout still active if model is in train mode)\n\n### Using Them Together (Evaluation)\n\n```python\nmodel.eval()                  # disable dropout, use running stats\nwith torch.no_grad():         # disable gradient tracking\n    logits, loss = model(x, y)\nmodel.train()                 # re-enable training behavior\n```\n\n| Scenario | `model.eval()` | `torch.no_grad()` |\n|----------|----------------|-------------------|\n| Training | No | No |\n| Validation/evaluation | Yes | Yes |\n| Generation/inference | Yes | Yes |\n| Debugging forward pass | Maybe | Optional |\n\n---\n\n## 6. `.item()` — Extracting Python Numbers\n\n```python\nloss_value = loss.item()  # tensor(2.4531) → 2.4531 (Python float)\n```\n\n### Why Use `.item()`?\n\nWithout `.item()`, you store the full tensor with its computational graph:\n\n```python\n# BAD — stores tensor + computational graph → memory leak\nlosses.append(loss)\n\n# GOOD — stores just the number\nlosses.append(loss.item())\n```\n\nOnly works on **single-element tensors**. For multi-element tensors, use `.tolist()`.\n\n---\n\n## 7. `nn.Sequential` vs `nn.ModuleList`\n\n### `nn.Sequential`\n\n```python\nself.blocks = nn.Sequential(\n    *[Block(n_embd, n_head=n_head) for _ in range(n_layer)]\n)\n\n# Usage: automatic chaining\nx = self.blocks(x)  # passes through all blocks sequentially\n```\n\n- Automatically chains modules: output of one is input to next\n- Simple and clean for linear pipelines\n\n### `nn.ModuleList`\n\n```python\nself.heads = nn.ModuleList(\n    [Head(n_embd, head_size) for _ in range(num_heads)]\n)\n\n# Usage: manual iteration\nout = torch.cat([h(x) for h in self.heads], dim=-1)\n```\n\n- Stores modules in a list but does **not** chain them automatically\n- Use when you need custom forward logic (parallel execution, skipping, etc.)\n\n### Why Not a Plain Python List?\n\n```python\n# BAD — parameters won't be found by model.parameters()\nself.heads = [Head() for _ in range(4)]\n\n# GOOD — properly registered as submodules\nself.heads = nn.ModuleList([Head() for _ in range(4)])\n```\n\nPlain lists don't register contained modules with PyTorch's parameter tracking system. Use `nn.ModuleList` or `nn.Sequential`.\n\n---\n\n## 8. Tensor Operations Cheat Sheet\n\n| Operation | Code | Output Shape |\n|-----------|------|-------------|\n| Matrix multiply | `A @ B` or `torch.matmul(A, B)` | Standard matmul rules |\n| Transpose last two dims | `A.transpose(-2, -1)` | Swaps T and C in (B, T, C) |\n| Reshape (no copy) | `A.view(B*T, C)` | Same data, different shape |\n| Concatenate | `torch.cat([a, b], dim=-1)` | Joins along specified dim |\n| Stack | `torch.stack([a, b])` | Creates new dimension |\n| Broadcast add | `(B,T,C) + (T,C)` | Broadcasts across batch |\n| Lower triangular | `torch.tril(A)` | Zeros above diagonal |\n| Random integers | `torch.randint(high, (size,))` | Uniform random ints |\n| Range | `torch.arange(n)` | `[0, 1, ..., n-1]` |\n\n---\n\n## 9. Common Debugging Patterns\n\n### Check Tensor Shapes\n\n```python\nprint(f\"x shape: {x.shape}, device: {x.device}, dtype: {x.dtype}\")\n```\n\n### Check for NaN/Inf\n\n```python\nassert not torch.isnan(loss), \"Loss is NaN!\"\nassert not torch.isinf(loss), \"Loss is Inf!\"\n```\n\n### Check Gradient Flow\n\n```python\nfor name, param in model.named_parameters():\n    if param.grad is not None:\n        print(f\"{name}: grad mean={param.grad.mean():.6f}, \"\n              f\"grad std={param.grad.std():.6f}\")\n```\n\n### Check Parameter Devices\n\n```python\nfor name, param in model.named_parameters():\n    print(f\"{name} is on device: {param.device}\")\n```\n\n---\n\n## Related Notes\n\n- **Training loop**: <a href=\"topic.html?id=04---training-loop-optimization\" class=\"wikilink\">04 - Training Loop & Optimization</a>\n- **Dropout in context**: <a href=\"topic.html?id=10---residual-connections-layer-normalization\" class=\"wikilink\">10 - Residual Connections & Layer Normalization</a>\n- **Buffers for mask**: <a href=\"topic.html?id=07---self-attention-mechanism\" class=\"wikilink\">07 - Self-Attention Mechanism</a>\n- **Model architecture**: <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a>\n",
+  "openQuestions": []
+}

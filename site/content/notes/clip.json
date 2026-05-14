@@ -1,0 +1,80 @@
+{
+  "id": "clip",
+  "title": "CLIP",
+  "tier": "explore",
+  "category": "Beyond Text",
+  "categoryQuestion": "How do transformers handle other modalities?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "CLIP learns shared vision-language representations by training an image encoder and a text encoder to match image-text pairs using contrastive loss, enabling powerful zero-shot visual classification.",
+  "prereqs": [
+    "12 - Full GPT Architecture",
+    "ViT (Vision Transformer)"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "CLIP (Contrastive Language-Image Pretraining)",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "\nCLIP learns shared vision-language representations by training an image encoder and a text encoder to match image-text pairs using contrastive loss, enabling powerful zero-shot visual classification.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "\nCLIP is the bridge between language models and vision. It's the foundation for most modern multimodal AI and uses contrastive learning — a training objective I haven't encountered in my GPT work.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "\n- builds-on [[12 - Full GPT Architecture]] — CLIP's text encoder is a transformer\n- builds-on [[ViT (Vision Transformer)]] — CLIP's image encoder can be a ViT\n- Two encoders: one for images, one for text. Both produce embeddings in the same space.\n- Contrastive loss: matching image-text pairs should have similar embeddings; non-matching pairs should be far apart\n- Zero-shot transfer: describe any class in text, embed it, compare to image embeddings — no task-specific training needed\n- This is how \"open vocabulary\" classification works\n- enables [[Flamingo & LLaVA]] — these build on CLIP's vision encoder\n- Not sure how contrastive loss works mathematically\n- Not sure how the shared embedding space is structured\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "\n- [ ] How does contrastive loss (InfoNCE) work mathematically?\n- [ ] How large is the training dataset? (400M image-text pairs?)\n- [ ] Why does shared embedding space enable zero-shot transfer?\n- [ ] How is CLIP used as a building block in larger multimodal systems?\n- [ ] What are CLIP's limitations? (spatial reasoning, counting, etc.)\n- [ ] How does SigLIP improve on CLIP?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "\n- Radford et al. 2021 — [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020)"
+    }
+  ],
+  "rawMarkdown": "# CLIP (Contrastive Language-Image Pretraining)\n\n## One sentence\n\nCLIP learns shared vision-language representations by training an image encoder and a text encoder to match image-text pairs using contrastive loss, enabling powerful zero-shot visual classification.\n\n## Why I care\n\nCLIP is the bridge between language models and vision. It's the foundation for most modern multimodal AI and uses contrastive learning — a training objective I haven't encountered in my GPT work.\n\n## My current understanding\n\n- builds-on [[12 - Full GPT Architecture]] — CLIP's text encoder is a transformer\n- builds-on [[ViT (Vision Transformer)]] — CLIP's image encoder can be a ViT\n- Two encoders: one for images, one for text. Both produce embeddings in the same space.\n- Contrastive loss: matching image-text pairs should have similar embeddings; non-matching pairs should be far apart\n- Zero-shot transfer: describe any class in text, embed it, compare to image embeddings — no task-specific training needed\n- This is how \"open vocabulary\" classification works\n- enables [[Flamingo & LLaVA]] — these build on CLIP's vision encoder\n- Not sure how contrastive loss works mathematically\n- Not sure how the shared embedding space is structured\n\n## Open questions\n\n- [ ] How does contrastive loss (InfoNCE) work mathematically?\n- [ ] How large is the training dataset? (400M image-text pairs?)\n- [ ] Why does shared embedding space enable zero-shot transfer?\n- [ ] How is CLIP used as a building block in larger multimodal systems?\n- [ ] What are CLIP's limitations? (spatial reasoning, counting, etc.)\n- [ ] How does SigLIP improve on CLIP?\n\n## Notes\n\n## Resources\n\n- Radford et al. 2021 — [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020)",
+  "processedMarkdown": "# CLIP (Contrastive Language-Image Pretraining)\n\n## One sentence\n\nCLIP learns shared vision-language representations by training an image encoder and a text encoder to match image-text pairs using contrastive loss, enabling powerful zero-shot visual classification.\n\n## Why I care\n\nCLIP is the bridge between language models and vision. It's the foundation for most modern multimodal AI and uses contrastive learning — a training objective I haven't encountered in my GPT work.\n\n## My current understanding\n\n- builds-on <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a> — CLIP's text encoder is a transformer\n- builds-on <a href=\"topic.html?id=vit-vision-transformer\" class=\"wikilink\">ViT (Vision Transformer)</a> — CLIP's image encoder can be a ViT\n- Two encoders: one for images, one for text. Both produce embeddings in the same space.\n- Contrastive loss: matching image-text pairs should have similar embeddings; non-matching pairs should be far apart\n- Zero-shot transfer: describe any class in text, embed it, compare to image embeddings — no task-specific training needed\n- This is how \"open vocabulary\" classification works\n- enables <a href=\"topic.html?id=flamingo-llava\" class=\"wikilink\">Flamingo & LLaVA</a> — these build on CLIP's vision encoder\n- Not sure how contrastive loss works mathematically\n- Not sure how the shared embedding space is structured\n\n## Open questions\n\n- [ ] How does contrastive loss (InfoNCE) work mathematically?\n- [ ] How large is the training dataset? (400M image-text pairs?)\n- [ ] Why does shared embedding space enable zero-shot transfer?\n- [ ] How is CLIP used as a building block in larger multimodal systems?\n- [ ] What are CLIP's limitations? (spatial reasoning, counting, etc.)\n- [ ] How does SigLIP improve on CLIP?\n\n## Notes\n\n## Resources\n\n- Radford et al. 2021 — [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How does contrastive loss (InfoNCE) work mathematically?"
+    },
+    {
+      "done": false,
+      "text": "How large is the training dataset? (400M image-text pairs?)"
+    },
+    {
+      "done": false,
+      "text": "Why does shared embedding space enable zero-shot transfer?"
+    },
+    {
+      "done": false,
+      "text": "How is CLIP used as a building block in larger multimodal systems?"
+    },
+    {
+      "done": false,
+      "text": "What are CLIP's limitations? (spatial reasoning, counting, etc.)"
+    },
+    {
+      "done": false,
+      "text": "How does SigLIP improve on CLIP?"
+    }
+  ],
+  "learningOrder": null
+}

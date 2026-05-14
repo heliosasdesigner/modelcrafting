@@ -1,0 +1,80 @@
+{
+  "id": "transformer-xl",
+  "title": "Transformer-XL",
+  "tier": "explore",
+  "category": "Long & Cheap Context",
+  "categoryQuestion": "How do we handle more tokens affordably?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "Transformer-XL adds segment-level recurrence so the model can reuse hidden states from previous segments, breaking the fixed-length context limitation.",
+  "prereqs": [
+    "13 - Positional Encoding",
+    "02 - Batching & Data Loading"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Transformer-XL",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "Transformer-XL adds segment-level recurrence so the model can reuse hidden states from previous segments, breaking the fixed-length context limitation.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "My GPT processes independent chunks with no memory between them — context fragmentation. Transformer-XL was the first major approach to extending effective context beyond fixed segments.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[02 - Batching & Data Loading]] — I understand block_size as the context window and how chunks are independent\n- builds-on [[13 - Positional Encoding]] — XL needed a new positional scheme for cross-segment attention\n- My model: each batch is independent. The model sees block_size tokens and nothing before that.\n- Transformer-XL: caches hidden states from the previous segment and allows attention over them\n- This means the effective context is longer than block_size without recomputing everything\n- Combined recurrence with a relative positional scheme\n- Not sure how the caching mechanism works\n- Not sure how gradients flow through cached states (or if they do)\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] How does the segment-level recurrence cache work? What's stored between segments?\n- [ ] Do gradients flow through the cached states or are they detached?\n- [ ] How does the relative positional encoding in XL work?\n- [ ] Why didn't Transformer-XL become the standard approach? What replaced it?\n- [ ] How does this compare to just making block_size bigger?\n- [ ] Could I add segment recurrence to my GPT code?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Dai et al. 2019 — [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](https://arxiv.org/abs/1901.02860)"
+    }
+  ],
+  "rawMarkdown": "# Transformer-XL\n\n## One sentence\nTransformer-XL adds segment-level recurrence so the model can reuse hidden states from previous segments, breaking the fixed-length context limitation.\n\n## Why I care\nMy GPT processes independent chunks with no memory between them — context fragmentation. Transformer-XL was the first major approach to extending effective context beyond fixed segments.\n\n## My current understanding\n- builds-on [[02 - Batching & Data Loading]] — I understand block_size as the context window and how chunks are independent\n- builds-on [[13 - Positional Encoding]] — XL needed a new positional scheme for cross-segment attention\n- My model: each batch is independent. The model sees block_size tokens and nothing before that.\n- Transformer-XL: caches hidden states from the previous segment and allows attention over them\n- This means the effective context is longer than block_size without recomputing everything\n- Combined recurrence with a relative positional scheme\n- Not sure how the caching mechanism works\n- Not sure how gradients flow through cached states (or if they do)\n\n## Open questions\n- [ ] How does the segment-level recurrence cache work? What's stored between segments?\n- [ ] Do gradients flow through the cached states or are they detached?\n- [ ] How does the relative positional encoding in XL work?\n- [ ] Why didn't Transformer-XL become the standard approach? What replaced it?\n- [ ] How does this compare to just making block_size bigger?\n- [ ] Could I add segment recurrence to my GPT code?\n\n## Notes\n\n## Resources\n- Dai et al. 2019 — [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](https://arxiv.org/abs/1901.02860)",
+  "processedMarkdown": "# Transformer-XL\n\n## One sentence\nTransformer-XL adds segment-level recurrence so the model can reuse hidden states from previous segments, breaking the fixed-length context limitation.\n\n## Why I care\nMy GPT processes independent chunks with no memory between them — context fragmentation. Transformer-XL was the first major approach to extending effective context beyond fixed segments.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=02---batching-data-loading\" class=\"wikilink\">02 - Batching & Data Loading</a> — I understand block_size as the context window and how chunks are independent\n- builds-on <a href=\"topic.html?id=13---positional-encoding\" class=\"wikilink\">13 - Positional Encoding</a> — XL needed a new positional scheme for cross-segment attention\n- My model: each batch is independent. The model sees block_size tokens and nothing before that.\n- Transformer-XL: caches hidden states from the previous segment and allows attention over them\n- This means the effective context is longer than block_size without recomputing everything\n- Combined recurrence with a relative positional scheme\n- Not sure how the caching mechanism works\n- Not sure how gradients flow through cached states (or if they do)\n\n## Open questions\n- [ ] How does the segment-level recurrence cache work? What's stored between segments?\n- [ ] Do gradients flow through the cached states or are they detached?\n- [ ] How does the relative positional encoding in XL work?\n- [ ] Why didn't Transformer-XL become the standard approach? What replaced it?\n- [ ] How does this compare to just making block_size bigger?\n- [ ] Could I add segment recurrence to my GPT code?\n\n## Notes\n\n## Resources\n- Dai et al. 2019 — [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](https://arxiv.org/abs/1901.02860)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How does the segment-level recurrence cache work? What's stored between segments?"
+    },
+    {
+      "done": false,
+      "text": "Do gradients flow through the cached states or are they detached?"
+    },
+    {
+      "done": false,
+      "text": "How does the relative positional encoding in XL work?"
+    },
+    {
+      "done": false,
+      "text": "Why didn't Transformer-XL become the standard approach? What replaced it?"
+    },
+    {
+      "done": false,
+      "text": "How does this compare to just making block_size bigger?"
+    },
+    {
+      "done": false,
+      "text": "Could I add segment recurrence to my GPT code?"
+    }
+  ],
+  "learningOrder": null
+}

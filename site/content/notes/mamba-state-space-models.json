@@ -1,0 +1,81 @@
+{
+  "id": "mamba-state-space-models",
+  "title": "Mamba & State-Space Models",
+  "tier": "explore",
+  "category": "Beyond Attention",
+  "categoryQuestion": "Can we move past quadratic attention?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "Mamba replaces attention with selective state-space layers that process sequences in linear time, achieving strong long-sequence performance without the quadratic cost of attention.",
+  "prereqs": [],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Mamba & State-Space Models",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "\nMamba replaces attention with selective state-space layers that process sequences in linear time, achieving strong long-sequence performance without the quadratic cost of attention.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "\n\"Transformer vs RNN\" is NOT over. The field is actively revisiting memory-like and state-space ideas. Mamba challenges the assumption that attention is the only viable sequence mechanism.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "\n- contrast [[07 - Self-Attention Mechanism]] — attention looks at all pairs; Mamba processes sequentially like an RNN but with better memory\n- contrast [[06 - The Math Behind Self-Attention]] — attention is O(n²); Mamba is O(n)\n- Earlier subquadratic models struggled because they lacked content-based reasoning\n- Mamba introduces \"selective\" state spaces — the state transition depends on the input content\n- It has a hardware-aware recurrent algorithm for efficient GPU execution\n- Linear scaling with sequence length\n- Mamba-2/SSD builds a theoretical bridge: \"Transformers are SSMs\" — attention and structured state-space models are more related than people thought\n- Not sure what a state-space model actually is mathematically\n- Not sure what \"selective\" means concretely\n- Not sure how Mamba compares to attention on actual tasks\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "\n- [ ] What is a state-space model (SSM)? What's the mathematical formulation?\n- [ ] What makes Mamba \"selective\" vs previous SSMs (S4)?\n- [ ] How does Mamba's hardware-aware algorithm work?\n- [ ] How does Mamba quality compare to transformers of similar size?\n- [ ] What is the \"Transformers are SSMs\" connection in Mamba-2?\n- [ ] Are hybrid models (some attention + some Mamba layers) the future?\n- [ ] Could I implement a simple SSM layer to compare with my attention implementation?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "\n- Gu & Dao 2023 — [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://arxiv.org/abs/2312.00752)\n- Dao & Gu 2024 — [Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality](https://arxiv.org/abs/2405.21060)"
+    }
+  ],
+  "rawMarkdown": "# Mamba & State-Space Models\n\n## One sentence\n\nMamba replaces attention with selective state-space layers that process sequences in linear time, achieving strong long-sequence performance without the quadratic cost of attention.\n\n## Why I care\n\n\"Transformer vs RNN\" is NOT over. The field is actively revisiting memory-like and state-space ideas. Mamba challenges the assumption that attention is the only viable sequence mechanism.\n\n## My current understanding\n\n- contrast [[07 - Self-Attention Mechanism]] — attention looks at all pairs; Mamba processes sequentially like an RNN but with better memory\n- contrast [[06 - The Math Behind Self-Attention]] — attention is O(n²); Mamba is O(n)\n- Earlier subquadratic models struggled because they lacked content-based reasoning\n- Mamba introduces \"selective\" state spaces — the state transition depends on the input content\n- It has a hardware-aware recurrent algorithm for efficient GPU execution\n- Linear scaling with sequence length\n- Mamba-2/SSD builds a theoretical bridge: \"Transformers are SSMs\" — attention and structured state-space models are more related than people thought\n- Not sure what a state-space model actually is mathematically\n- Not sure what \"selective\" means concretely\n- Not sure how Mamba compares to attention on actual tasks\n\n## Open questions\n\n- [ ] What is a state-space model (SSM)? What's the mathematical formulation?\n- [ ] What makes Mamba \"selective\" vs previous SSMs (S4)?\n- [ ] How does Mamba's hardware-aware algorithm work?\n- [ ] How does Mamba quality compare to transformers of similar size?\n- [ ] What is the \"Transformers are SSMs\" connection in Mamba-2?\n- [ ] Are hybrid models (some attention + some Mamba layers) the future?\n- [ ] Could I implement a simple SSM layer to compare with my attention implementation?\n\n## Notes\n\n## Resources\n\n- Gu & Dao 2023 — [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://arxiv.org/abs/2312.00752)\n- Dao & Gu 2024 — [Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality](https://arxiv.org/abs/2405.21060)",
+  "processedMarkdown": "# Mamba & State-Space Models\n\n## One sentence\n\nMamba replaces attention with selective state-space layers that process sequences in linear time, achieving strong long-sequence performance without the quadratic cost of attention.\n\n## Why I care\n\n\"Transformer vs RNN\" is NOT over. The field is actively revisiting memory-like and state-space ideas. Mamba challenges the assumption that attention is the only viable sequence mechanism.\n\n## My current understanding\n\n- contrast <a href=\"topic.html?id=07---self-attention-mechanism\" class=\"wikilink\">07 - Self-Attention Mechanism</a> — attention looks at all pairs; Mamba processes sequentially like an RNN but with better memory\n- contrast <a href=\"topic.html?id=06---the-math-behind-self-attention\" class=\"wikilink\">06 - The Math Behind Self-Attention</a> — attention is O(n²); Mamba is O(n)\n- Earlier subquadratic models struggled because they lacked content-based reasoning\n- Mamba introduces \"selective\" state spaces — the state transition depends on the input content\n- It has a hardware-aware recurrent algorithm for efficient GPU execution\n- Linear scaling with sequence length\n- Mamba-2/SSD builds a theoretical bridge: \"Transformers are SSMs\" — attention and structured state-space models are more related than people thought\n- Not sure what a state-space model actually is mathematically\n- Not sure what \"selective\" means concretely\n- Not sure how Mamba compares to attention on actual tasks\n\n## Open questions\n\n- [ ] What is a state-space model (SSM)? What's the mathematical formulation?\n- [ ] What makes Mamba \"selective\" vs previous SSMs (S4)?\n- [ ] How does Mamba's hardware-aware algorithm work?\n- [ ] How does Mamba quality compare to transformers of similar size?\n- [ ] What is the \"Transformers are SSMs\" connection in Mamba-2?\n- [ ] Are hybrid models (some attention + some Mamba layers) the future?\n- [ ] Could I implement a simple SSM layer to compare with my attention implementation?\n\n## Notes\n\n## Resources\n\n- Gu & Dao 2023 — [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://arxiv.org/abs/2312.00752)\n- Dao & Gu 2024 — [Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality](https://arxiv.org/abs/2405.21060)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "What is a state-space model (SSM)? What's the mathematical formulation?"
+    },
+    {
+      "done": false,
+      "text": "What makes Mamba \"selective\" vs previous SSMs (S4)?"
+    },
+    {
+      "done": false,
+      "text": "How does Mamba's hardware-aware algorithm work?"
+    },
+    {
+      "done": false,
+      "text": "How does Mamba quality compare to transformers of similar size?"
+    },
+    {
+      "done": false,
+      "text": "What is the \"Transformers are SSMs\" connection in Mamba-2?"
+    },
+    {
+      "done": false,
+      "text": "Are hybrid models (some attention + some Mamba layers) the future?"
+    },
+    {
+      "done": false,
+      "text": "Could I implement a simple SSM layer to compare with my attention implementation?"
+    }
+  ],
+  "learningOrder": 15
+}

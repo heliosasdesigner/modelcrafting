@@ -1,0 +1,75 @@
+{
+  "id": "pre-ln-rmsnorm",
+  "title": "Pre-LN & RMSNorm",
+  "tier": "explore",
+  "category": "Stable Training",
+  "categoryQuestion": "How do we stop training from blowing up?",
+  "depth": "concept",
+  "depthEmoji": "🟡",
+  "summary": "Where you place LayerNorm matters (pre-norm trains easier than post-norm), and RMSNorm simplifies LayerNorm by removing mean-centering while keeping rescaling.",
+  "prereqs": [
+    "10 - Residual Connections & Layer Normalization"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Pre-LN & RMSNorm",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "Where you place LayerNorm matters (pre-norm trains easier than post-norm), and RMSNorm simplifies LayerNorm by removing mean-centering while keeping rescaling.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "I already use pre-norm LayerNorm in my GPT. Understanding RMSNorm tells me what modern LLMs like LLaMA actually use and why they switched.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[10 - Residual Connections & Layer Normalization]] — I implemented pre-LN and understand gradient flow\n- Pre-LN (what I use): normalize before attention/FFN. Trains more easily, reduces warm-up sensitivity.\n- Post-LN (original paper): normalize after. Harder to train but some argue better performance.\n- RMSNorm: removes mean-centering from LayerNorm, keeps only rescaling. Computationally simpler.\n- RMSNorm is what LLaMA and most modern open LLMs use\n- Not sure why removing mean-centering is OK — doesn't that lose information?\n- Not sure how much faster RMSNorm actually is\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] Why is removing mean-centering acceptable? What does mean-centering actually contribute?\n- [ ] How much faster is RMSNorm vs LayerNorm in practice?\n- [ ] Could I swap RMSNorm into my GPT code? What would change?\n- [ ] What are the stability differences at scale between pre-LN and post-LN?\n- [ ] Is there empirical evidence that RMSNorm matches LayerNorm quality?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": "\n"
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Ba et al. 2016 — [Layer Normalization](https://arxiv.org/abs/1607.06450)\n- Zhang & Sennrich 2019 — [Root Mean Square Layer Normalization](https://proceedings.neurips.cc/paper/2019/hash/1e8a19426224ca89e83cef47f1e7f53b-Abstract.html)\n- Xiong et al. 2020 — [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745)"
+    }
+  ],
+  "rawMarkdown": "# Pre-LN & RMSNorm\n\n## One sentence\nWhere you place LayerNorm matters (pre-norm trains easier than post-norm), and RMSNorm simplifies LayerNorm by removing mean-centering while keeping rescaling.\n\n## Why I care\nI already use pre-norm LayerNorm in my GPT. Understanding RMSNorm tells me what modern LLMs like LLaMA actually use and why they switched.\n\n## My current understanding\n- builds-on [[10 - Residual Connections & Layer Normalization]] — I implemented pre-LN and understand gradient flow\n- Pre-LN (what I use): normalize before attention/FFN. Trains more easily, reduces warm-up sensitivity.\n- Post-LN (original paper): normalize after. Harder to train but some argue better performance.\n- RMSNorm: removes mean-centering from LayerNorm, keeps only rescaling. Computationally simpler.\n- RMSNorm is what LLaMA and most modern open LLMs use\n- Not sure why removing mean-centering is OK — doesn't that lose information?\n- Not sure how much faster RMSNorm actually is\n\n## Open questions\n- [ ] Why is removing mean-centering acceptable? What does mean-centering actually contribute?\n- [ ] How much faster is RMSNorm vs LayerNorm in practice?\n- [ ] Could I swap RMSNorm into my GPT code? What would change?\n- [ ] What are the stability differences at scale between pre-LN and post-LN?\n- [ ] Is there empirical evidence that RMSNorm matches LayerNorm quality?\n\n## Notes\n\n\n## Resources\n- Ba et al. 2016 — [Layer Normalization](https://arxiv.org/abs/1607.06450)\n- Zhang & Sennrich 2019 — [Root Mean Square Layer Normalization](https://proceedings.neurips.cc/paper/2019/hash/1e8a19426224ca89e83cef47f1e7f53b-Abstract.html)\n- Xiong et al. 2020 — [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745)",
+  "processedMarkdown": "# Pre-LN & RMSNorm\n\n## One sentence\nWhere you place LayerNorm matters (pre-norm trains easier than post-norm), and RMSNorm simplifies LayerNorm by removing mean-centering while keeping rescaling.\n\n## Why I care\nI already use pre-norm LayerNorm in my GPT. Understanding RMSNorm tells me what modern LLMs like LLaMA actually use and why they switched.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=10---residual-connections-layer-normalization\" class=\"wikilink\">10 - Residual Connections & Layer Normalization</a> — I implemented pre-LN and understand gradient flow\n- Pre-LN (what I use): normalize before attention/FFN. Trains more easily, reduces warm-up sensitivity.\n- Post-LN (original paper): normalize after. Harder to train but some argue better performance.\n- RMSNorm: removes mean-centering from LayerNorm, keeps only rescaling. Computationally simpler.\n- RMSNorm is what LLaMA and most modern open LLMs use\n- Not sure why removing mean-centering is OK — doesn't that lose information?\n- Not sure how much faster RMSNorm actually is\n\n## Open questions\n- [ ] Why is removing mean-centering acceptable? What does mean-centering actually contribute?\n- [ ] How much faster is RMSNorm vs LayerNorm in practice?\n- [ ] Could I swap RMSNorm into my GPT code? What would change?\n- [ ] What are the stability differences at scale between pre-LN and post-LN?\n- [ ] Is there empirical evidence that RMSNorm matches LayerNorm quality?\n\n## Notes\n\n\n## Resources\n- Ba et al. 2016 — [Layer Normalization](https://arxiv.org/abs/1607.06450)\n- Zhang & Sennrich 2019 — [Root Mean Square Layer Normalization](https://proceedings.neurips.cc/paper/2019/hash/1e8a19426224ca89e83cef47f1e7f53b-Abstract.html)\n- Xiong et al. 2020 — [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "Why is removing mean-centering acceptable? What does mean-centering actually contribute?"
+    },
+    {
+      "done": false,
+      "text": "How much faster is RMSNorm vs LayerNorm in practice?"
+    },
+    {
+      "done": false,
+      "text": "Could I swap RMSNorm into my GPT code? What would change?"
+    },
+    {
+      "done": false,
+      "text": "What are the stability differences at scale between pre-LN and post-LN?"
+    },
+    {
+      "done": false,
+      "text": "Is there empirical evidence that RMSNorm matches LayerNorm quality?"
+    }
+  ],
+  "learningOrder": 4
+}

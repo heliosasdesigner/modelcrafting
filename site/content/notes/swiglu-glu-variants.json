@@ -1,0 +1,75 @@
+{
+  "id": "swiglu-glu-variants",
+  "title": "SwiGLU & GLU Variants",
+  "tier": "explore",
+  "category": "Stable Training",
+  "categoryQuestion": "How do we stop training from blowing up?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "Replacing the plain ReLU/GELU activation in the FFN with a gated linear unit (GLU) variant — especially SwiGLU — consistently improves transformer quality.",
+  "prereqs": [
+    "09 - Feed-Forward Networks"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "SwiGLU & GLU Variants",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "Replacing the plain ReLU/GELU activation in the FFN with a gated linear unit (GLU) variant — especially SwiGLU — consistently improves transformer quality.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "My FFN uses a simple ReLU or GELU activation. The FFN holds ~2/3 of each block's parameters, so improving it has outsized impact. SwiGLU is what LLaMA and most modern LLMs use.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[09 - Feed-Forward Networks]] — I understand the expand-contract FFN pattern and ReLU vs GELU\n- contrast [[09 - Feed-Forward Networks]] — SwiGLU changes the FFN from `Linear → ReLU → Linear` to a gated structure\n- GLU = Gated Linear Unit. The idea is to add a multiplicative gate inside the FFN.\n- SwiGLU specifically uses the Swish activation function in the gate.\n- The FFN goes from two weight matrices to three (gate, up-project, down-project).\n- This reportedly gives better quality than plain ReLU or GELU.\n- Not sure how the gating mechanism works mathematically.\n- Not sure why gating helps — what does it let the network do that ReLU doesn't?\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] What is the GLU mechanism mathematically? How does gating work?\n- [ ] Why does gating improve quality? What can it express that ReLU can't?\n- [ ] SwiGLU adds a third weight matrix — does that change parameter count?\n- [ ] How would I modify my FFN class to use SwiGLU?\n- [ ] What's the difference between GLU, GEGLU, and SwiGLU?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": "\n"
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Shazeer 2020 — [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202)"
+    }
+  ],
+  "rawMarkdown": "# SwiGLU & GLU Variants\n\n## One sentence\nReplacing the plain ReLU/GELU activation in the FFN with a gated linear unit (GLU) variant — especially SwiGLU — consistently improves transformer quality.\n\n## Why I care\nMy FFN uses a simple ReLU or GELU activation. The FFN holds ~2/3 of each block's parameters, so improving it has outsized impact. SwiGLU is what LLaMA and most modern LLMs use.\n\n## My current understanding\n- builds-on [[09 - Feed-Forward Networks]] — I understand the expand-contract FFN pattern and ReLU vs GELU\n- contrast [[09 - Feed-Forward Networks]] — SwiGLU changes the FFN from `Linear → ReLU → Linear` to a gated structure\n- GLU = Gated Linear Unit. The idea is to add a multiplicative gate inside the FFN.\n- SwiGLU specifically uses the Swish activation function in the gate.\n- The FFN goes from two weight matrices to three (gate, up-project, down-project).\n- This reportedly gives better quality than plain ReLU or GELU.\n- Not sure how the gating mechanism works mathematically.\n- Not sure why gating helps — what does it let the network do that ReLU doesn't?\n\n## Open questions\n- [ ] What is the GLU mechanism mathematically? How does gating work?\n- [ ] Why does gating improve quality? What can it express that ReLU can't?\n- [ ] SwiGLU adds a third weight matrix — does that change parameter count?\n- [ ] How would I modify my FFN class to use SwiGLU?\n- [ ] What's the difference between GLU, GEGLU, and SwiGLU?\n\n## Notes\n\n\n## Resources\n- Shazeer 2020 — [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202)",
+  "processedMarkdown": "# SwiGLU & GLU Variants\n\n## One sentence\nReplacing the plain ReLU/GELU activation in the FFN with a gated linear unit (GLU) variant — especially SwiGLU — consistently improves transformer quality.\n\n## Why I care\nMy FFN uses a simple ReLU or GELU activation. The FFN holds ~2/3 of each block's parameters, so improving it has outsized impact. SwiGLU is what LLaMA and most modern LLMs use.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=09---feed-forward-networks\" class=\"wikilink\">09 - Feed-Forward Networks</a> — I understand the expand-contract FFN pattern and ReLU vs GELU\n- contrast <a href=\"topic.html?id=09---feed-forward-networks\" class=\"wikilink\">09 - Feed-Forward Networks</a> — SwiGLU changes the FFN from `Linear → ReLU → Linear` to a gated structure\n- GLU = Gated Linear Unit. The idea is to add a multiplicative gate inside the FFN.\n- SwiGLU specifically uses the Swish activation function in the gate.\n- The FFN goes from two weight matrices to three (gate, up-project, down-project).\n- This reportedly gives better quality than plain ReLU or GELU.\n- Not sure how the gating mechanism works mathematically.\n- Not sure why gating helps — what does it let the network do that ReLU doesn't?\n\n## Open questions\n- [ ] What is the GLU mechanism mathematically? How does gating work?\n- [ ] Why does gating improve quality? What can it express that ReLU can't?\n- [ ] SwiGLU adds a third weight matrix — does that change parameter count?\n- [ ] How would I modify my FFN class to use SwiGLU?\n- [ ] What's the difference between GLU, GEGLU, and SwiGLU?\n\n## Notes\n\n\n## Resources\n- Shazeer 2020 — [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "What is the GLU mechanism mathematically? How does gating work?"
+    },
+    {
+      "done": false,
+      "text": "Why does gating improve quality? What can it express that ReLU can't?"
+    },
+    {
+      "done": false,
+      "text": "SwiGLU adds a third weight matrix — does that change parameter count?"
+    },
+    {
+      "done": false,
+      "text": "How would I modify my FFN class to use SwiGLU?"
+    },
+    {
+      "done": false,
+      "text": "What's the difference between GLU, GEGLU, and SwiGLU?"
+    }
+  ],
+  "learningOrder": 5
+}

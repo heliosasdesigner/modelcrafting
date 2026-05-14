@@ -1,0 +1,79 @@
+{
+  "id": "dpo",
+  "title": "DPO",
+  "tier": "explore",
+  "category": "Better Generation",
+  "categoryQuestion": "How do we make output quality better?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "DPO aligns language models with human preferences by directly optimizing a preference-based loss function, eliminating the need for a separate reward model and RL training loop.",
+  "prereqs": [
+    "04 - Training Loop & Optimization"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "DPO (Direct Preference Optimization)",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "DPO aligns language models with human preferences by directly optimizing a preference-based loss function, eliminating the need for a separate reward model and RL training loop.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "DPO simplified the RLHF pipeline dramatically. Understanding why RL isn't needed tells me something deep about what preference optimization actually does.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[04 - Training Loop & Optimization]] — DPO is a training objective, not an architecture change\n- contrast [[Instruction Tuning & RLHF]] — DPO removes the reward model and RL loop that RLHF requires\n- RLHF: train reward model → use RL to optimize → complex, unstable\n- DPO: directly optimize the model on preference pairs (chosen vs rejected responses)\n- The key insight is that the optimal policy under RLHF can be expressed as a closed-form function of the preference data\n- This means you can skip the reward model entirely\n- Much simpler to implement than full RLHF\n- Not sure what the actual DPO loss function looks like\n- Not sure how DPO quality compares to full RLHF\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] What does the DPO loss function look like mathematically?\n- [ ] How does DPO derive the closed-form optimal policy from RLHF?\n- [ ] How does DPO quality compare to RLHF in practice?\n- [ ] What data format does DPO need? Just (chosen, rejected) pairs?\n- [ ] What are DPO's failure modes or limitations?\n- [ ] Are there newer variants (IPO, KTO, ORPO) that improve on DPO?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Rafailov et al. 2023 — [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/abs/2305.18290)"
+    }
+  ],
+  "rawMarkdown": "# DPO (Direct Preference Optimization)\n\n## One sentence\nDPO aligns language models with human preferences by directly optimizing a preference-based loss function, eliminating the need for a separate reward model and RL training loop.\n\n## Why I care\nDPO simplified the RLHF pipeline dramatically. Understanding why RL isn't needed tells me something deep about what preference optimization actually does.\n\n## My current understanding\n- builds-on [[04 - Training Loop & Optimization]] — DPO is a training objective, not an architecture change\n- contrast [[Instruction Tuning & RLHF]] — DPO removes the reward model and RL loop that RLHF requires\n- RLHF: train reward model → use RL to optimize → complex, unstable\n- DPO: directly optimize the model on preference pairs (chosen vs rejected responses)\n- The key insight is that the optimal policy under RLHF can be expressed as a closed-form function of the preference data\n- This means you can skip the reward model entirely\n- Much simpler to implement than full RLHF\n- Not sure what the actual DPO loss function looks like\n- Not sure how DPO quality compares to full RLHF\n\n## Open questions\n- [ ] What does the DPO loss function look like mathematically?\n- [ ] How does DPO derive the closed-form optimal policy from RLHF?\n- [ ] How does DPO quality compare to RLHF in practice?\n- [ ] What data format does DPO need? Just (chosen, rejected) pairs?\n- [ ] What are DPO's failure modes or limitations?\n- [ ] Are there newer variants (IPO, KTO, ORPO) that improve on DPO?\n\n## Notes\n\n## Resources\n- Rafailov et al. 2023 — [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/abs/2305.18290)",
+  "processedMarkdown": "# DPO (Direct Preference Optimization)\n\n## One sentence\nDPO aligns language models with human preferences by directly optimizing a preference-based loss function, eliminating the need for a separate reward model and RL training loop.\n\n## Why I care\nDPO simplified the RLHF pipeline dramatically. Understanding why RL isn't needed tells me something deep about what preference optimization actually does.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=04---training-loop-optimization\" class=\"wikilink\">04 - Training Loop & Optimization</a> — DPO is a training objective, not an architecture change\n- contrast <a href=\"topic.html?id=instruction-tuning-rlhf\" class=\"wikilink\">Instruction Tuning & RLHF</a> — DPO removes the reward model and RL loop that RLHF requires\n- RLHF: train reward model → use RL to optimize → complex, unstable\n- DPO: directly optimize the model on preference pairs (chosen vs rejected responses)\n- The key insight is that the optimal policy under RLHF can be expressed as a closed-form function of the preference data\n- This means you can skip the reward model entirely\n- Much simpler to implement than full RLHF\n- Not sure what the actual DPO loss function looks like\n- Not sure how DPO quality compares to full RLHF\n\n## Open questions\n- [ ] What does the DPO loss function look like mathematically?\n- [ ] How does DPO derive the closed-form optimal policy from RLHF?\n- [ ] How does DPO quality compare to RLHF in practice?\n- [ ] What data format does DPO need? Just (chosen, rejected) pairs?\n- [ ] What are DPO's failure modes or limitations?\n- [ ] Are there newer variants (IPO, KTO, ORPO) that improve on DPO?\n\n## Notes\n\n## Resources\n- Rafailov et al. 2023 — [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/abs/2305.18290)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "What does the DPO loss function look like mathematically?"
+    },
+    {
+      "done": false,
+      "text": "How does DPO derive the closed-form optimal policy from RLHF?"
+    },
+    {
+      "done": false,
+      "text": "How does DPO quality compare to RLHF in practice?"
+    },
+    {
+      "done": false,
+      "text": "What data format does DPO need? Just (chosen, rejected) pairs?"
+    },
+    {
+      "done": false,
+      "text": "What are DPO's failure modes or limitations?"
+    },
+    {
+      "done": false,
+      "text": "Are there newer variants (IPO, KTO, ORPO) that improve on DPO?"
+    }
+  ],
+  "learningOrder": 13
+}

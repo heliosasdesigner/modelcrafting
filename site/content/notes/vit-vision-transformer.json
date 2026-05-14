@@ -1,0 +1,80 @@
+{
+  "id": "vit-vision-transformer",
+  "title": "ViT (Vision Transformer)",
+  "tier": "explore",
+  "category": "Beyond Text",
+  "categoryQuestion": "How do transformers handle other modalities?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "ViT treats image patches as tokens and feeds them into a standard transformer, showing that the same architecture used for language works for vision with minimal modification.",
+  "prereqs": [
+    "01 - Data Preparation & Tokenization",
+    "11 - The Transformer Block"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "ViT (Vision Transformer)",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "\nViT treats image patches as tokens and feeds them into a standard transformer, showing that the same architecture used for language works for vision with minimal modification.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "\nThis proved transformers aren't text-specific — they're a general sequence processing architecture. Understanding ViT connects my GPT knowledge directly to computer vision.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "\n- builds-on [[11 - The Transformer Block]] — ViT uses the same transformer blocks I built, applied to images\n- builds-on [[01 - Data Preparation & Tokenization]] — instead of character tokens, ViT creates \"patch tokens\" from image regions\n- An image is split into fixed-size patches (e.g., 16x16 pixels)\n- Each patch is flattened and linearly projected to an embedding (like token embedding)\n- Positional embeddings are added (patches have spatial position)\n- Fed through standard transformer encoder blocks\n- A classification token [CLS] is used for the final prediction\n- enables [[CLIP]] — CLIP uses ViT as its vision encoder\n- Not sure how patch size affects performance\n- Not sure why this works better than CNNs at scale\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "\n- [ ] How does patch embedding work? What's the projection?\n- [ ] Why do transformers beat CNNs at scale but not at small scale?\n- [ ] How does the [CLS] token work for classification?\n- [ ] How much of my GPT code could I reuse to build a ViT?\n- [ ] What positional encoding works best for 2D spatial positions?\n- [ ] How does ViT handle different image resolutions?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "\n- Dosovitskiy et al. 2020 — [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](https://arxiv.org/abs/2010.11929)"
+    }
+  ],
+  "rawMarkdown": "# ViT (Vision Transformer)\n\n## One sentence\n\nViT treats image patches as tokens and feeds them into a standard transformer, showing that the same architecture used for language works for vision with minimal modification.\n\n## Why I care\n\nThis proved transformers aren't text-specific — they're a general sequence processing architecture. Understanding ViT connects my GPT knowledge directly to computer vision.\n\n## My current understanding\n\n- builds-on [[11 - The Transformer Block]] — ViT uses the same transformer blocks I built, applied to images\n- builds-on [[01 - Data Preparation & Tokenization]] — instead of character tokens, ViT creates \"patch tokens\" from image regions\n- An image is split into fixed-size patches (e.g., 16x16 pixels)\n- Each patch is flattened and linearly projected to an embedding (like token embedding)\n- Positional embeddings are added (patches have spatial position)\n- Fed through standard transformer encoder blocks\n- A classification token [CLS] is used for the final prediction\n- enables [[CLIP]] — CLIP uses ViT as its vision encoder\n- Not sure how patch size affects performance\n- Not sure why this works better than CNNs at scale\n\n## Open questions\n\n- [ ] How does patch embedding work? What's the projection?\n- [ ] Why do transformers beat CNNs at scale but not at small scale?\n- [ ] How does the [CLS] token work for classification?\n- [ ] How much of my GPT code could I reuse to build a ViT?\n- [ ] What positional encoding works best for 2D spatial positions?\n- [ ] How does ViT handle different image resolutions?\n\n## Notes\n\n## Resources\n\n- Dosovitskiy et al. 2020 — [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](https://arxiv.org/abs/2010.11929)",
+  "processedMarkdown": "# ViT (Vision Transformer)\n\n## One sentence\n\nViT treats image patches as tokens and feeds them into a standard transformer, showing that the same architecture used for language works for vision with minimal modification.\n\n## Why I care\n\nThis proved transformers aren't text-specific — they're a general sequence processing architecture. Understanding ViT connects my GPT knowledge directly to computer vision.\n\n## My current understanding\n\n- builds-on <a href=\"topic.html?id=11---the-transformer-block\" class=\"wikilink\">11 - The Transformer Block</a> — ViT uses the same transformer blocks I built, applied to images\n- builds-on <a href=\"topic.html?id=01---data-preparation-tokenization\" class=\"wikilink\">01 - Data Preparation & Tokenization</a> — instead of character tokens, ViT creates \"patch tokens\" from image regions\n- An image is split into fixed-size patches (e.g., 16x16 pixels)\n- Each patch is flattened and linearly projected to an embedding (like token embedding)\n- Positional embeddings are added (patches have spatial position)\n- Fed through standard transformer encoder blocks\n- A classification token [CLS] is used for the final prediction\n- enables <a href=\"topic.html?id=clip\" class=\"wikilink\">CLIP</a> — CLIP uses ViT as its vision encoder\n- Not sure how patch size affects performance\n- Not sure why this works better than CNNs at scale\n\n## Open questions\n\n- [ ] How does patch embedding work? What's the projection?\n- [ ] Why do transformers beat CNNs at scale but not at small scale?\n- [ ] How does the [CLS] token work for classification?\n- [ ] How much of my GPT code could I reuse to build a ViT?\n- [ ] What positional encoding works best for 2D spatial positions?\n- [ ] How does ViT handle different image resolutions?\n\n## Notes\n\n## Resources\n\n- Dosovitskiy et al. 2020 — [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](https://arxiv.org/abs/2010.11929)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How does patch embedding work? What's the projection?"
+    },
+    {
+      "done": false,
+      "text": "Why do transformers beat CNNs at scale but not at small scale?"
+    },
+    {
+      "done": false,
+      "text": "How does the [CLS] token work for classification?"
+    },
+    {
+      "done": false,
+      "text": "How much of my GPT code could I reuse to build a ViT?"
+    },
+    {
+      "done": false,
+      "text": "What positional encoding works best for 2D spatial positions?"
+    },
+    {
+      "done": false,
+      "text": "How does ViT handle different image resolutions?"
+    }
+  ],
+  "learningOrder": null
+}

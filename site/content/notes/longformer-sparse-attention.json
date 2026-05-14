@@ -1,0 +1,80 @@
+{
+  "id": "longformer-sparse-attention",
+  "title": "Longformer & Sparse Attention",
+  "tier": "explore",
+  "category": "Long & Cheap Context",
+  "categoryQuestion": "How do we handle more tokens affordably?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "Longformer replaces full quadratic attention with local window attention plus selected global attention tokens, making long-document processing affordable.",
+  "prereqs": [
+    "07 - Self-Attention Mechanism",
+    "08 - Multi-Head Attention"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Longformer & Sparse Attention",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "Longformer replaces full quadratic attention with local window attention plus selected global attention tokens, making long-document processing affordable.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "Full self-attention in my GPT is O(n²) — that's the central pain point for long sequences. Sparse attention patterns are one of two main approaches to solving this (the other being replacing attention entirely).\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[07 - Self-Attention Mechanism]] — I know full attention computes all pairwise scores\n- builds-on [[08 - Multi-Head Attention]] — different heads could specialize in local vs global patterns\n- My attention: every token attends to every previous token. Cost grows quadratically with sequence length.\n- Longformer: each token only attends to a local window of neighbors, plus some \"global\" tokens that attend everywhere\n- This reduces cost from O(n²) to O(n) for most tokens\n- The key insight: most attention is local anyway — you don't need full pairwise attention\n- Not sure how global tokens are selected\n- Not sure how much quality you lose with sparse attention\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] How are global attention tokens selected in Longformer?\n- [ ] How much quality loss is there compared to full attention?\n- [ ] What other sparse attention patterns exist? (BigBird, etc.)\n- [ ] How does sliding window attention (used in Mistral) relate to Longformer?\n- [ ] Is sparse attention still relevant given FlashAttention's speed improvements?\n- [ ] Could I implement a simple local attention window in my Head class?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Beltagy et al. 2020 — [Longformer: The Long-Document Transformer](https://arxiv.org/abs/2004.05150)"
+    }
+  ],
+  "rawMarkdown": "# Longformer & Sparse Attention\n\n## One sentence\nLongformer replaces full quadratic attention with local window attention plus selected global attention tokens, making long-document processing affordable.\n\n## Why I care\nFull self-attention in my GPT is O(n²) — that's the central pain point for long sequences. Sparse attention patterns are one of two main approaches to solving this (the other being replacing attention entirely).\n\n## My current understanding\n- builds-on [[07 - Self-Attention Mechanism]] — I know full attention computes all pairwise scores\n- builds-on [[08 - Multi-Head Attention]] — different heads could specialize in local vs global patterns\n- My attention: every token attends to every previous token. Cost grows quadratically with sequence length.\n- Longformer: each token only attends to a local window of neighbors, plus some \"global\" tokens that attend everywhere\n- This reduces cost from O(n²) to O(n) for most tokens\n- The key insight: most attention is local anyway — you don't need full pairwise attention\n- Not sure how global tokens are selected\n- Not sure how much quality you lose with sparse attention\n\n## Open questions\n- [ ] How are global attention tokens selected in Longformer?\n- [ ] How much quality loss is there compared to full attention?\n- [ ] What other sparse attention patterns exist? (BigBird, etc.)\n- [ ] How does sliding window attention (used in Mistral) relate to Longformer?\n- [ ] Is sparse attention still relevant given FlashAttention's speed improvements?\n- [ ] Could I implement a simple local attention window in my Head class?\n\n## Notes\n\n## Resources\n- Beltagy et al. 2020 — [Longformer: The Long-Document Transformer](https://arxiv.org/abs/2004.05150)",
+  "processedMarkdown": "# Longformer & Sparse Attention\n\n## One sentence\nLongformer replaces full quadratic attention with local window attention plus selected global attention tokens, making long-document processing affordable.\n\n## Why I care\nFull self-attention in my GPT is O(n²) — that's the central pain point for long sequences. Sparse attention patterns are one of two main approaches to solving this (the other being replacing attention entirely).\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=07---self-attention-mechanism\" class=\"wikilink\">07 - Self-Attention Mechanism</a> — I know full attention computes all pairwise scores\n- builds-on <a href=\"topic.html?id=08---multi-head-attention\" class=\"wikilink\">08 - Multi-Head Attention</a> — different heads could specialize in local vs global patterns\n- My attention: every token attends to every previous token. Cost grows quadratically with sequence length.\n- Longformer: each token only attends to a local window of neighbors, plus some \"global\" tokens that attend everywhere\n- This reduces cost from O(n²) to O(n) for most tokens\n- The key insight: most attention is local anyway — you don't need full pairwise attention\n- Not sure how global tokens are selected\n- Not sure how much quality you lose with sparse attention\n\n## Open questions\n- [ ] How are global attention tokens selected in Longformer?\n- [ ] How much quality loss is there compared to full attention?\n- [ ] What other sparse attention patterns exist? (BigBird, etc.)\n- [ ] How does sliding window attention (used in Mistral) relate to Longformer?\n- [ ] Is sparse attention still relevant given FlashAttention's speed improvements?\n- [ ] Could I implement a simple local attention window in my Head class?\n\n## Notes\n\n## Resources\n- Beltagy et al. 2020 — [Longformer: The Long-Document Transformer](https://arxiv.org/abs/2004.05150)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How are global attention tokens selected in Longformer?"
+    },
+    {
+      "done": false,
+      "text": "How much quality loss is there compared to full attention?"
+    },
+    {
+      "done": false,
+      "text": "What other sparse attention patterns exist? (BigBird, etc.)"
+    },
+    {
+      "done": false,
+      "text": "How does sliding window attention (used in Mistral) relate to Longformer?"
+    },
+    {
+      "done": false,
+      "text": "Is sparse attention still relevant given FlashAttention's speed improvements?"
+    },
+    {
+      "done": false,
+      "text": "Could I implement a simple local attention window in my Head class?"
+    }
+  ],
+  "learningOrder": null
+}

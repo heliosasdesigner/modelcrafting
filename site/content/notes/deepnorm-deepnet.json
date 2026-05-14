@@ -1,0 +1,76 @@
+{
+  "id": "deepnorm-deepnet",
+  "title": "DeepNorm & DeepNet",
+  "tier": "explore",
+  "category": "Stable Training",
+  "categoryQuestion": "How do we stop training from blowing up?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "DeepNet introduced residual-scaling strategies that stabilize transformers up to 1,000 layers, far beyond what standard pre-LN can handle.",
+  "prereqs": [
+    "12 - Full GPT Architecture",
+    "10 - Residual Connections & Layer Normalization"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "DeepNorm & DeepNet",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "DeepNet introduced residual-scaling strategies that stabilize transformers up to 1,000 layers, far beyond what standard pre-LN can handle.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "My GPT uses ~6 layers. Understanding what breaks at 100+ layers and how DeepNorm fixes it tells me about the limits of the architecture I built.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[10 - Residual Connections & Layer Normalization]] — I know pre-LN and residual connections\n- builds-on [[12 - Full GPT Architecture]] — I know how blocks stack\n- Standard residual connections work fine for moderate depth\n- At extreme depth (100+ layers), even pre-LN can have optimization issues\n- DeepNet scales the residual connections differently to maintain gradient flow at extreme depth\n- This enabled scaling to 1,000 layers\n- Not sure what specifically breaks at extreme depth\n- Not sure how the residual scaling works mechanically\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] What specifically goes wrong when you naively stack 100+ transformer blocks?\n- [ ] How does DeepNorm modify the residual connection? What's the scaling formula?\n- [ ] Is this relevant for typical LLMs (which use ~32-80 layers) or only extreme cases?\n- [ ] How does this relate to weight initialization strategies?\n- [ ] Does DeepNorm interact with pre-LN vs post-LN choice?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": "\n"
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Wang et al. 2022 — [DeepNet: Scaling Transformers to 1,000 Layers](https://arxiv.org/abs/2203.00555)\n- Xiong et al. 2020 — [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745)"
+    }
+  ],
+  "rawMarkdown": "# DeepNorm & DeepNet\n\n## One sentence\nDeepNet introduced residual-scaling strategies that stabilize transformers up to 1,000 layers, far beyond what standard pre-LN can handle.\n\n## Why I care\nMy GPT uses ~6 layers. Understanding what breaks at 100+ layers and how DeepNorm fixes it tells me about the limits of the architecture I built.\n\n## My current understanding\n- builds-on [[10 - Residual Connections & Layer Normalization]] — I know pre-LN and residual connections\n- builds-on [[12 - Full GPT Architecture]] — I know how blocks stack\n- Standard residual connections work fine for moderate depth\n- At extreme depth (100+ layers), even pre-LN can have optimization issues\n- DeepNet scales the residual connections differently to maintain gradient flow at extreme depth\n- This enabled scaling to 1,000 layers\n- Not sure what specifically breaks at extreme depth\n- Not sure how the residual scaling works mechanically\n\n## Open questions\n- [ ] What specifically goes wrong when you naively stack 100+ transformer blocks?\n- [ ] How does DeepNorm modify the residual connection? What's the scaling formula?\n- [ ] Is this relevant for typical LLMs (which use ~32-80 layers) or only extreme cases?\n- [ ] How does this relate to weight initialization strategies?\n- [ ] Does DeepNorm interact with pre-LN vs post-LN choice?\n\n## Notes\n\n\n## Resources\n- Wang et al. 2022 — [DeepNet: Scaling Transformers to 1,000 Layers](https://arxiv.org/abs/2203.00555)\n- Xiong et al. 2020 — [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745)",
+  "processedMarkdown": "# DeepNorm & DeepNet\n\n## One sentence\nDeepNet introduced residual-scaling strategies that stabilize transformers up to 1,000 layers, far beyond what standard pre-LN can handle.\n\n## Why I care\nMy GPT uses ~6 layers. Understanding what breaks at 100+ layers and how DeepNorm fixes it tells me about the limits of the architecture I built.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=10---residual-connections-layer-normalization\" class=\"wikilink\">10 - Residual Connections & Layer Normalization</a> — I know pre-LN and residual connections\n- builds-on <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a> — I know how blocks stack\n- Standard residual connections work fine for moderate depth\n- At extreme depth (100+ layers), even pre-LN can have optimization issues\n- DeepNet scales the residual connections differently to maintain gradient flow at extreme depth\n- This enabled scaling to 1,000 layers\n- Not sure what specifically breaks at extreme depth\n- Not sure how the residual scaling works mechanically\n\n## Open questions\n- [ ] What specifically goes wrong when you naively stack 100+ transformer blocks?\n- [ ] How does DeepNorm modify the residual connection? What's the scaling formula?\n- [ ] Is this relevant for typical LLMs (which use ~32-80 layers) or only extreme cases?\n- [ ] How does this relate to weight initialization strategies?\n- [ ] Does DeepNorm interact with pre-LN vs post-LN choice?\n\n## Notes\n\n\n## Resources\n- Wang et al. 2022 — [DeepNet: Scaling Transformers to 1,000 Layers](https://arxiv.org/abs/2203.00555)\n- Xiong et al. 2020 — [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "What specifically goes wrong when you naively stack 100+ transformer blocks?"
+    },
+    {
+      "done": false,
+      "text": "How does DeepNorm modify the residual connection? What's the scaling formula?"
+    },
+    {
+      "done": false,
+      "text": "Is this relevant for typical LLMs (which use ~32-80 layers) or only extreme cases?"
+    },
+    {
+      "done": false,
+      "text": "How does this relate to weight initialization strategies?"
+    },
+    {
+      "done": false,
+      "text": "Does DeepNorm interact with pre-LN vs post-LN choice?"
+    }
+  ],
+  "learningOrder": 6
+}

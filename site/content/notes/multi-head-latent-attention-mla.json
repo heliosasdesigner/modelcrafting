@@ -1,0 +1,79 @@
+{
+  "id": "multi-head-latent-attention-mla",
+  "title": "Multi-head Latent Attention (MLA)",
+  "tier": "explore",
+  "category": "Fast Inference",
+  "categoryQuestion": "How do we make generation faster?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "MLA (from DeepSeek-V2) compresses the KV cache into a low-dimensional latent representation, achieving massive KV-cache savings while maintaining multi-head attention quality.",
+  "prereqs": [
+    "08 - Multi-Head Attention"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Multi-head Latent Attention (MLA)",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "MLA (from DeepSeek-V2) compresses the KV cache into a low-dimensional latent representation, achieving massive KV-cache savings while maintaining multi-head attention quality.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "MLA is a different approach to KV-cache reduction than MQA/GQA — instead of sharing heads, it compresses the representation. It's what makes DeepSeek-V2/V3 efficient.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[08 - Multi-Head Attention]] — MLA modifies how K and V are stored, not how attention is computed\n- contrast [[Multi-Query & Grouped-Query Attention]] — MQA/GQA share heads; MLA compresses into a latent space\n- Instead of caching full K and V tensors, MLA projects them into a low-dimensional latent and caches that\n- At attention time, the latent is projected back to full K and V dimensions\n- This reportedly gives very large KV-cache savings\n- Used in DeepSeek-V2 and V3\n- Not sure how the compression/decompression works\n- Not sure how this affects attention quality compared to MQA/GQA\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] How does the latent compression work? What are the projection matrices?\n- [ ] How much compression is achieved? What's the cache size vs standard MHA?\n- [ ] How does MLA quality compare to GQA?\n- [ ] Is MLA compatible with RoPE? (RoPE modifies K, which is now latent)\n- [ ] Why isn't MLA used more widely if it's so effective?\n- [ ] Could this be applied to my multi-head attention code?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- DeepSeek-AI 2024 — [DeepSeek-V2: A Strong, Economical, and Efficient MoE Language Model](https://arxiv.org/abs/2405.04434)"
+    }
+  ],
+  "rawMarkdown": "# Multi-head Latent Attention (MLA)\n\n## One sentence\nMLA (from DeepSeek-V2) compresses the KV cache into a low-dimensional latent representation, achieving massive KV-cache savings while maintaining multi-head attention quality.\n\n## Why I care\nMLA is a different approach to KV-cache reduction than MQA/GQA — instead of sharing heads, it compresses the representation. It's what makes DeepSeek-V2/V3 efficient.\n\n## My current understanding\n- builds-on [[08 - Multi-Head Attention]] — MLA modifies how K and V are stored, not how attention is computed\n- contrast [[Multi-Query & Grouped-Query Attention]] — MQA/GQA share heads; MLA compresses into a latent space\n- Instead of caching full K and V tensors, MLA projects them into a low-dimensional latent and caches that\n- At attention time, the latent is projected back to full K and V dimensions\n- This reportedly gives very large KV-cache savings\n- Used in DeepSeek-V2 and V3\n- Not sure how the compression/decompression works\n- Not sure how this affects attention quality compared to MQA/GQA\n\n## Open questions\n- [ ] How does the latent compression work? What are the projection matrices?\n- [ ] How much compression is achieved? What's the cache size vs standard MHA?\n- [ ] How does MLA quality compare to GQA?\n- [ ] Is MLA compatible with RoPE? (RoPE modifies K, which is now latent)\n- [ ] Why isn't MLA used more widely if it's so effective?\n- [ ] Could this be applied to my multi-head attention code?\n\n## Notes\n\n## Resources\n- DeepSeek-AI 2024 — [DeepSeek-V2: A Strong, Economical, and Efficient MoE Language Model](https://arxiv.org/abs/2405.04434)",
+  "processedMarkdown": "# Multi-head Latent Attention (MLA)\n\n## One sentence\nMLA (from DeepSeek-V2) compresses the KV cache into a low-dimensional latent representation, achieving massive KV-cache savings while maintaining multi-head attention quality.\n\n## Why I care\nMLA is a different approach to KV-cache reduction than MQA/GQA — instead of sharing heads, it compresses the representation. It's what makes DeepSeek-V2/V3 efficient.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=08---multi-head-attention\" class=\"wikilink\">08 - Multi-Head Attention</a> — MLA modifies how K and V are stored, not how attention is computed\n- contrast <a href=\"topic.html?id=multi-query-grouped-query-attention\" class=\"wikilink\">Multi-Query & Grouped-Query Attention</a> — MQA/GQA share heads; MLA compresses into a latent space\n- Instead of caching full K and V tensors, MLA projects them into a low-dimensional latent and caches that\n- At attention time, the latent is projected back to full K and V dimensions\n- This reportedly gives very large KV-cache savings\n- Used in DeepSeek-V2 and V3\n- Not sure how the compression/decompression works\n- Not sure how this affects attention quality compared to MQA/GQA\n\n## Open questions\n- [ ] How does the latent compression work? What are the projection matrices?\n- [ ] How much compression is achieved? What's the cache size vs standard MHA?\n- [ ] How does MLA quality compare to GQA?\n- [ ] Is MLA compatible with RoPE? (RoPE modifies K, which is now latent)\n- [ ] Why isn't MLA used more widely if it's so effective?\n- [ ] Could this be applied to my multi-head attention code?\n\n## Notes\n\n## Resources\n- DeepSeek-AI 2024 — [DeepSeek-V2: A Strong, Economical, and Efficient MoE Language Model](https://arxiv.org/abs/2405.04434)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How does the latent compression work? What are the projection matrices?"
+    },
+    {
+      "done": false,
+      "text": "How much compression is achieved? What's the cache size vs standard MHA?"
+    },
+    {
+      "done": false,
+      "text": "How does MLA quality compare to GQA?"
+    },
+    {
+      "done": false,
+      "text": "Is MLA compatible with RoPE? (RoPE modifies K, which is now latent)"
+    },
+    {
+      "done": false,
+      "text": "Why isn't MLA used more widely if it's so effective?"
+    },
+    {
+      "done": false,
+      "text": "Could this be applied to my multi-head attention code?"
+    }
+  ],
+  "learningOrder": null
+}

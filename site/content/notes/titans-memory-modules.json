@@ -1,0 +1,80 @@
+{
+  "id": "titans-memory-modules",
+  "title": "Titans & Memory Modules",
+  "tier": "explore",
+  "category": "Beyond Attention",
+  "categoryQuestion": "Can we move past quadratic attention?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "Titans proposes a learned long-term memory module that works alongside attention, addressing the limitation that attention is excellent short-term exact memory but expensive and bounded.",
+  "prereqs": [
+    "07 - Self-Attention Mechanism",
+    "12 - Full GPT Architecture"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Titans & Memory Modules",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "\nTitans proposes a learned long-term memory module that works alongside attention, addressing the limitation that attention is excellent short-term exact memory but expensive and bounded.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "\nThe fixed context window may not be the right long-term memory mechanism. This is an active frontier — asking whether models need persistent memory beyond what attention provides.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "\n- builds-on [[07 - Self-Attention Mechanism]] — attention is \"short-term exact memory\" over the current window\n- builds-on [[12 - Full GPT Architecture]] — Titans adds a memory module alongside the standard transformer\n- contrast [[Mamba & State-Space Models]] — Mamba replaces attention; Titans augments it with memory\n- Attention is bounded by the context window. Even with long-context tricks, it's expensive.\n- Titans proposes a separate learned memory mechanism for long-term dependencies\n- The idea: attention handles nearby precise recall, memory handles distant pattern retention\n- This is early/frontier research\n- Not sure what the memory module looks like architecturally\n- Not sure how the model decides what to store in memory vs rely on attention\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "\n- [ ] What does the memory module architecture look like?\n- [ ] How does the model learn what to store vs what to attend to?\n- [ ] How does memory scale compared to extending the attention window?\n- [ ] How does this compare to retrieval-based approaches (RAG)?\n- [ ] Is this a practical technique yet or still research-stage?\n- [ ] What other memory-augmented transformer approaches exist?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "\n- Behrouz et al. 2025 — [Titans: Learning to Memorize at Test Time](https://arxiv.org/abs/2501.00663)"
+    }
+  ],
+  "rawMarkdown": "# Titans & Memory Modules\n\n## One sentence\n\nTitans proposes a learned long-term memory module that works alongside attention, addressing the limitation that attention is excellent short-term exact memory but expensive and bounded.\n\n## Why I care\n\nThe fixed context window may not be the right long-term memory mechanism. This is an active frontier — asking whether models need persistent memory beyond what attention provides.\n\n## My current understanding\n\n- builds-on [[07 - Self-Attention Mechanism]] — attention is \"short-term exact memory\" over the current window\n- builds-on [[12 - Full GPT Architecture]] — Titans adds a memory module alongside the standard transformer\n- contrast [[Mamba & State-Space Models]] — Mamba replaces attention; Titans augments it with memory\n- Attention is bounded by the context window. Even with long-context tricks, it's expensive.\n- Titans proposes a separate learned memory mechanism for long-term dependencies\n- The idea: attention handles nearby precise recall, memory handles distant pattern retention\n- This is early/frontier research\n- Not sure what the memory module looks like architecturally\n- Not sure how the model decides what to store in memory vs rely on attention\n\n## Open questions\n\n- [ ] What does the memory module architecture look like?\n- [ ] How does the model learn what to store vs what to attend to?\n- [ ] How does memory scale compared to extending the attention window?\n- [ ] How does this compare to retrieval-based approaches (RAG)?\n- [ ] Is this a practical technique yet or still research-stage?\n- [ ] What other memory-augmented transformer approaches exist?\n\n## Notes\n\n## Resources\n\n- Behrouz et al. 2025 — [Titans: Learning to Memorize at Test Time](https://arxiv.org/abs/2501.00663)",
+  "processedMarkdown": "# Titans & Memory Modules\n\n## One sentence\n\nTitans proposes a learned long-term memory module that works alongside attention, addressing the limitation that attention is excellent short-term exact memory but expensive and bounded.\n\n## Why I care\n\nThe fixed context window may not be the right long-term memory mechanism. This is an active frontier — asking whether models need persistent memory beyond what attention provides.\n\n## My current understanding\n\n- builds-on <a href=\"topic.html?id=07---self-attention-mechanism\" class=\"wikilink\">07 - Self-Attention Mechanism</a> — attention is \"short-term exact memory\" over the current window\n- builds-on <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a> — Titans adds a memory module alongside the standard transformer\n- contrast <a href=\"topic.html?id=mamba-state-space-models\" class=\"wikilink\">Mamba & State-Space Models</a> — Mamba replaces attention; Titans augments it with memory\n- Attention is bounded by the context window. Even with long-context tricks, it's expensive.\n- Titans proposes a separate learned memory mechanism for long-term dependencies\n- The idea: attention handles nearby precise recall, memory handles distant pattern retention\n- This is early/frontier research\n- Not sure what the memory module looks like architecturally\n- Not sure how the model decides what to store in memory vs rely on attention\n\n## Open questions\n\n- [ ] What does the memory module architecture look like?\n- [ ] How does the model learn what to store vs what to attend to?\n- [ ] How does memory scale compared to extending the attention window?\n- [ ] How does this compare to retrieval-based approaches (RAG)?\n- [ ] Is this a practical technique yet or still research-stage?\n- [ ] What other memory-augmented transformer approaches exist?\n\n## Notes\n\n## Resources\n\n- Behrouz et al. 2025 — [Titans: Learning to Memorize at Test Time](https://arxiv.org/abs/2501.00663)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "What does the memory module architecture look like?"
+    },
+    {
+      "done": false,
+      "text": "How does the model learn what to store vs what to attend to?"
+    },
+    {
+      "done": false,
+      "text": "How does memory scale compared to extending the attention window?"
+    },
+    {
+      "done": false,
+      "text": "How does this compare to retrieval-based approaches (RAG)?"
+    },
+    {
+      "done": false,
+      "text": "Is this a practical technique yet or still research-stage?"
+    },
+    {
+      "done": false,
+      "text": "What other memory-augmented transformer approaches exist?"
+    }
+  ],
+  "learningOrder": null
+}

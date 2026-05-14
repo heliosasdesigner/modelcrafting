@@ -1,0 +1,80 @@
+{
+  "id": "pretraining-objectives",
+  "title": "Pretraining Objectives",
+  "tier": "explore",
+  "category": "Design Choices",
+  "categoryQuestion": "What are the fundamental architecture decisions?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "A model is defined by architecture + objective — changing what you ask it to learn (next-token, masked LM, span corruption, contrastive, multi-token) dramatically changes what intelligence you get.",
+  "prereqs": [
+    "04 - Training Loop & Optimization",
+    "03 - Logits, Loss & Text Generation"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Pretraining Objectives",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "A model is defined by architecture + objective — changing what you ask it to learn (next-token, masked LM, span corruption, contrastive, multi-token) dramatically changes what intelligence you get.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "I only know next-token prediction from my GPT implementation. Understanding other objectives explains why different model families exist and how modern training evolves.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[03 - Logits, Loss & Text Generation]] — I understand cross-entropy loss for next-token\n- builds-on [[04 - Training Loop & Optimization]] — I know the training loop mechanics\n- Next-token prediction: what GPT uses. Simple, universal, enables in-context learning. All knowledge compressed into parameters.\n- Masked language modeling: what BERT uses. See both sides of a token. Better understanding but less natural for generation.\n- Span corruption: what T5 uses. Corrupt text, reconstruct it. Transfers well to seq2seq tasks.\n- Multi-token prediction: newer (DeepSeek-V3). Predict multiple future tokens at once. More sample-efficient.\n- Contrastive loss: used in CLIP. Learn by comparing positive/negative pairs. Not sure how this works for text.\n- Don't understand how changing objective changes \"intelligence type\"\n- Don't understand how multi-token prediction actually works mechanically\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] How exactly does masked LM training work? What percentage of tokens get masked?\n- [ ] How does span corruption differ from simple masking?\n- [ ] How does multi-token prediction work mechanically? Multiple output heads?\n- [ ] What is contrastive loss and how does CLIP use it?\n- [ ] Why is next-token prediction \"enough\" for in-context learning to emerge?\n- [ ] Could I modify my GPT training loop to try multi-token prediction?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": "\n"
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Devlin et al. 2018 — [BERT](https://arxiv.org/abs/1810.04805)\n- Raffel et al. 2019 — [T5](https://arxiv.org/abs/1910.10683)\n- Gloeckle et al. 2024 — [Better & Faster LLMs via Multi-token Prediction](https://arxiv.org/abs/2404.19737)"
+    }
+  ],
+  "rawMarkdown": "# Pretraining Objectives\n\n## One sentence\nA model is defined by architecture + objective — changing what you ask it to learn (next-token, masked LM, span corruption, contrastive, multi-token) dramatically changes what intelligence you get.\n\n## Why I care\nI only know next-token prediction from my GPT implementation. Understanding other objectives explains why different model families exist and how modern training evolves.\n\n## My current understanding\n- builds-on [[03 - Logits, Loss & Text Generation]] — I understand cross-entropy loss for next-token\n- builds-on [[04 - Training Loop & Optimization]] — I know the training loop mechanics\n- Next-token prediction: what GPT uses. Simple, universal, enables in-context learning. All knowledge compressed into parameters.\n- Masked language modeling: what BERT uses. See both sides of a token. Better understanding but less natural for generation.\n- Span corruption: what T5 uses. Corrupt text, reconstruct it. Transfers well to seq2seq tasks.\n- Multi-token prediction: newer (DeepSeek-V3). Predict multiple future tokens at once. More sample-efficient.\n- Contrastive loss: used in CLIP. Learn by comparing positive/negative pairs. Not sure how this works for text.\n- Don't understand how changing objective changes \"intelligence type\"\n- Don't understand how multi-token prediction actually works mechanically\n\n## Open questions\n- [ ] How exactly does masked LM training work? What percentage of tokens get masked?\n- [ ] How does span corruption differ from simple masking?\n- [ ] How does multi-token prediction work mechanically? Multiple output heads?\n- [ ] What is contrastive loss and how does CLIP use it?\n- [ ] Why is next-token prediction \"enough\" for in-context learning to emerge?\n- [ ] Could I modify my GPT training loop to try multi-token prediction?\n\n## Notes\n\n\n## Resources\n- Devlin et al. 2018 — [BERT](https://arxiv.org/abs/1810.04805)\n- Raffel et al. 2019 — [T5](https://arxiv.org/abs/1910.10683)\n- Gloeckle et al. 2024 — [Better & Faster LLMs via Multi-token Prediction](https://arxiv.org/abs/2404.19737)",
+  "processedMarkdown": "# Pretraining Objectives\n\n## One sentence\nA model is defined by architecture + objective — changing what you ask it to learn (next-token, masked LM, span corruption, contrastive, multi-token) dramatically changes what intelligence you get.\n\n## Why I care\nI only know next-token prediction from my GPT implementation. Understanding other objectives explains why different model families exist and how modern training evolves.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=03---logits-loss-text-generation\" class=\"wikilink\">03 - Logits, Loss & Text Generation</a> — I understand cross-entropy loss for next-token\n- builds-on <a href=\"topic.html?id=04---training-loop-optimization\" class=\"wikilink\">04 - Training Loop & Optimization</a> — I know the training loop mechanics\n- Next-token prediction: what GPT uses. Simple, universal, enables in-context learning. All knowledge compressed into parameters.\n- Masked language modeling: what BERT uses. See both sides of a token. Better understanding but less natural for generation.\n- Span corruption: what T5 uses. Corrupt text, reconstruct it. Transfers well to seq2seq tasks.\n- Multi-token prediction: newer (DeepSeek-V3). Predict multiple future tokens at once. More sample-efficient.\n- Contrastive loss: used in CLIP. Learn by comparing positive/negative pairs. Not sure how this works for text.\n- Don't understand how changing objective changes \"intelligence type\"\n- Don't understand how multi-token prediction actually works mechanically\n\n## Open questions\n- [ ] How exactly does masked LM training work? What percentage of tokens get masked?\n- [ ] How does span corruption differ from simple masking?\n- [ ] How does multi-token prediction work mechanically? Multiple output heads?\n- [ ] What is contrastive loss and how does CLIP use it?\n- [ ] Why is next-token prediction \"enough\" for in-context learning to emerge?\n- [ ] Could I modify my GPT training loop to try multi-token prediction?\n\n## Notes\n\n\n## Resources\n- Devlin et al. 2018 — [BERT](https://arxiv.org/abs/1810.04805)\n- Raffel et al. 2019 — [T5](https://arxiv.org/abs/1910.10683)\n- Gloeckle et al. 2024 — [Better & Faster LLMs via Multi-token Prediction](https://arxiv.org/abs/2404.19737)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How exactly does masked LM training work? What percentage of tokens get masked?"
+    },
+    {
+      "done": false,
+      "text": "How does span corruption differ from simple masking?"
+    },
+    {
+      "done": false,
+      "text": "How does multi-token prediction work mechanically? Multiple output heads?"
+    },
+    {
+      "done": false,
+      "text": "What is contrastive loss and how does CLIP use it?"
+    },
+    {
+      "done": false,
+      "text": "Why is next-token prediction \"enough\" for in-context learning to emerge?"
+    },
+    {
+      "done": false,
+      "text": "Could I modify my GPT training loop to try multi-token prediction?"
+    }
+  ],
+  "learningOrder": null
+}

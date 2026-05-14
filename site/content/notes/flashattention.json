@@ -1,0 +1,80 @@
+{
+  "id": "flashattention",
+  "title": "FlashAttention",
+  "tier": "explore",
+  "category": "Long & Cheap Context",
+  "categoryQuestion": "How do we handle more tokens affordably?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "FlashAttention computes exactly the same attention result but rearranges the computation to be IO-aware — minimizing expensive memory transfers between GPU HBM and SRAM.",
+  "prereqs": [
+    "07 - Self-Attention Mechanism",
+    "06 - The Math Behind Self-Attention"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "FlashAttention",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "FlashAttention computes exactly the same attention result but rearranges the computation to be IO-aware — minimizing expensive memory transfers between GPU HBM and SRAM.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "This is not a new attention mechanism — it's a hardware-aware implementation of the same math. It's one of the most impactful practical advances because it makes real training and inference faster without changing the model.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[06 - The Math Behind Self-Attention]] — same mathematical attention, different computation order\n- builds-on [[07 - Self-Attention Mechanism]] — FlashAttention implements exactly this but faster\n- contrast [[Longformer & Sparse Attention]] — Longformer changes WHAT is computed, FlashAttention changes HOW\n- Standard attention: compute full attention matrix, store it in memory, then multiply by V. The bottleneck is memory bandwidth, not compute.\n- FlashAttention: tiles the computation so that Q, K, V blocks fit in fast GPU SRAM, avoiding expensive HBM round-trips\n- This is IO-aware: it's optimized for the actual memory hierarchy of GPUs\n- The result is mathematically identical to standard attention\n- Used universally in modern LLM training and inference\n- Not sure how the tiling algorithm works\n- Not sure how it handles the softmax (which normally needs the full row)\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] How does the tiling/blocking algorithm work? How do you compute softmax in tiles?\n- [ ] What is HBM vs SRAM on a GPU and why does the transfer matter?\n- [ ] How much faster is FlashAttention in practice?\n- [ ] Does FlashAttention change backpropagation too?\n- [ ] Is FlashAttention 2 vs 1 a major difference?\n- [ ] Is this something I'd ever implement myself or always use a library?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Dao et al. 2022 — [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)"
+    }
+  ],
+  "rawMarkdown": "# FlashAttention\n\n## One sentence\nFlashAttention computes exactly the same attention result but rearranges the computation to be IO-aware — minimizing expensive memory transfers between GPU HBM and SRAM.\n\n## Why I care\nThis is not a new attention mechanism — it's a hardware-aware implementation of the same math. It's one of the most impactful practical advances because it makes real training and inference faster without changing the model.\n\n## My current understanding\n- builds-on [[06 - The Math Behind Self-Attention]] — same mathematical attention, different computation order\n- builds-on [[07 - Self-Attention Mechanism]] — FlashAttention implements exactly this but faster\n- contrast [[Longformer & Sparse Attention]] — Longformer changes WHAT is computed, FlashAttention changes HOW\n- Standard attention: compute full attention matrix, store it in memory, then multiply by V. The bottleneck is memory bandwidth, not compute.\n- FlashAttention: tiles the computation so that Q, K, V blocks fit in fast GPU SRAM, avoiding expensive HBM round-trips\n- This is IO-aware: it's optimized for the actual memory hierarchy of GPUs\n- The result is mathematically identical to standard attention\n- Used universally in modern LLM training and inference\n- Not sure how the tiling algorithm works\n- Not sure how it handles the softmax (which normally needs the full row)\n\n## Open questions\n- [ ] How does the tiling/blocking algorithm work? How do you compute softmax in tiles?\n- [ ] What is HBM vs SRAM on a GPU and why does the transfer matter?\n- [ ] How much faster is FlashAttention in practice?\n- [ ] Does FlashAttention change backpropagation too?\n- [ ] Is FlashAttention 2 vs 1 a major difference?\n- [ ] Is this something I'd ever implement myself or always use a library?\n\n## Notes\n\n## Resources\n- Dao et al. 2022 — [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)",
+  "processedMarkdown": "# FlashAttention\n\n## One sentence\nFlashAttention computes exactly the same attention result but rearranges the computation to be IO-aware — minimizing expensive memory transfers between GPU HBM and SRAM.\n\n## Why I care\nThis is not a new attention mechanism — it's a hardware-aware implementation of the same math. It's one of the most impactful practical advances because it makes real training and inference faster without changing the model.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=06---the-math-behind-self-attention\" class=\"wikilink\">06 - The Math Behind Self-Attention</a> — same mathematical attention, different computation order\n- builds-on <a href=\"topic.html?id=07---self-attention-mechanism\" class=\"wikilink\">07 - Self-Attention Mechanism</a> — FlashAttention implements exactly this but faster\n- contrast <a href=\"topic.html?id=longformer-sparse-attention\" class=\"wikilink\">Longformer & Sparse Attention</a> — Longformer changes WHAT is computed, FlashAttention changes HOW\n- Standard attention: compute full attention matrix, store it in memory, then multiply by V. The bottleneck is memory bandwidth, not compute.\n- FlashAttention: tiles the computation so that Q, K, V blocks fit in fast GPU SRAM, avoiding expensive HBM round-trips\n- This is IO-aware: it's optimized for the actual memory hierarchy of GPUs\n- The result is mathematically identical to standard attention\n- Used universally in modern LLM training and inference\n- Not sure how the tiling algorithm works\n- Not sure how it handles the softmax (which normally needs the full row)\n\n## Open questions\n- [ ] How does the tiling/blocking algorithm work? How do you compute softmax in tiles?\n- [ ] What is HBM vs SRAM on a GPU and why does the transfer matter?\n- [ ] How much faster is FlashAttention in practice?\n- [ ] Does FlashAttention change backpropagation too?\n- [ ] Is FlashAttention 2 vs 1 a major difference?\n- [ ] Is this something I'd ever implement myself or always use a library?\n\n## Notes\n\n## Resources\n- Dao et al. 2022 — [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How does the tiling/blocking algorithm work? How do you compute softmax in tiles?"
+    },
+    {
+      "done": false,
+      "text": "What is HBM vs SRAM on a GPU and why does the transfer matter?"
+    },
+    {
+      "done": false,
+      "text": "How much faster is FlashAttention in practice?"
+    },
+    {
+      "done": false,
+      "text": "Does FlashAttention change backpropagation too?"
+    },
+    {
+      "done": false,
+      "text": "Is FlashAttention 2 vs 1 a major difference?"
+    },
+    {
+      "done": false,
+      "text": "Is this something I'd ever implement myself or always use a library?"
+    }
+  ],
+  "learningOrder": 7
+}

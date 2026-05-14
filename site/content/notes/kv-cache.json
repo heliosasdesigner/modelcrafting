@@ -1,0 +1,80 @@
+{
+  "id": "kv-cache",
+  "title": "KV Cache",
+  "tier": "explore",
+  "category": "Fast Inference",
+  "categoryQuestion": "How do we make generation faster?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "During autoregressive generation, KV cache stores previously computed key and value tensors so they don't need to be recomputed for every new token — the fundamental optimization that makes generation viable.",
+  "prereqs": [
+    "07 - Self-Attention Mechanism",
+    "08 - Multi-Head Attention"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "KV Cache",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "During autoregressive generation, KV cache stores previously computed key and value tensors so they don't need to be recomputed for every new token — the fundamental optimization that makes generation viable.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "My generate() function recomputes everything from scratch for each new token. Understanding KV cache explains why inference is memory-bandwidth bound and why MQA/GQA/MLA exist.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[07 - Self-Attention Mechanism]] — Q/K/V are computed for every position; caching K and V avoids recomputation\n- builds-on [[08 - Multi-Head Attention]] — each head has its own K and V to cache, so cache size scales with head count\n- During generation, each new token only needs its own Q. The K and V for all previous tokens don't change.\n- Without cache: recompute K, V for all positions at every step. Cost grows quadratically with generated length.\n- With cache: store K, V from previous steps. Each new step only computes K, V for the new token. Cost is linear.\n- The cache grows linearly with sequence length × number of layers × number of heads × head dimension\n- For long sequences, the KV cache can be larger than the model weights themselves\n- enables [[Multi-Query & Grouped-Query Attention]] — MQA/GQA reduce KV cache size\n- enables [[Multi-head Latent Attention (MLA)]] — MLA compresses the KV cache\n- Not sure how KV cache is implemented in practice (pre-allocate? dynamic?)\n- Not sure about the memory math for real models\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] How is KV cache implemented? Pre-allocated tensor or growing?\n- [ ] How much memory does the KV cache take for a 7B model at 4K context?\n- [ ] Why is generation memory-bandwidth bound rather than compute bound?\n- [ ] How does KV cache interact with batched generation (multiple sequences)?\n- [ ] What happens to the cache when you hit memory limits? Eviction strategies?\n- [ ] How would I add KV caching to my generate() function?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Pope et al. 2022 — Efficiently Scaling Transformer Inference\n- Shazeer 2019 — [Fast Transformer Decoding: One Write-Head is All You Need](https://arxiv.org/abs/1911.02150)"
+    }
+  ],
+  "rawMarkdown": "# KV Cache\n\n## One sentence\nDuring autoregressive generation, KV cache stores previously computed key and value tensors so they don't need to be recomputed for every new token — the fundamental optimization that makes generation viable.\n\n## Why I care\nMy generate() function recomputes everything from scratch for each new token. Understanding KV cache explains why inference is memory-bandwidth bound and why MQA/GQA/MLA exist.\n\n## My current understanding\n- builds-on [[07 - Self-Attention Mechanism]] — Q/K/V are computed for every position; caching K and V avoids recomputation\n- builds-on [[08 - Multi-Head Attention]] — each head has its own K and V to cache, so cache size scales with head count\n- During generation, each new token only needs its own Q. The K and V for all previous tokens don't change.\n- Without cache: recompute K, V for all positions at every step. Cost grows quadratically with generated length.\n- With cache: store K, V from previous steps. Each new step only computes K, V for the new token. Cost is linear.\n- The cache grows linearly with sequence length × number of layers × number of heads × head dimension\n- For long sequences, the KV cache can be larger than the model weights themselves\n- enables [[Multi-Query & Grouped-Query Attention]] — MQA/GQA reduce KV cache size\n- enables [[Multi-head Latent Attention (MLA)]] — MLA compresses the KV cache\n- Not sure how KV cache is implemented in practice (pre-allocate? dynamic?)\n- Not sure about the memory math for real models\n\n## Open questions\n- [ ] How is KV cache implemented? Pre-allocated tensor or growing?\n- [ ] How much memory does the KV cache take for a 7B model at 4K context?\n- [ ] Why is generation memory-bandwidth bound rather than compute bound?\n- [ ] How does KV cache interact with batched generation (multiple sequences)?\n- [ ] What happens to the cache when you hit memory limits? Eviction strategies?\n- [ ] How would I add KV caching to my generate() function?\n\n## Notes\n\n## Resources\n- Pope et al. 2022 — Efficiently Scaling Transformer Inference\n- Shazeer 2019 — [Fast Transformer Decoding: One Write-Head is All You Need](https://arxiv.org/abs/1911.02150)",
+  "processedMarkdown": "# KV Cache\n\n## One sentence\nDuring autoregressive generation, KV cache stores previously computed key and value tensors so they don't need to be recomputed for every new token — the fundamental optimization that makes generation viable.\n\n## Why I care\nMy generate() function recomputes everything from scratch for each new token. Understanding KV cache explains why inference is memory-bandwidth bound and why MQA/GQA/MLA exist.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=07---self-attention-mechanism\" class=\"wikilink\">07 - Self-Attention Mechanism</a> — Q/K/V are computed for every position; caching K and V avoids recomputation\n- builds-on <a href=\"topic.html?id=08---multi-head-attention\" class=\"wikilink\">08 - Multi-Head Attention</a> — each head has its own K and V to cache, so cache size scales with head count\n- During generation, each new token only needs its own Q. The K and V for all previous tokens don't change.\n- Without cache: recompute K, V for all positions at every step. Cost grows quadratically with generated length.\n- With cache: store K, V from previous steps. Each new step only computes K, V for the new token. Cost is linear.\n- The cache grows linearly with sequence length × number of layers × number of heads × head dimension\n- For long sequences, the KV cache can be larger than the model weights themselves\n- enables <a href=\"topic.html?id=multi-query-grouped-query-attention\" class=\"wikilink\">Multi-Query & Grouped-Query Attention</a> — MQA/GQA reduce KV cache size\n- enables <a href=\"topic.html?id=multi-head-latent-attention-mla\" class=\"wikilink\">Multi-head Latent Attention (MLA)</a> — MLA compresses the KV cache\n- Not sure how KV cache is implemented in practice (pre-allocate? dynamic?)\n- Not sure about the memory math for real models\n\n## Open questions\n- [ ] How is KV cache implemented? Pre-allocated tensor or growing?\n- [ ] How much memory does the KV cache take for a 7B model at 4K context?\n- [ ] Why is generation memory-bandwidth bound rather than compute bound?\n- [ ] How does KV cache interact with batched generation (multiple sequences)?\n- [ ] What happens to the cache when you hit memory limits? Eviction strategies?\n- [ ] How would I add KV caching to my generate() function?\n\n## Notes\n\n## Resources\n- Pope et al. 2022 — Efficiently Scaling Transformer Inference\n- Shazeer 2019 — [Fast Transformer Decoding: One Write-Head is All You Need](https://arxiv.org/abs/1911.02150)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How is KV cache implemented? Pre-allocated tensor or growing?"
+    },
+    {
+      "done": false,
+      "text": "How much memory does the KV cache take for a 7B model at 4K context?"
+    },
+    {
+      "done": false,
+      "text": "Why is generation memory-bandwidth bound rather than compute bound?"
+    },
+    {
+      "done": false,
+      "text": "How does KV cache interact with batched generation (multiple sequences)?"
+    },
+    {
+      "done": false,
+      "text": "What happens to the cache when you hit memory limits? Eviction strategies?"
+    },
+    {
+      "done": false,
+      "text": "How would I add KV caching to my generate() function?"
+    }
+  ],
+  "learningOrder": 8
+}

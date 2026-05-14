@@ -1,0 +1,165 @@
+{
+  "id": "15---encoder-vs-decoder-architectures",
+  "title": "15 - Encoder vs Decoder Architectures",
+  "tier": "core",
+  "category": "Architecture",
+  "depth": "implemented",
+  "depthEmoji": "✅",
+  "summary": "The original \"Attention is All You Need\" paper introduced an encoder-decoder architecture. Since then, the community has found that using only the encoder or only the decoder works better for specific task families.",
+  "prereqs": [],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Encoder vs Decoder Architectures",
+      "content": "\n> Part of [[00 - Building GPT From Scratch]] — Deep-Dive Theory\n> Related: [[07 - Self-Attention Mechanism]] | [[11 - The Transformer Block]]\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "1. The Three Transformer Architectures",
+      "content": "\nThe original \"Attention is All You Need\" paper introduced an **encoder-decoder** architecture. Since then, the community has found that using only the encoder or only the decoder works better for specific task families.\n\n```\n┌─────────────────────────────────────────────────────────────────┐\n│                    The Transformer Family                        │\n├───────────────────┬───────────────────┬─────────────────────────┤\n│     Encoder       │     Decoder       │    Encoder-Decoder      │\n│   (Bidirectional) │   (Autoregressive)│    (Seq-to-Seq)        │\n├───────────────────┼───────────────────┼─────────────────────────┤\n│ BERT              │ GPT-1/2/3/4       │ Original Transformer    │\n│ RoBERTa           │ Llama             │ T5                      │\n│ DeBERTa           │ Claude            │ BART                    │\n│ ViT               │ Mistral           │ Whisper (ASR)           │\n│ CLIP (text enc)   │ Gemma             │ Flan-T5                 │\n└───────────────────┴───────────────────┴─────────────────────────┘\n```\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "2. Encoder (Bidirectional)",
+      "content": ""
+    },
+    {
+      "level": 3,
+      "title": "Masking: None — Every Token Sees Every Other Token",
+      "content": "\n```\nAttention matrix (no mask):\n\n       t0   t1   t2   t3   t4\nt0   [ ✓    ✓    ✓    ✓    ✓ ]   ← sees everything\nt1   [ ✓    ✓    ✓    ✓    ✓ ]\nt2   [ ✓    ✓    ✓    ✓    ✓ ]\nt3   [ ✓    ✓    ✓    ✓    ✓ ]\nt4   [ ✓    ✓    ✓    ✓    ✓ ]   ← sees everything\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "Key Property",
+      "content": "\nEvery token can attend to every other token — **full bidirectional context**. There's no masking at all.\n"
+    },
+    {
+      "level": 3,
+      "title": "Code Change",
+      "content": "\nTo convert our decoder to an encoder, simply **delete one line**:\n\n```python"
+    },
+    {
+      "level": 1,
+      "title": "Decoder (causal) — this project:",
+      "content": "wei = wei.masked_fill(self.tril[:T, :T] == 0, float(\"-inf\"))  # ← delete this\n"
+    },
+    {
+      "level": 1,
+      "title": "Encoder (bidirectional):",
+      "content": ""
+    },
+    {
+      "level": 1,
+      "title": "(no masking line)",
+      "content": "```\n"
+    },
+    {
+      "level": 3,
+      "title": "Best For: Understanding Tasks",
+      "content": "\n| Task | Why Encoder Works |\n|------|------------------|\n| Text classification | Needs full sentence context to classify |\n| Sentiment analysis | \"not bad\" requires seeing both words |\n| Named entity recognition | Entity type depends on surrounding context |\n| Question answering | Answer depends on full passage |\n| Image classification (ViT) | All patches should see all other patches |\n| Protein structure prediction | All residues interact |\n"
+    },
+    {
+      "level": 3,
+      "title": "Limitation",
+      "content": "\n**Cannot generate text autoregressively.** Since all tokens see all tokens, there's no notion of \"predict the next token\" — the model would need the complete output to predict any part of it (chicken-and-egg problem).\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "3. Decoder (Causal/Autoregressive)",
+      "content": ""
+    },
+    {
+      "level": 3,
+      "title": "Masking: Lower-Triangular — Each Token Sees Only Past + Self",
+      "content": "\n```\nAttention matrix (causal mask):\n\n       t0   t1   t2   t3   t4\nt0   [ ✓    ✗    ✗    ✗    ✗ ]   ← sees only itself\nt1   [ ✓    ✓    ✗    ✗    ✗ ]\nt2   [ ✓    ✓    ✓    ✗    ✗ ]\nt3   [ ✓    ✓    ✓    ✓    ✗ ]\nt4   [ ✓    ✓    ✓    ✓    ✓ ]   ← sees all previous\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "Key Property",
+      "content": "\nToken at position `t` can only attend to positions `0, 1, ..., t`. This enforces the **autoregressive factorization**:\n\n$$P(x_1, x_2, \\ldots, x_T) = \\prod_{t=1}^{T} P(x_t \\mid x_1, \\ldots, x_{t-1})$$\n\nThis is the architecture used in this project — see [[07 - Self-Attention Mechanism]] for the implementation.\n"
+    },
+    {
+      "level": 3,
+      "title": "Best For: Generation Tasks",
+      "content": "\n| Task | Why Decoder Works |\n|------|------------------|\n| Text generation | Naturally produces one token at a time |\n| Code completion | Generates code left-to-right |\n| Language modeling | Models P(next | past) |\n| Dialogue | Generates responses token by token |\n| Music generation | Sequential generation of notes |\n"
+    },
+    {
+      "level": 3,
+      "title": "Limitation",
+      "content": "\n**Cannot look at future context.** For tasks like translation where seeing the full input is important, a pure decoder must use the input as a prefix, which is less parameter-efficient than a dedicated encoder.\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "4. Encoder-Decoder (Sequence-to-Sequence)",
+      "content": ""
+    },
+    {
+      "level": 3,
+      "title": "Architecture: Two Stacks with Cross-Attention",
+      "content": "\n```\nSource: \"Je suis étudiant\"\n    │\n    ▼\n┌──── ENCODER ──────────────────────────────────────┐\n│  Self-Attention (NO mask — sees full source)       │\n│  Feed-Forward                                      │\n│  (× N layers)                                     │\n└──────────────────────────┬────────────────────────┘\n                           │  \"memory\" (encoder output)\n                           │\nTarget: \"<start> I am a student\"\n    │\n    ▼\n┌──── DECODER ──────────────────────────────────────┐\n│  Masked Self-Attention (causal — target tokens)    │\n│      ↓                                             │\n│  Cross-Attention (queries from decoder,            │\n│                   keys/values from encoder memory) │\n│      ↓                                             │\n│  Feed-Forward                                      │\n│  (× N layers)                                     │\n└───────────────────────────────────────────────────┘\n    │\n    ▼\nOutput: \"I am a student <end>\"\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "Cross-Attention — The Bridge",
+      "content": "\n```python"
+    },
+    {
+      "level": 1,
+      "title": "In self-attention (encoder or decoder):",
+      "content": "Q = decoder_hidden @ W_Q   # queries from same sequence\nK = decoder_hidden @ W_K   # keys from same sequence\nV = decoder_hidden @ W_V   # values from same sequence\n"
+    },
+    {
+      "level": 1,
+      "title": "In cross-attention (decoder attending to encoder):",
+      "content": "Q = decoder_hidden @ W_Q   # queries from DECODER\nK = encoder_output @ W_K   # keys from ENCODER\nV = encoder_output @ W_V   # values from ENCODER\n```\n\nCross-attention lets each decoder position **dynamically look at the entire source sequence** to decide what information to use for the current prediction.\n"
+    },
+    {
+      "level": 3,
+      "title": "Attention Patterns in Each Component",
+      "content": "\n| Component | Q Source | K,V Source | Masking |\n|-----------|---------|------------|---------|\n| Encoder self-attention | Encoder | Encoder | None (full) |\n| Decoder self-attention | Decoder | Decoder | Causal (lower-tri) |\n| Cross-attention | Decoder | Encoder | None (decoder can see all of encoder) |\n"
+    },
+    {
+      "level": 3,
+      "title": "Best For: Transformation Tasks",
+      "content": "\n| Task | Why Enc-Dec Works |\n|------|------------------|\n| Translation | Full source context (encoder) + sequential generation (decoder) |\n| Summarization | Read full document (encoder) + generate summary (decoder) |\n| Speech recognition | Process full audio (encoder) + generate text (decoder) |\n| Image captioning | Process image (encoder) + generate caption (decoder) |\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "5. Self-Attention vs Cross-Attention",
+      "content": "\n| Aspect | Self-Attention | Cross-Attention |\n|--------|---------------|-----------------|\n| Q comes from | Same sequence | Decoder |\n| K, V come from | Same sequence | Encoder (different sequence) |\n| Use case | Within a single sequence | Between two sequences |\n| Masking | Causal (decoder) or none (encoder) | Usually none (decoder sees all encoder) |\n| Present in | All transformer variants | Only encoder-decoder models |\n"
+    },
+    {
+      "level": 3,
+      "title": "Analogy",
+      "content": "\n- **Self-attention**: A group discussing among themselves — everyone talks and listens within the same meeting\n- **Cross-attention**: A Q&A session — the audience (decoder) asks questions, the panel (encoder) provides answers\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "6. Mask Types",
+      "content": "\n| Mask Type | Shape | Use Case | Effect |\n|-----------|-------|----------|--------|\n| **No mask** | — | Encoder | All tokens attend to all |\n| **Causal (lower-tri)** | (T, T) | Decoder | Token t sees only 0..t |\n| **Padding mask** | (B, T) | Any | Prevents attention to `<PAD>` tokens |\n| **Sliding window** | (T, T) | Efficient attention | Token t sees only (t-w)..t |\n| **Block sparse** | Custom | Long sequences | Attention only within/across predefined blocks |\n| **Dilated** | Custom | Multiscale | Skip-pattern attention (every k-th token) |\n"
+    },
+    {
+      "level": 3,
+      "title": "Padding Mask Example",
+      "content": "\n```\nBatch:\n  \"hello world <PAD> <PAD>\"    mask: [1, 1, 0, 0]\n  \"I am a student\"             mask: [1, 1, 1, 1]\n```\n\nPadding tokens should receive **zero attention** — they contain no information and would pollute the weighted average.\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "7. Choosing an Architecture",
+      "content": "\n```\n                     ┌─── Understanding? ──► ENCODER (BERT, ViT)\n                     │\nStart ──► Task? ─────┤\n                     │\n                     ├─── Generation? ──► DECODER (GPT, Llama)\n                     │\n                     └─── Transformation? ──► ENCODER-DECODER (T5, BART)\n```\n"
+    },
+    {
+      "level": 3,
+      "title": "Modern Trend",
+      "content": "\nThe trend has shifted toward **decoder-only** models for most tasks:\n- GPT-4, Claude, Llama, Gemini all use decoder-only architectures\n- They handle understanding tasks by framing them as generation (e.g., \"Is this sentiment positive? Answer: yes\")\n- Simpler architecture, easier to scale, single training objective (next-token prediction)\n\n> [!note] Why Decoder-Only Won\n> - **Simplicity**: One architecture, one training objective\n> - **Scaling**: Decoder-only scales more predictably\n> - **Versatility**: Any task can be framed as text generation\n> - **In-context learning**: Decoder-only models naturally support few-shot prompting\n> - **The cost**: Slightly less efficient for pure understanding tasks compared to encoders\n\n---\n"
+    },
+    {
+      "level": 2,
+      "title": "Related Notes",
+      "content": "\n- **Causal masking implementation**: [[07 - Self-Attention Mechanism]]\n- **The block used in all variants**: [[11 - The Transformer Block]]\n- **Full decoder model**: [[12 - Full GPT Architecture]]\n- **Score functions used in attention**: [[14 - Attention Score Functions]]\n- **Position encoding for all variants**: [[13 - Positional Encoding]]\n"
+    }
+  ],
+  "rawMarkdown": "# Encoder vs Decoder Architectures\n\n> Part of [[00 - Building GPT From Scratch]] — Deep-Dive Theory\n> Related: [[07 - Self-Attention Mechanism]] | [[11 - The Transformer Block]]\n\n---\n\n## 1. The Three Transformer Architectures\n\nThe original \"Attention is All You Need\" paper introduced an **encoder-decoder** architecture. Since then, the community has found that using only the encoder or only the decoder works better for specific task families.\n\n```\n┌─────────────────────────────────────────────────────────────────┐\n│                    The Transformer Family                        │\n├───────────────────┬───────────────────┬─────────────────────────┤\n│     Encoder       │     Decoder       │    Encoder-Decoder      │\n│   (Bidirectional) │   (Autoregressive)│    (Seq-to-Seq)        │\n├───────────────────┼───────────────────┼─────────────────────────┤\n│ BERT              │ GPT-1/2/3/4       │ Original Transformer    │\n│ RoBERTa           │ Llama             │ T5                      │\n│ DeBERTa           │ Claude            │ BART                    │\n│ ViT               │ Mistral           │ Whisper (ASR)           │\n│ CLIP (text enc)   │ Gemma             │ Flan-T5                 │\n└───────────────────┴───────────────────┴─────────────────────────┘\n```\n\n---\n\n## 2. Encoder (Bidirectional)\n\n### Masking: None — Every Token Sees Every Other Token\n\n```\nAttention matrix (no mask):\n\n       t0   t1   t2   t3   t4\nt0   [ ✓    ✓    ✓    ✓    ✓ ]   ← sees everything\nt1   [ ✓    ✓    ✓    ✓    ✓ ]\nt2   [ ✓    ✓    ✓    ✓    ✓ ]\nt3   [ ✓    ✓    ✓    ✓    ✓ ]\nt4   [ ✓    ✓    ✓    ✓    ✓ ]   ← sees everything\n```\n\n### Key Property\n\nEvery token can attend to every other token — **full bidirectional context**. There's no masking at all.\n\n### Code Change\n\nTo convert our decoder to an encoder, simply **delete one line**:\n\n```python\n# Decoder (causal) — this project:\nwei = wei.masked_fill(self.tril[:T, :T] == 0, float(\"-inf\"))  # ← delete this\n\n# Encoder (bidirectional):\n# (no masking line)\n```\n\n### Best For: Understanding Tasks\n\n| Task | Why Encoder Works |\n|------|------------------|\n| Text classification | Needs full sentence context to classify |\n| Sentiment analysis | \"not bad\" requires seeing both words |\n| Named entity recognition | Entity type depends on surrounding context |\n| Question answering | Answer depends on full passage |\n| Image classification (ViT) | All patches should see all other patches |\n| Protein structure prediction | All residues interact |\n\n### Limitation\n\n**Cannot generate text autoregressively.** Since all tokens see all tokens, there's no notion of \"predict the next token\" — the model would need the complete output to predict any part of it (chicken-and-egg problem).\n\n---\n\n## 3. Decoder (Causal/Autoregressive)\n\n### Masking: Lower-Triangular — Each Token Sees Only Past + Self\n\n```\nAttention matrix (causal mask):\n\n       t0   t1   t2   t3   t4\nt0   [ ✓    ✗    ✗    ✗    ✗ ]   ← sees only itself\nt1   [ ✓    ✓    ✗    ✗    ✗ ]\nt2   [ ✓    ✓    ✓    ✗    ✗ ]\nt3   [ ✓    ✓    ✓    ✓    ✗ ]\nt4   [ ✓    ✓    ✓    ✓    ✓ ]   ← sees all previous\n```\n\n### Key Property\n\nToken at position `t` can only attend to positions `0, 1, ..., t`. This enforces the **autoregressive factorization**:\n\n$$P(x_1, x_2, \\ldots, x_T) = \\prod_{t=1}^{T} P(x_t \\mid x_1, \\ldots, x_{t-1})$$\n\nThis is the architecture used in this project — see [[07 - Self-Attention Mechanism]] for the implementation.\n\n### Best For: Generation Tasks\n\n| Task | Why Decoder Works |\n|------|------------------|\n| Text generation | Naturally produces one token at a time |\n| Code completion | Generates code left-to-right |\n| Language modeling | Models P(next | past) |\n| Dialogue | Generates responses token by token |\n| Music generation | Sequential generation of notes |\n\n### Limitation\n\n**Cannot look at future context.** For tasks like translation where seeing the full input is important, a pure decoder must use the input as a prefix, which is less parameter-efficient than a dedicated encoder.\n\n---\n\n## 4. Encoder-Decoder (Sequence-to-Sequence)\n\n### Architecture: Two Stacks with Cross-Attention\n\n```\nSource: \"Je suis étudiant\"\n    │\n    ▼\n┌──── ENCODER ──────────────────────────────────────┐\n│  Self-Attention (NO mask — sees full source)       │\n│  Feed-Forward                                      │\n│  (× N layers)                                     │\n└──────────────────────────┬────────────────────────┘\n                           │  \"memory\" (encoder output)\n                           │\nTarget: \"<start> I am a student\"\n    │\n    ▼\n┌──── DECODER ──────────────────────────────────────┐\n│  Masked Self-Attention (causal — target tokens)    │\n│      ↓                                             │\n│  Cross-Attention (queries from decoder,            │\n│                   keys/values from encoder memory) │\n│      ↓                                             │\n│  Feed-Forward                                      │\n│  (× N layers)                                     │\n└───────────────────────────────────────────────────┘\n    │\n    ▼\nOutput: \"I am a student <end>\"\n```\n\n### Cross-Attention — The Bridge\n\n```python\n# In self-attention (encoder or decoder):\nQ = decoder_hidden @ W_Q   # queries from same sequence\nK = decoder_hidden @ W_K   # keys from same sequence\nV = decoder_hidden @ W_V   # values from same sequence\n\n# In cross-attention (decoder attending to encoder):\nQ = decoder_hidden @ W_Q   # queries from DECODER\nK = encoder_output @ W_K   # keys from ENCODER\nV = encoder_output @ W_V   # values from ENCODER\n```\n\nCross-attention lets each decoder position **dynamically look at the entire source sequence** to decide what information to use for the current prediction.\n\n### Attention Patterns in Each Component\n\n| Component | Q Source | K,V Source | Masking |\n|-----------|---------|------------|---------|\n| Encoder self-attention | Encoder | Encoder | None (full) |\n| Decoder self-attention | Decoder | Decoder | Causal (lower-tri) |\n| Cross-attention | Decoder | Encoder | None (decoder can see all of encoder) |\n\n### Best For: Transformation Tasks\n\n| Task | Why Enc-Dec Works |\n|------|------------------|\n| Translation | Full source context (encoder) + sequential generation (decoder) |\n| Summarization | Read full document (encoder) + generate summary (decoder) |\n| Speech recognition | Process full audio (encoder) + generate text (decoder) |\n| Image captioning | Process image (encoder) + generate caption (decoder) |\n\n---\n\n## 5. Self-Attention vs Cross-Attention\n\n| Aspect | Self-Attention | Cross-Attention |\n|--------|---------------|-----------------|\n| Q comes from | Same sequence | Decoder |\n| K, V come from | Same sequence | Encoder (different sequence) |\n| Use case | Within a single sequence | Between two sequences |\n| Masking | Causal (decoder) or none (encoder) | Usually none (decoder sees all encoder) |\n| Present in | All transformer variants | Only encoder-decoder models |\n\n### Analogy\n\n- **Self-attention**: A group discussing among themselves — everyone talks and listens within the same meeting\n- **Cross-attention**: A Q&A session — the audience (decoder) asks questions, the panel (encoder) provides answers\n\n---\n\n## 6. Mask Types\n\n| Mask Type | Shape | Use Case | Effect |\n|-----------|-------|----------|--------|\n| **No mask** | — | Encoder | All tokens attend to all |\n| **Causal (lower-tri)** | (T, T) | Decoder | Token t sees only 0..t |\n| **Padding mask** | (B, T) | Any | Prevents attention to `<PAD>` tokens |\n| **Sliding window** | (T, T) | Efficient attention | Token t sees only (t-w)..t |\n| **Block sparse** | Custom | Long sequences | Attention only within/across predefined blocks |\n| **Dilated** | Custom | Multiscale | Skip-pattern attention (every k-th token) |\n\n### Padding Mask Example\n\n```\nBatch:\n  \"hello world <PAD> <PAD>\"    mask: [1, 1, 0, 0]\n  \"I am a student\"             mask: [1, 1, 1, 1]\n```\n\nPadding tokens should receive **zero attention** — they contain no information and would pollute the weighted average.\n\n---\n\n## 7. Choosing an Architecture\n\n```\n                     ┌─── Understanding? ──► ENCODER (BERT, ViT)\n                     │\nStart ──► Task? ─────┤\n                     │\n                     ├─── Generation? ──► DECODER (GPT, Llama)\n                     │\n                     └─── Transformation? ──► ENCODER-DECODER (T5, BART)\n```\n\n### Modern Trend\n\nThe trend has shifted toward **decoder-only** models for most tasks:\n- GPT-4, Claude, Llama, Gemini all use decoder-only architectures\n- They handle understanding tasks by framing them as generation (e.g., \"Is this sentiment positive? Answer: yes\")\n- Simpler architecture, easier to scale, single training objective (next-token prediction)\n\n> [!note] Why Decoder-Only Won\n> - **Simplicity**: One architecture, one training objective\n> - **Scaling**: Decoder-only scales more predictably\n> - **Versatility**: Any task can be framed as text generation\n> - **In-context learning**: Decoder-only models naturally support few-shot prompting\n> - **The cost**: Slightly less efficient for pure understanding tasks compared to encoders\n\n---\n\n## Related Notes\n\n- **Causal masking implementation**: [[07 - Self-Attention Mechanism]]\n- **The block used in all variants**: [[11 - The Transformer Block]]\n- **Full decoder model**: [[12 - Full GPT Architecture]]\n- **Score functions used in attention**: [[14 - Attention Score Functions]]\n- **Position encoding for all variants**: [[13 - Positional Encoding]]\n",
+  "processedMarkdown": "# Encoder vs Decoder Architectures\n\n> Part of <a href=\"topic.html?id=index\" class=\"wikilink\">00 - Building GPT From Scratch</a> — Deep-Dive Theory\n> Related: <a href=\"topic.html?id=07---self-attention-mechanism\" class=\"wikilink\">07 - Self-Attention Mechanism</a> | <a href=\"topic.html?id=11---the-transformer-block\" class=\"wikilink\">11 - The Transformer Block</a>\n\n---\n\n## 1. The Three Transformer Architectures\n\nThe original \"Attention is All You Need\" paper introduced an **encoder-decoder** architecture. Since then, the community has found that using only the encoder or only the decoder works better for specific task families.\n\n```\n┌─────────────────────────────────────────────────────────────────┐\n│                    The Transformer Family                        │\n├───────────────────┬───────────────────┬─────────────────────────┤\n│     Encoder       │     Decoder       │    Encoder-Decoder      │\n│   (Bidirectional) │   (Autoregressive)│    (Seq-to-Seq)        │\n├───────────────────┼───────────────────┼─────────────────────────┤\n│ BERT              │ GPT-1/2/3/4       │ Original Transformer    │\n│ RoBERTa           │ Llama             │ T5                      │\n│ DeBERTa           │ Claude            │ BART                    │\n│ ViT               │ Mistral           │ Whisper (ASR)           │\n│ CLIP (text enc)   │ Gemma             │ Flan-T5                 │\n└───────────────────┴───────────────────┴─────────────────────────┘\n```\n\n---\n\n## 2. Encoder (Bidirectional)\n\n### Masking: None — Every Token Sees Every Other Token\n\n```\nAttention matrix (no mask):\n\n       t0   t1   t2   t3   t4\nt0   [ ✓    ✓    ✓    ✓    ✓ ]   ← sees everything\nt1   [ ✓    ✓    ✓    ✓    ✓ ]\nt2   [ ✓    ✓    ✓    ✓    ✓ ]\nt3   [ ✓    ✓    ✓    ✓    ✓ ]\nt4   [ ✓    ✓    ✓    ✓    ✓ ]   ← sees everything\n```\n\n### Key Property\n\nEvery token can attend to every other token — **full bidirectional context**. There's no masking at all.\n\n### Code Change\n\nTo convert our decoder to an encoder, simply **delete one line**:\n\n```python\n# Decoder (causal) — this project:\nwei = wei.masked_fill(self.tril[:T, :T] == 0, float(\"-inf\"))  # ← delete this\n\n# Encoder (bidirectional):\n# (no masking line)\n```\n\n### Best For: Understanding Tasks\n\n| Task | Why Encoder Works |\n|------|------------------|\n| Text classification | Needs full sentence context to classify |\n| Sentiment analysis | \"not bad\" requires seeing both words |\n| Named entity recognition | Entity type depends on surrounding context |\n| Question answering | Answer depends on full passage |\n| Image classification (ViT) | All patches should see all other patches |\n| Protein structure prediction | All residues interact |\n\n### Limitation\n\n**Cannot generate text autoregressively.** Since all tokens see all tokens, there's no notion of \"predict the next token\" — the model would need the complete output to predict any part of it (chicken-and-egg problem).\n\n---\n\n## 3. Decoder (Causal/Autoregressive)\n\n### Masking: Lower-Triangular — Each Token Sees Only Past + Self\n\n```\nAttention matrix (causal mask):\n\n       t0   t1   t2   t3   t4\nt0   [ ✓    ✗    ✗    ✗    ✗ ]   ← sees only itself\nt1   [ ✓    ✓    ✗    ✗    ✗ ]\nt2   [ ✓    ✓    ✓    ✗    ✗ ]\nt3   [ ✓    ✓    ✓    ✓    ✗ ]\nt4   [ ✓    ✓    ✓    ✓    ✓ ]   ← sees all previous\n```\n\n### Key Property\n\nToken at position `t` can only attend to positions `0, 1, ..., t`. This enforces the **autoregressive factorization**:\n\n$$P(x_1, x_2, \\ldots, x_T) = \\prod_{t=1}^{T} P(x_t \\mid x_1, \\ldots, x_{t-1})$$\n\nThis is the architecture used in this project — see <a href=\"topic.html?id=07---self-attention-mechanism\" class=\"wikilink\">07 - Self-Attention Mechanism</a> for the implementation.\n\n### Best For: Generation Tasks\n\n| Task | Why Decoder Works |\n|------|------------------|\n| Text generation | Naturally produces one token at a time |\n| Code completion | Generates code left-to-right |\n| Language modeling | Models P(next | past) |\n| Dialogue | Generates responses token by token |\n| Music generation | Sequential generation of notes |\n\n### Limitation\n\n**Cannot look at future context.** For tasks like translation where seeing the full input is important, a pure decoder must use the input as a prefix, which is less parameter-efficient than a dedicated encoder.\n\n---\n\n## 4. Encoder-Decoder (Sequence-to-Sequence)\n\n### Architecture: Two Stacks with Cross-Attention\n\n```\nSource: \"Je suis étudiant\"\n    │\n    ▼\n┌──── ENCODER ──────────────────────────────────────┐\n│  Self-Attention (NO mask — sees full source)       │\n│  Feed-Forward                                      │\n│  (× N layers)                                     │\n└──────────────────────────┬────────────────────────┘\n                           │  \"memory\" (encoder output)\n                           │\nTarget: \"<start> I am a student\"\n    │\n    ▼\n┌──── DECODER ──────────────────────────────────────┐\n│  Masked Self-Attention (causal — target tokens)    │\n│      ↓                                             │\n│  Cross-Attention (queries from decoder,            │\n│                   keys/values from encoder memory) │\n│      ↓                                             │\n│  Feed-Forward                                      │\n│  (× N layers)                                     │\n└───────────────────────────────────────────────────┘\n    │\n    ▼\nOutput: \"I am a student <end>\"\n```\n\n### Cross-Attention — The Bridge\n\n```python\n# In self-attention (encoder or decoder):\nQ = decoder_hidden @ W_Q   # queries from same sequence\nK = decoder_hidden @ W_K   # keys from same sequence\nV = decoder_hidden @ W_V   # values from same sequence\n\n# In cross-attention (decoder attending to encoder):\nQ = decoder_hidden @ W_Q   # queries from DECODER\nK = encoder_output @ W_K   # keys from ENCODER\nV = encoder_output @ W_V   # values from ENCODER\n```\n\nCross-attention lets each decoder position **dynamically look at the entire source sequence** to decide what information to use for the current prediction.\n\n### Attention Patterns in Each Component\n\n| Component | Q Source | K,V Source | Masking |\n|-----------|---------|------------|---------|\n| Encoder self-attention | Encoder | Encoder | None (full) |\n| Decoder self-attention | Decoder | Decoder | Causal (lower-tri) |\n| Cross-attention | Decoder | Encoder | None (decoder can see all of encoder) |\n\n### Best For: Transformation Tasks\n\n| Task | Why Enc-Dec Works |\n|------|------------------|\n| Translation | Full source context (encoder) + sequential generation (decoder) |\n| Summarization | Read full document (encoder) + generate summary (decoder) |\n| Speech recognition | Process full audio (encoder) + generate text (decoder) |\n| Image captioning | Process image (encoder) + generate caption (decoder) |\n\n---\n\n## 5. Self-Attention vs Cross-Attention\n\n| Aspect | Self-Attention | Cross-Attention |\n|--------|---------------|-----------------|\n| Q comes from | Same sequence | Decoder |\n| K, V come from | Same sequence | Encoder (different sequence) |\n| Use case | Within a single sequence | Between two sequences |\n| Masking | Causal (decoder) or none (encoder) | Usually none (decoder sees all encoder) |\n| Present in | All transformer variants | Only encoder-decoder models |\n\n### Analogy\n\n- **Self-attention**: A group discussing among themselves — everyone talks and listens within the same meeting\n- **Cross-attention**: A Q&A session — the audience (decoder) asks questions, the panel (encoder) provides answers\n\n---\n\n## 6. Mask Types\n\n| Mask Type | Shape | Use Case | Effect |\n|-----------|-------|----------|--------|\n| **No mask** | — | Encoder | All tokens attend to all |\n| **Causal (lower-tri)** | (T, T) | Decoder | Token t sees only 0..t |\n| **Padding mask** | (B, T) | Any | Prevents attention to `<PAD>` tokens |\n| **Sliding window** | (T, T) | Efficient attention | Token t sees only (t-w)..t |\n| **Block sparse** | Custom | Long sequences | Attention only within/across predefined blocks |\n| **Dilated** | Custom | Multiscale | Skip-pattern attention (every k-th token) |\n\n### Padding Mask Example\n\n```\nBatch:\n  \"hello world <PAD> <PAD>\"    mask: [1, 1, 0, 0]\n  \"I am a student\"             mask: [1, 1, 1, 1]\n```\n\nPadding tokens should receive **zero attention** — they contain no information and would pollute the weighted average.\n\n---\n\n## 7. Choosing an Architecture\n\n```\n                     ┌─── Understanding? ──► ENCODER (BERT, ViT)\n                     │\nStart ──► Task? ─────┤\n                     │\n                     ├─── Generation? ──► DECODER (GPT, Llama)\n                     │\n                     └─── Transformation? ──► ENCODER-DECODER (T5, BART)\n```\n\n### Modern Trend\n\nThe trend has shifted toward **decoder-only** models for most tasks:\n- GPT-4, Claude, Llama, Gemini all use decoder-only architectures\n- They handle understanding tasks by framing them as generation (e.g., \"Is this sentiment positive? Answer: yes\")\n- Simpler architecture, easier to scale, single training objective (next-token prediction)\n\n<div class=\"callout callout-note\">\n<div class=\"callout-header\">📝 Note</div>\n<div class=\"callout-body\">- **Simplicity**: One architecture, one training objective\n- **Scaling**: Decoder-only scales more predictably\n- **Versatility**: Any task can be framed as text generation\n- **In-context learning**: Decoder-only models naturally support few-shot prompting\n- **The cost**: Slightly less efficient for pure understanding tasks compared to encoders</div>\n</div>\n\n---\n\n## Related Notes\n\n- **Causal masking implementation**: <a href=\"topic.html?id=07---self-attention-mechanism\" class=\"wikilink\">07 - Self-Attention Mechanism</a>\n- **The block used in all variants**: <a href=\"topic.html?id=11---the-transformer-block\" class=\"wikilink\">11 - The Transformer Block</a>\n- **Full decoder model**: <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a>\n- **Score functions used in attention**: <a href=\"topic.html?id=14---attention-score-functions\" class=\"wikilink\">14 - Attention Score Functions</a>\n- **Position encoding for all variants**: <a href=\"topic.html?id=13---positional-encoding\" class=\"wikilink\">13 - Positional Encoding</a>\n",
+  "openQuestions": []
+}

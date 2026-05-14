@@ -1,0 +1,84 @@
+{
+  "id": "rag",
+  "title": "RAG",
+  "tier": "explore",
+  "category": "Adapt to Tasks",
+  "categoryQuestion": "How do we specialize a model cheaply?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "RAG combines a parametric language model with a non-parametric retriever/index so the model can fetch relevant passages at generation time instead of relying solely on what's encoded in its weights.",
+  "prereqs": [
+    "12 - Full GPT Architecture",
+    "03 - Logits, Loss & Text Generation"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "RAG (Retrieval-Augmented Generation)",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "RAG combines a parametric language model with a non-parametric retriever/index so the model can fetch relevant passages at generation time instead of relying solely on what's encoded in its weights.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "This is one of the most important non-architecture concepts. A modern AI system is often \"Transformer + retrieval + tools,\" not \"Transformer alone.\" It solves the stale knowledge and citation problems.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[03 - Logits, Loss & Text Generation]] — the LM generates conditioned on retrieved context\n- builds-on [[12 - Full GPT Architecture]] — RAG wraps around a standard LM, doesn't change its architecture\n- Vanilla LLMs store knowledge parametrically — all facts must be learned during training\n- Problems: knowledge gets stale, model can't cite sources, facts that should live in a database waste parameters\n- RAG: at generation time, retrieve relevant documents from an index and prepend them to the context\n- The LM then generates based on both the query and retrieved passages\n- This is how modern chatbots handle current information\n- Not sure how the retriever works (embeddings? keyword search?)\n- Not sure if retrieval is differentiable or a separate system\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] How does the retriever work? Dense embeddings, sparse search, or hybrid?\n- [ ] Is retrieval differentiable (trained end-to-end) or a separate pipeline?\n- [ ] How do you build the document index? What embedding model?\n- [ ] What happens when retrieved passages contradict the model's parametric knowledge?\n- [ ] How does RAG compare to just having a very long context window?\n- [ ] What are the failure modes of RAG? (bad retrieval, hallucinating despite context)\n- [ ] Could I build a simple RAG system around my GPT model?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Lewis et al. 2020 — [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)"
+    }
+  ],
+  "rawMarkdown": "# RAG (Retrieval-Augmented Generation)\n\n## One sentence\nRAG combines a parametric language model with a non-parametric retriever/index so the model can fetch relevant passages at generation time instead of relying solely on what's encoded in its weights.\n\n## Why I care\nThis is one of the most important non-architecture concepts. A modern AI system is often \"Transformer + retrieval + tools,\" not \"Transformer alone.\" It solves the stale knowledge and citation problems.\n\n## My current understanding\n- builds-on [[03 - Logits, Loss & Text Generation]] — the LM generates conditioned on retrieved context\n- builds-on [[12 - Full GPT Architecture]] — RAG wraps around a standard LM, doesn't change its architecture\n- Vanilla LLMs store knowledge parametrically — all facts must be learned during training\n- Problems: knowledge gets stale, model can't cite sources, facts that should live in a database waste parameters\n- RAG: at generation time, retrieve relevant documents from an index and prepend them to the context\n- The LM then generates based on both the query and retrieved passages\n- This is how modern chatbots handle current information\n- Not sure how the retriever works (embeddings? keyword search?)\n- Not sure if retrieval is differentiable or a separate system\n\n## Open questions\n- [ ] How does the retriever work? Dense embeddings, sparse search, or hybrid?\n- [ ] Is retrieval differentiable (trained end-to-end) or a separate pipeline?\n- [ ] How do you build the document index? What embedding model?\n- [ ] What happens when retrieved passages contradict the model's parametric knowledge?\n- [ ] How does RAG compare to just having a very long context window?\n- [ ] What are the failure modes of RAG? (bad retrieval, hallucinating despite context)\n- [ ] Could I build a simple RAG system around my GPT model?\n\n## Notes\n\n## Resources\n- Lewis et al. 2020 — [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)",
+  "processedMarkdown": "# RAG (Retrieval-Augmented Generation)\n\n## One sentence\nRAG combines a parametric language model with a non-parametric retriever/index so the model can fetch relevant passages at generation time instead of relying solely on what's encoded in its weights.\n\n## Why I care\nThis is one of the most important non-architecture concepts. A modern AI system is often \"Transformer + retrieval + tools,\" not \"Transformer alone.\" It solves the stale knowledge and citation problems.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=03---logits-loss-text-generation\" class=\"wikilink\">03 - Logits, Loss & Text Generation</a> — the LM generates conditioned on retrieved context\n- builds-on <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a> — RAG wraps around a standard LM, doesn't change its architecture\n- Vanilla LLMs store knowledge parametrically — all facts must be learned during training\n- Problems: knowledge gets stale, model can't cite sources, facts that should live in a database waste parameters\n- RAG: at generation time, retrieve relevant documents from an index and prepend them to the context\n- The LM then generates based on both the query and retrieved passages\n- This is how modern chatbots handle current information\n- Not sure how the retriever works (embeddings? keyword search?)\n- Not sure if retrieval is differentiable or a separate system\n\n## Open questions\n- [ ] How does the retriever work? Dense embeddings, sparse search, or hybrid?\n- [ ] Is retrieval differentiable (trained end-to-end) or a separate pipeline?\n- [ ] How do you build the document index? What embedding model?\n- [ ] What happens when retrieved passages contradict the model's parametric knowledge?\n- [ ] How does RAG compare to just having a very long context window?\n- [ ] What are the failure modes of RAG? (bad retrieval, hallucinating despite context)\n- [ ] Could I build a simple RAG system around my GPT model?\n\n## Notes\n\n## Resources\n- Lewis et al. 2020 — [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "How does the retriever work? Dense embeddings, sparse search, or hybrid?"
+    },
+    {
+      "done": false,
+      "text": "Is retrieval differentiable (trained end-to-end) or a separate pipeline?"
+    },
+    {
+      "done": false,
+      "text": "How do you build the document index? What embedding model?"
+    },
+    {
+      "done": false,
+      "text": "What happens when retrieved passages contradict the model's parametric knowledge?"
+    },
+    {
+      "done": false,
+      "text": "How does RAG compare to just having a very long context window?"
+    },
+    {
+      "done": false,
+      "text": "What are the failure modes of RAG? (bad retrieval, hallucinating despite context)"
+    },
+    {
+      "done": false,
+      "text": "Could I build a simple RAG system around my GPT model?"
+    }
+  ],
+  "learningOrder": 11
+}

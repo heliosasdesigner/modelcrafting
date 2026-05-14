@@ -1,0 +1,75 @@
+{
+  "id": "modern-llm-recipe",
+  "title": "Modern LLM Recipe",
+  "tier": "explore",
+  "category": "Design Choices",
+  "categoryQuestion": "What are the fundamental architecture decisions?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "The modern \"default strong open LLM\" is a decoder-only transformer with pre-norm RMSNorm, RoPE, SwiGLU FFN, FlashAttention kernels, GQA/MQA for KV-cache savings, instruction tuning, preference alignment, and sometimes MoE.",
+  "prereqs": [
+    "12 - Full GPT Architecture"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Modern LLM Recipe",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "The modern \"default strong open LLM\" is a decoder-only transformer with pre-norm RMSNorm, RoPE, SwiGLU FFN, FlashAttention kernels, GQA/MQA for KV-cache savings, instruction tuning, preference alignment, and sometimes MoE.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "This is the gap between what I built (vanilla GPT) and what LLaMA/Mistral/DeepSeek actually look like. Understanding this recipe tells me exactly what each Explore topic contributes to the whole.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[12 - Full GPT Architecture]] — I built the vanilla version, this is the modern version\n- The original transformer block I built: LayerNorm + Multi-Head Attention + FFN + residuals\n- The modern version swaps nearly every component for a better variant\n- enables [[RoPE & ALiBi]] — replaces my learned positional embeddings\n- enables [[Pre-LN & RMSNorm]] — replaces my LayerNorm\n- enables [[SwiGLU & GLU Variants]] — replaces my ReLU FFN\n- enables [[Multi-Query & Grouped-Query Attention]] — optimizes my multi-head attention for inference\n- enables [[FlashAttention]] — same math, faster hardware execution\n- The real insight: learning only the original block now leaves a big gap. The milestone story is the stack of pragmatic fixes around the block.\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] If I took my gpt.py and swapped in all the modern components one by one, what would the diff look like?\n- [ ] Which substitution gives the biggest quality improvement?\n- [ ] Which substitution gives the biggest speed improvement?\n- [ ] Is there a \"minimum viable modern LLM\" I could build from my current code?\n- [ ] What does the LLaMA architecture look like compared to my GPT?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": "\n"
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Touvron et al. 2023 — [LLaMA: Open and Efficient Foundation Language Models](https://arxiv.org/abs/2302.13971)\n- Brown et al. 2020 — [GPT-3: Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)"
+    }
+  ],
+  "rawMarkdown": "# Modern LLM Recipe\n\n## One sentence\nThe modern \"default strong open LLM\" is a decoder-only transformer with pre-norm RMSNorm, RoPE, SwiGLU FFN, FlashAttention kernels, GQA/MQA for KV-cache savings, instruction tuning, preference alignment, and sometimes MoE.\n\n## Why I care\nThis is the gap between what I built (vanilla GPT) and what LLaMA/Mistral/DeepSeek actually look like. Understanding this recipe tells me exactly what each Explore topic contributes to the whole.\n\n## My current understanding\n- builds-on [[12 - Full GPT Architecture]] — I built the vanilla version, this is the modern version\n- The original transformer block I built: LayerNorm + Multi-Head Attention + FFN + residuals\n- The modern version swaps nearly every component for a better variant\n- enables [[RoPE & ALiBi]] — replaces my learned positional embeddings\n- enables [[Pre-LN & RMSNorm]] — replaces my LayerNorm\n- enables [[SwiGLU & GLU Variants]] — replaces my ReLU FFN\n- enables [[Multi-Query & Grouped-Query Attention]] — optimizes my multi-head attention for inference\n- enables [[FlashAttention]] — same math, faster hardware execution\n- The real insight: learning only the original block now leaves a big gap. The milestone story is the stack of pragmatic fixes around the block.\n\n## Open questions\n- [ ] If I took my gpt.py and swapped in all the modern components one by one, what would the diff look like?\n- [ ] Which substitution gives the biggest quality improvement?\n- [ ] Which substitution gives the biggest speed improvement?\n- [ ] Is there a \"minimum viable modern LLM\" I could build from my current code?\n- [ ] What does the LLaMA architecture look like compared to my GPT?\n\n## Notes\n\n\n## Resources\n- Touvron et al. 2023 — [LLaMA: Open and Efficient Foundation Language Models](https://arxiv.org/abs/2302.13971)\n- Brown et al. 2020 — [GPT-3: Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)",
+  "processedMarkdown": "# Modern LLM Recipe\n\n## One sentence\nThe modern \"default strong open LLM\" is a decoder-only transformer with pre-norm RMSNorm, RoPE, SwiGLU FFN, FlashAttention kernels, GQA/MQA for KV-cache savings, instruction tuning, preference alignment, and sometimes MoE.\n\n## Why I care\nThis is the gap between what I built (vanilla GPT) and what LLaMA/Mistral/DeepSeek actually look like. Understanding this recipe tells me exactly what each Explore topic contributes to the whole.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=12---full-gpt-architecture\" class=\"wikilink\">12 - Full GPT Architecture</a> — I built the vanilla version, this is the modern version\n- The original transformer block I built: LayerNorm + Multi-Head Attention + FFN + residuals\n- The modern version swaps nearly every component for a better variant\n- enables <a href=\"topic.html?id=rope-alibi\" class=\"wikilink\">RoPE & ALiBi</a> — replaces my learned positional embeddings\n- enables <a href=\"topic.html?id=pre-ln-rmsnorm\" class=\"wikilink\">Pre-LN & RMSNorm</a> — replaces my LayerNorm\n- enables <a href=\"topic.html?id=swiglu-glu-variants\" class=\"wikilink\">SwiGLU & GLU Variants</a> — replaces my ReLU FFN\n- enables <a href=\"topic.html?id=multi-query-grouped-query-attention\" class=\"wikilink\">Multi-Query & Grouped-Query Attention</a> — optimizes my multi-head attention for inference\n- enables <a href=\"topic.html?id=flashattention\" class=\"wikilink\">FlashAttention</a> — same math, faster hardware execution\n- The real insight: learning only the original block now leaves a big gap. The milestone story is the stack of pragmatic fixes around the block.\n\n## Open questions\n- [ ] If I took my gpt.py and swapped in all the modern components one by one, what would the diff look like?\n- [ ] Which substitution gives the biggest quality improvement?\n- [ ] Which substitution gives the biggest speed improvement?\n- [ ] Is there a \"minimum viable modern LLM\" I could build from my current code?\n- [ ] What does the LLaMA architecture look like compared to my GPT?\n\n## Notes\n\n\n## Resources\n- Touvron et al. 2023 — [LLaMA: Open and Efficient Foundation Language Models](https://arxiv.org/abs/2302.13971)\n- Brown et al. 2020 — [GPT-3: Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "If I took my gpt.py and swapped in all the modern components one by one, what would the diff look like?"
+    },
+    {
+      "done": false,
+      "text": "Which substitution gives the biggest quality improvement?"
+    },
+    {
+      "done": false,
+      "text": "Which substitution gives the biggest speed improvement?"
+    },
+    {
+      "done": false,
+      "text": "Is there a \"minimum viable modern LLM\" I could build from my current code?"
+    },
+    {
+      "done": false,
+      "text": "What does the LLaMA architecture look like compared to my GPT?"
+    }
+  ],
+  "learningOrder": null
+}

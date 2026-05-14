@@ -1,0 +1,80 @@
+{
+  "id": "scaling-laws-chinchilla",
+  "title": "Scaling Laws & Chinchilla",
+  "tier": "explore",
+  "category": "Scale Capacity",
+  "categoryQuestion": "How do models get bigger without linear cost?",
+  "depth": "name-only",
+  "depthEmoji": "🔴",
+  "summary": "Loss follows predictable power-law relationships with model size, dataset size, and compute — and Chinchilla showed most large models were undertrained on data relative to their parameter count.",
+  "prereqs": [
+    "16 - Hyperparameter Reference",
+    "04 - Training Loop & Optimization"
+  ],
+  "sections": [
+    {
+      "level": 1,
+      "title": "Scaling Laws & Chinchilla",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "One sentence",
+      "content": "Loss follows predictable power-law relationships with model size, dataset size, and compute — and Chinchilla showed most large models were undertrained on data relative to their parameter count.\n"
+    },
+    {
+      "level": 2,
+      "title": "Why I care",
+      "content": "This changed the field from \"just make the network bigger\" to \"how many parameters? how many tokens? what's the optimal balance?\" — it's the bridge between model design and training economics.\n"
+    },
+    {
+      "level": 2,
+      "title": "My current understanding",
+      "content": "- builds-on [[04 - Training Loop & Optimization]] — scaling laws predict how loss changes with more training\n- builds-on [[16 - Hyperparameter Reference]] — the hyperparameter tables hint at scaling patterns (GPT-2 to GPT-3)\n- Kaplan et al.: loss = power law of model size, data size, compute. Predictable.\n- Chinchilla (Hoffmann et al.): for fixed compute, train a smaller model on more tokens. Many models were undertrained.\n- This explains why LLaMA (smaller, more tokens) competed with GPT-3 (bigger, fewer tokens per parameter)\n- Don't understand the actual power-law formulas\n- Don't know how to use scaling laws for my own experiments\n"
+    },
+    {
+      "level": 2,
+      "title": "Open questions",
+      "content": "- [ ] What are the actual power-law formulas? What do the exponents mean?\n- [ ] How do you calculate the \"compute-optimal\" model/data ratio?\n- [ ] Does Chinchilla-optimal mean always smaller? Are there exceptions?\n- [ ] How do scaling laws change for MoE models vs dense?\n- [ ] Can I observe scaling law behavior even at my tiny nanoGPT scale?\n- [ ] What broke the Chinchilla consensus (if anything)?\n"
+    },
+    {
+      "level": 2,
+      "title": "Notes",
+      "content": ""
+    },
+    {
+      "level": 2,
+      "title": "Resources",
+      "content": "- Kaplan et al. 2020 — [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)\n- Hoffmann et al. 2022 — [Training Compute-Optimal Large Language Models (Chinchilla)](https://arxiv.org/abs/2203.15556)"
+    }
+  ],
+  "rawMarkdown": "# Scaling Laws & Chinchilla\n\n## One sentence\nLoss follows predictable power-law relationships with model size, dataset size, and compute — and Chinchilla showed most large models were undertrained on data relative to their parameter count.\n\n## Why I care\nThis changed the field from \"just make the network bigger\" to \"how many parameters? how many tokens? what's the optimal balance?\" — it's the bridge between model design and training economics.\n\n## My current understanding\n- builds-on [[04 - Training Loop & Optimization]] — scaling laws predict how loss changes with more training\n- builds-on [[16 - Hyperparameter Reference]] — the hyperparameter tables hint at scaling patterns (GPT-2 to GPT-3)\n- Kaplan et al.: loss = power law of model size, data size, compute. Predictable.\n- Chinchilla (Hoffmann et al.): for fixed compute, train a smaller model on more tokens. Many models were undertrained.\n- This explains why LLaMA (smaller, more tokens) competed with GPT-3 (bigger, fewer tokens per parameter)\n- Don't understand the actual power-law formulas\n- Don't know how to use scaling laws for my own experiments\n\n## Open questions\n- [ ] What are the actual power-law formulas? What do the exponents mean?\n- [ ] How do you calculate the \"compute-optimal\" model/data ratio?\n- [ ] Does Chinchilla-optimal mean always smaller? Are there exceptions?\n- [ ] How do scaling laws change for MoE models vs dense?\n- [ ] Can I observe scaling law behavior even at my tiny nanoGPT scale?\n- [ ] What broke the Chinchilla consensus (if anything)?\n\n## Notes\n\n## Resources\n- Kaplan et al. 2020 — [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)\n- Hoffmann et al. 2022 — [Training Compute-Optimal Large Language Models (Chinchilla)](https://arxiv.org/abs/2203.15556)",
+  "processedMarkdown": "# Scaling Laws & Chinchilla\n\n## One sentence\nLoss follows predictable power-law relationships with model size, dataset size, and compute — and Chinchilla showed most large models were undertrained on data relative to their parameter count.\n\n## Why I care\nThis changed the field from \"just make the network bigger\" to \"how many parameters? how many tokens? what's the optimal balance?\" — it's the bridge between model design and training economics.\n\n## My current understanding\n- builds-on <a href=\"topic.html?id=04---training-loop-optimization\" class=\"wikilink\">04 - Training Loop & Optimization</a> — scaling laws predict how loss changes with more training\n- builds-on <a href=\"topic.html?id=16---hyperparameter-reference\" class=\"wikilink\">16 - Hyperparameter Reference</a> — the hyperparameter tables hint at scaling patterns (GPT-2 to GPT-3)\n- Kaplan et al.: loss = power law of model size, data size, compute. Predictable.\n- Chinchilla (Hoffmann et al.): for fixed compute, train a smaller model on more tokens. Many models were undertrained.\n- This explains why LLaMA (smaller, more tokens) competed with GPT-3 (bigger, fewer tokens per parameter)\n- Don't understand the actual power-law formulas\n- Don't know how to use scaling laws for my own experiments\n\n## Open questions\n- [ ] What are the actual power-law formulas? What do the exponents mean?\n- [ ] How do you calculate the \"compute-optimal\" model/data ratio?\n- [ ] Does Chinchilla-optimal mean always smaller? Are there exceptions?\n- [ ] How do scaling laws change for MoE models vs dense?\n- [ ] Can I observe scaling law behavior even at my tiny nanoGPT scale?\n- [ ] What broke the Chinchilla consensus (if anything)?\n\n## Notes\n\n## Resources\n- Kaplan et al. 2020 — [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)\n- Hoffmann et al. 2022 — [Training Compute-Optimal Large Language Models (Chinchilla)](https://arxiv.org/abs/2203.15556)",
+  "openQuestions": [
+    {
+      "done": false,
+      "text": "What are the actual power-law formulas? What do the exponents mean?"
+    },
+    {
+      "done": false,
+      "text": "How do you calculate the \"compute-optimal\" model/data ratio?"
+    },
+    {
+      "done": false,
+      "text": "Does Chinchilla-optimal mean always smaller? Are there exceptions?"
+    },
+    {
+      "done": false,
+      "text": "How do scaling laws change for MoE models vs dense?"
+    },
+    {
+      "done": false,
+      "text": "Can I observe scaling law behavior even at my tiny nanoGPT scale?"
+    },
+    {
+      "done": false,
+      "text": "What broke the Chinchilla consensus (if anything)?"
+    }
+  ],
+  "learningOrder": 2
+}

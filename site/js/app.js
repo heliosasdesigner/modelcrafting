@@ -10,12 +10,163 @@ let DATA = null;
 let CURRENT_TOPIC = null;
 
 // ============================================================
+// Model Type Selector — Paradigm → Architecture taxonomy
+// ============================================================
+const MODEL_TAXONOMY = {
+  supervised: {
+    label: 'Supervised Learning',
+    architectures: [
+      { value: 'transformer', label: '⚡ Transformer (GPT)', active: true },
+      { value: 'diffusion',   label: '🌀 Diffusion Models',  active: false },
+      { value: 'cnn',         label: '🔲 CNN',               active: false },
+      { value: 'rnn',         label: '🔁 RNN / LSTM',        active: false },
+    ]
+  },
+  unsupervised: {
+    label: 'Unsupervised Learning',
+    architectures: [
+      { value: 'vae',         label: '🧬 VAE',               active: false },
+      { value: 'gan',         label: '🎭 GAN',               active: false },
+      { value: 'autoencoder', label: '📦 Autoencoder',       active: false },
+      { value: 'clustering',  label: '🔘 Clustering',        active: false },
+    ]
+  },
+  reinforcement: {
+    label: 'Reinforcement Learning',
+    architectures: [
+      { value: 'dqn',         label: '🎮 DQN',               active: false },
+      { value: 'ppo',         label: '🏋️ PPO / A3C',         active: false },
+      { value: 'mcts',        label: '🌲 MCTS / AlphaGo',    active: false },
+    ]
+  }
+};
+
+// Placeholder outlines for architectures that don't have content yet
+const ARCHITECTURE_OUTLINES = {
+  diffusion: {
+    title: '🌀 Diffusion Models',
+    sections: [
+      { icon: '📐', label: 'Forward Process', items: ['Noise Schedule', 'Gaussian Transitions', 'Variance Preserving'] },
+      { icon: '🔄', label: 'Reverse Process', items: ['Denoising Network', 'Score Matching', 'Langevin Dynamics'] },
+      { icon: '🏗️', label: 'Architecture', items: ['U-Net Backbone', 'Time Embeddings', 'Cross-Attention Conditioning'] },
+      { icon: '🎨', label: 'Applications', items: ['Image Generation', 'Inpainting', 'Text-to-Image'] },
+    ]
+  },
+  cnn: {
+    title: '🔲 CNN',
+    sections: [
+      { icon: '🧱', label: 'Fundamentals', items: ['Convolution Operation', 'Pooling Layers', 'Stride & Padding'] },
+      { icon: '📊', label: 'Classic Architectures', items: ['LeNet', 'AlexNet', 'VGG', 'ResNet'] },
+      { icon: '🔬', label: 'Modern Techniques', items: ['Batch Normalization', 'Depthwise Separable Conv', 'Feature Pyramid Networks'] },
+    ]
+  },
+  rnn: {
+    title: '🔁 RNN / LSTM',
+    sections: [
+      { icon: '🔗', label: 'Sequence Modeling', items: ['Vanilla RNN', 'Backprop Through Time', 'Vanishing Gradients'] },
+      { icon: '🚪', label: 'Gated Architectures', items: ['LSTM Cell', 'GRU Cell', 'Peephole Connections'] },
+      { icon: '↔️', label: 'Advanced', items: ['Bidirectional RNN', 'Seq2Seq', 'Attention (Bahdanau)'] },
+    ]
+  },
+  vae: {
+    title: '🧬 VAE',
+    sections: [
+      { icon: '📦', label: 'Foundations', items: ['Latent Space', 'Encoder Network', 'Decoder Network'] },
+      { icon: '📐', label: 'Theory', items: ['ELBO', 'KL Divergence', 'Reparameterization Trick'] },
+      { icon: '🎨', label: 'Variants', items: ['β-VAE', 'VQ-VAE', 'Conditional VAE'] },
+    ]
+  },
+  gan: {
+    title: '🎭 GAN',
+    sections: [
+      { icon: '⚔️', label: 'Core Concepts', items: ['Generator', 'Discriminator', 'Minimax Game'] },
+      { icon: '📈', label: 'Training', items: ['Mode Collapse', 'Wasserstein Loss', 'Spectral Normalization'] },
+      { icon: '🏗️', label: 'Architectures', items: ['DCGAN', 'StyleGAN', 'CycleGAN'] },
+    ]
+  },
+  autoencoder: {
+    title: '📦 Autoencoder',
+    sections: [
+      { icon: '🔻', label: 'Basics', items: ['Encoder', 'Bottleneck', 'Decoder'] },
+      { icon: '🧩', label: 'Variants', items: ['Sparse AE', 'Denoising AE', 'Contractive AE'] },
+      { icon: '🎯', label: 'Applications', items: ['Dimensionality Reduction', 'Anomaly Detection', 'Feature Learning'] },
+    ]
+  },
+  clustering: {
+    title: '🔘 Clustering',
+    sections: [
+      { icon: '📍', label: 'Partitioning', items: ['K-Means', 'K-Medoids', 'Mini-Batch K-Means'] },
+      { icon: '🌳', label: 'Hierarchical', items: ['Agglomerative', 'Divisive', 'Dendrograms'] },
+      { icon: '📊', label: 'Density-Based', items: ['DBSCAN', 'OPTICS', 'Mean Shift'] },
+    ]
+  },
+  dqn: {
+    title: '🎮 DQN',
+    sections: [
+      { icon: '🧠', label: 'Foundations', items: ['Q-Learning', 'Bellman Equation', 'Temporal Difference'] },
+      { icon: '🎯', label: 'Deep Q-Networks', items: ['Experience Replay', 'Target Network', 'Double DQN'] },
+      { icon: '🚀', label: 'Extensions', items: ['Dueling DQN', 'Prioritized Replay', 'Rainbow'] },
+    ]
+  },
+  ppo: {
+    title: '🏋️ PPO / A3C',
+    sections: [
+      { icon: '📜', label: 'Policy Gradient', items: ['REINFORCE', 'Advantage Function', 'Baseline'] },
+      { icon: '✂️', label: 'PPO', items: ['Clipped Objective', 'GAE', 'Mini-Batch Updates'] },
+      { icon: '🔀', label: 'Actor-Critic', items: ['A2C', 'A3C (Async)', 'SAC'] },
+    ]
+  },
+  mcts: {
+    title: '🌲 MCTS / AlphaGo',
+    sections: [
+      { icon: '🌲', label: 'Tree Search', items: ['Selection', 'Expansion', 'Simulation', 'Backpropagation'] },
+      { icon: '🧠', label: 'Neural MCTS', items: ['Policy Network', 'Value Network', 'Self-Play'] },
+      { icon: '🏆', label: 'Applications', items: ['AlphaGo', 'AlphaZero', 'MuZero'] },
+    ]
+  },
+};
+
+let CURRENT_PARADIGM = 'supervised';
+let CURRENT_ARCHITECTURE = 'transformer';
+
+function initModelTypeSelector() {
+  populateArchitectureDropdown(CURRENT_PARADIGM);
+}
+
+function populateArchitectureDropdown(paradigm) {
+  const sel = document.getElementById('mts-architecture');
+  if (!sel) return;
+  const archs = MODEL_TAXONOMY[paradigm]?.architectures || [];
+  sel.innerHTML = archs.map(a =>
+    `<option value="${a.value}" ${a.value === CURRENT_ARCHITECTURE ? 'selected' : ''}>${a.label}</option>`
+  ).join('');
+  // If current architecture isn't in this paradigm, select the first one
+  if (!archs.find(a => a.value === CURRENT_ARCHITECTURE)) {
+    CURRENT_ARCHITECTURE = archs[0]?.value || null;
+    if (CURRENT_ARCHITECTURE) sel.value = CURRENT_ARCHITECTURE;
+  }
+}
+
+function onParadigmChange(paradigm) {
+  CURRENT_PARADIGM = paradigm;
+  CURRENT_ARCHITECTURE = null;
+  populateArchitectureDropdown(paradigm);
+  rebuildSidebar();
+}
+
+function onArchitectureChange(arch) {
+  CURRENT_ARCHITECTURE = arch;
+  rebuildSidebar();
+}
+
+// ============================================================
 // Bootstrap
 // ============================================================
 document.addEventListener('DOMContentLoaded', async () => {
   try {
     const resp = await fetch('content/topics.json');
     DATA = await resp.json();
+    initModelTypeSelector();
     initSidebar();
     initSearch();
     initMobileMenu();
@@ -505,9 +656,23 @@ const STAGE_MAP = [
 const REFERENCE_NOTES = [16, 17, 18];
 
 function initSidebar() {
-  const nav = document.getElementById('sidebar-nav');
-  let html = '';
+  rebuildSidebar();
+}
 
+function rebuildSidebar() {
+  const nav = document.getElementById('sidebar-nav');
+  if (!nav || !DATA) return;
+
+  // If we're on the active Transformer architecture, show the real content
+  if (CURRENT_PARADIGM === 'supervised' && CURRENT_ARCHITECTURE === 'transformer') {
+    renderTransformerSidebar(nav);
+  } else {
+    renderPlaceholderSidebar(nav);
+  }
+}
+
+function renderTransformerSidebar(nav) {
+  let html = '';
   const coreTopics = DATA.topics.filter(t => t.tier === 'core').sort((a, b) => a.noteNumber - b.noteNumber);
 
   // Model Evolution stages
@@ -578,6 +743,44 @@ function initSidebar() {
   document.getElementById('progress-summary').innerHTML = `
     <div class="progress-label">${implemented} / ${DATA.totalTopics} topics implemented (${pct}%)</div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+  `;
+}
+
+function renderPlaceholderSidebar(nav) {
+  const outline = ARCHITECTURE_OUTLINES[CURRENT_ARCHITECTURE];
+  if (!outline) {
+    nav.innerHTML = '<div style="padding: 20px 16px; color: var(--text-muted); font-size: 0.85rem;">Select an architecture to explore.</div>';
+    document.getElementById('progress-summary').innerHTML = '';
+    return;
+  }
+
+  let html = '';
+  html += `<div style="padding: 12px 16px 8px;">
+    <div style="font-size: 0.95rem; font-weight: 700; margin-bottom: 4px;">${outline.title}</div>
+    <div style="display: inline-block; padding: 2px 8px; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--accent-amber); color: #000; border-radius: 4px; font-weight: 600;">Planned</div>
+  </div>`;
+
+  for (const section of outline.sections) {
+    html += `<div class="nav-section">
+      <div class="nav-section-header" onclick="toggleNavSection(this)">
+        <span class="chevron">▼</span> ${section.icon} ${section.label}
+      </div>
+      <div class="nav-items">`;
+    for (const item of section.items) {
+      html += `<div class="nav-item" style="opacity: 0.5; cursor: default;">
+        <span class="depth-dot name-only"></span>${item}
+      </div>`;
+    }
+    html += '</div></div>';
+  }
+
+  nav.innerHTML = html;
+
+  // Progress for placeholder
+  const total = outline.sections.reduce((sum, s) => sum + s.items.length, 0);
+  document.getElementById('progress-summary').innerHTML = `
+    <div class="progress-label">0 / ${total} topics implemented (0%)</div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div>
   `;
 }
 

@@ -56,7 +56,8 @@ coverage.xml
 .pyre/
 
 # VS Code
-.vscode/
+**/.vscode/*
+!/.vscode/launch.json
 
 # PyCharm
 .idea/

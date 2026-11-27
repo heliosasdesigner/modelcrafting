@@ -38,9 +38,15 @@ The project follows a progressive learning path:
 
 ### Running the Streamlit App
 
+Open the project root in VS Code. Use **Python: Select Interpreter** to select
+the environment where you installed the dependencies. In **Run and Debug**,
+select **NanoGPT (Streamlit)** and press **F5**. The app opens at
+http://127.0.0.1:8501/. Press **Shift+F5** in VS Code to stop it.
+
+To start the same app from a terminal in the project root, run
+
 ```bash
-cd nanogpt
-streamlit run main.py
+python -m streamlit run nanogpt/main.py --server.address=127.0.0.1 --server.port=8501
 ```
 
 ## 📚 Implementation Details

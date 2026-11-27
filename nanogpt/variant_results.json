@@ -1,0 +1,808 @@
+{
+ "key": {
+  "settings": {
+   "n_embd": 32,
+   "block_size": 8,
+   "batch_size": 32,
+   "max_iters": 5000,
+   "eval_interval": 500,
+   "eval_iters": 200,
+   "learning_rate": 0.0001
+  },
+  "variants": [
+   [
+    "4 heads · 1 attention · 1 feed-forward",
+    {
+     "n_head": 4,
+     "n_attn": 1,
+     "n_ffwd": 1
+    }
+   ],
+   [
+    "8 heads · 1 attention · 1 feed-forward",
+    {
+     "n_head": 8,
+     "n_attn": 1,
+     "n_ffwd": 1
+    }
+   ],
+   [
+    "4 heads · 2 attention · 1 feed-forward",
+    {
+     "n_head": 4,
+     "n_attn": 2,
+     "n_ffwd": 1
+    }
+   ],
+   [
+    "4 heads · 1 attention · 4 feed-forward",
+    {
+     "n_head": 4,
+     "n_attn": 1,
+     "n_ffwd": 4
+    }
+   ],
+   [
+    "4 heads · 1 attention · 1 feed-forward · skip",
+    {
+     "n_head": 4,
+     "n_attn": 1,
+     "n_ffwd": 1,
+     "residual": true
+    }
+   ],
+   [
+    "4 heads · 2 attention · 1 feed-forward · skip",
+    {
+     "n_head": 4,
+     "n_attn": 2,
+     "n_ffwd": 1,
+     "residual": true
+    }
+   ],
+   [
+    "4 heads · 1 attention · 4 feed-forward · skip",
+    {
+     "n_head": 4,
+     "n_attn": 1,
+     "n_ffwd": 4,
+     "residual": true
+    }
+   ],
+   [
+    "4 heads · 1 attention · 1 feed-forward · skip · LayerNorm",
+    {
+     "n_head": 4,
+     "n_attn": 1,
+     "n_ffwd": 1,
+     "residual": true,
+     "norm": true
+    }
+   ],
+   [
+    "4 heads · 2 attention · 1 feed-forward · skip · LayerNorm",
+    {
+     "n_head": 4,
+     "n_attn": 2,
+     "n_ffwd": 1,
+     "residual": true,
+     "norm": true
+    }
+   ],
+   [
+    "4 heads · 1 attention · 4 feed-forward · skip · LayerNorm",
+    {
+     "n_head": 4,
+     "n_attn": 1,
+     "n_ffwd": 4,
+     "residual": true,
+     "norm": true
+    }
+   ]
+  ]
+ },
+ "trained_on": "2026-11-26 17:05",
+ "torch": "2.1.2",
+ "device": "cpu",
+ "results": [
+  {
+   "name": "4 heads · 1 attention · 1 feed-forward",
+   "change_en": "baseline: the model of the section above",
+   "change_zh": "基線：上一節的模型",
+   "n_head": 4,
+   "n_attn": 1,
+   "n_ffwd": 1,
+   "head_size": 8,
+   "params": 8609,
+   "records": [
+    {
+     "step": 0,
+     "train_loss": 4.2021708488464355,
+     "val_loss": 4.20191764831543
+    },
+    {
+     "step": 500,
+     "train_loss": 3.3167483806610107,
+     "val_loss": 3.3335812091827393
+    },
+    {
+     "step": 1000,
+     "train_loss": 3.157482862472534,
+     "val_loss": 3.1918115615844727
+    },
+    {
+     "step": 1500,
+     "train_loss": 3.059987783432007,
+     "val_loss": 3.0909299850463867
+    },
+    {
+     "step": 2000,
+     "train_loss": 2.9579994678497314,
+     "val_loss": 2.974566698074341
+    },
+    {
+     "step": 2500,
+     "train_loss": 2.8753573894500732,
+     "val_loss": 2.882340431213379
+    },
+    {
+     "step": 3000,
+     "train_loss": 2.8043503761291504,
+     "val_loss": 2.819279193878174
+    },
+    {
+     "step": 3500,
+     "train_loss": 2.7553036212921143,
+     "val_loss": 2.759624719619751
+    },
+    {
+     "step": 4000,
+     "train_loss": 2.7074408531188965,
+     "val_loss": 2.7197649478912354
+    },
+    {
+     "step": 4500,
+     "train_loss": 2.688352108001709,
+     "val_loss": 2.6994316577911377
+    },
+    {
+     "step": 4999,
+     "train_loss": 2.652005672454834,
+     "val_loss": 2.6742501258850098
+    }
+   ],
+   "seconds": 26.469990015029907,
+   "sample": "\nSo:\nMSESutsw a epmtamde,\n\nT ashesadsotdh wltuagrann\nFcDy'r sry nd amath adsodoire mmaw tohi S:\nAforr L:. Ia\nAp\n\nAEORITH:\n\n\n\n\nI HPUE\nFn mise yig ence chydp oE desh:\n\nWe RMLwe, owuguw there chiman sithh"
+  },
+  {
+   "name": "8 heads · 1 attention · 1 feed-forward",
+   "change_en": "more heads, each half as wide",
+   "change_zh": "head 多一倍，每個窄一半",
+   "n_head": 8,
+   "n_attn": 1,
+   "n_ffwd": 1,
+   "head_size": 4,
+   "params": 8609,
+   "records": [
+    {
+     "step": 0,
+     "train_loss": 4.201348781585693,
+     "val_loss": 4.203258514404297
+    },
+    {
+     "step": 500,
+     "train_loss": 3.2907869815826416,
+     "val_loss": 3.317077875137329
+    },
+    {
+     "step": 1000,
+     "train_loss": 3.128803014755249,
+     "val_loss": 3.1719796657562256
+    },
+    {
+     "step": 1500,
+     "train_loss": 3.0149102210998535,
+     "val_loss": 3.048832893371582
+    },
+    {
+     "step": 2000,
+     "train_loss": 2.933561325073242,
+     "val_loss": 2.9507532119750977
+    },
+    {
+     "step": 2500,
+     "train_loss": 2.8569610118865967,
+     "val_loss": 2.878843307495117
+    },
+    {
+     "step": 3000,
+     "train_loss": 2.8076303005218506,
+     "val_loss": 2.820539951324463
+    },
+    {
+     "step": 3500,
+     "train_loss": 2.765955924987793,
+     "val_loss": 2.7794570922851562
+    },
+    {
+     "step": 4000,
+     "train_loss": 2.733278512954712,
+     "val_loss": 2.7469658851623535
+    },
+    {
+     "step": 4500,
+     "train_loss": 2.6932218074798584,
+     "val_loss": 2.7217986583709717
+    },
+    {
+     "step": 4999,
+     "train_loss": 2.6765012741088867,
+     "val_loss": 2.676607370376587
+    }
+   ],
+   "seconds": 24.768516778945923,
+   "sample": "\nAcef ohisad thinurerhad lrin\nT thenyor gero inEy slo, th,\njren weusir syoutat to, hathesnaopelpa ucil wi ngor wand,\nAhache l'so wart geat iton lus yedtroar r,\nthe, hiragideis, f atel ythul olovly ilat"
+  },
+  {
+   "name": "4 heads · 2 attention · 1 feed-forward",
+   "change_en": "a second attention layer reads the first one's result",
+   "change_zh": "多一層 attention，讀第一層的結果",
+   "n_head": 4,
+   "n_attn": 2,
+   "n_ffwd": 1,
+   "head_size": 8,
+   "params": 11681,
+   "records": [
+    {
+     "step": 0,
+     "train_loss": 4.197437286376953,
+     "val_loss": 4.1962480545043945
+    },
+    {
+     "step": 500,
+     "train_loss": 3.3163976669311523,
+     "val_loss": 3.3472647666931152
+    },
+    {
+     "step": 1000,
+     "train_loss": 3.276477575302124,
+     "val_loss": 3.3109934329986572
+    },
+    {
+     "step": 1500,
+     "train_loss": 3.2235631942749023,
+     "val_loss": 3.259079694747925
+    },
+    {
+     "step": 2000,
+     "train_loss": 3.1639292240142822,
+     "val_loss": 3.1838338375091553
+    },
+    {
+     "step": 2500,
+     "train_loss": 3.1029627323150635,
+     "val_loss": 3.113044500350952
+    },
+    {
+     "step": 3000,
+     "train_loss": 3.0363423824310303,
+     "val_loss": 3.050910711288452
+    },
+    {
+     "step": 3500,
+     "train_loss": 2.973956823348999,
+     "val_loss": 2.9741039276123047
+    },
+    {
+     "step": 4000,
+     "train_loss": 2.920933723449707,
+     "val_loss": 2.9230523109436035
+    },
+    {
+     "step": 4500,
+     "train_loss": 2.8722167015075684,
+     "val_loss": 2.890782356262207
+    },
+    {
+     "step": 4999,
+     "train_loss": 2.8510642051696777,
+     "val_loss": 2.8429837226867676
+    }
+   ],
+   "seconds": 38.710628032684326,
+   "sample": "\nhIeqL\nKsonlenus tan?e,t eo meh\nNRIGLghSAStta, vol syoor tthy cceeyetfeacire\nYr H,rto\nCRHav LYR'tnhon eaohla'tvstft , anrodsakt fiy comyisuhrht  wes uonrth italoma'ut -ty nr vaveh\nIn?h'ed un n esptus c"
+  },
+  {
+   "name": "4 heads · 1 attention · 4 feed-forward",
+   "change_en": "the same attention, four feed-forward layers",
+   "change_zh": "attention 不變，feed-forward 加到四層",
+   "n_head": 4,
+   "n_attn": 1,
+   "n_ffwd": 4,
+   "head_size": 8,
+   "params": 11777,
+   "records": [
+    {
+     "step": 0,
+     "train_loss": 4.183755874633789,
+     "val_loss": 4.183211803436279
+    },
+    {
+     "step": 500,
+     "train_loss": 3.26694393157959,
+     "val_loss": 3.2987852096557617
+    },
+    {
+     "step": 1000,
+     "train_loss": 3.2150392532348633,
+     "val_loss": 3.2433202266693115
+    },
+    {
+     "step": 1500,
+     "train_loss": 3.1530449390411377,
+     "val_loss": 3.190622568130493
+    },
+    {
+     "step": 2000,
+     "train_loss": 3.0855798721313477,
+     "val_loss": 3.1006972789764404
+    },
+    {
+     "step": 2500,
+     "train_loss": 3.0155041217803955,
+     "val_loss": 3.025242805480957
+    },
+    {
+     "step": 3000,
+     "train_loss": 2.944272518157959,
+     "val_loss": 2.967103958129883
+    },
+    {
+     "step": 3500,
+     "train_loss": 2.889254570007324,
+     "val_loss": 2.8890905380249023
+    },
+    {
+     "step": 4000,
+     "train_loss": 2.8135156631469727,
+     "val_loss": 2.826188564300537
+    },
+    {
+     "step": 4500,
+     "train_loss": 2.774843692779541,
+     "val_loss": 2.7907674312591553
+    },
+    {
+     "step": 4999,
+     "train_loss": 2.742777109146118,
+     "val_loss": 2.7596662044525146
+    }
+   ],
+   "seconds": 24.886773824691772,
+   "sample": "\nTH\nDMU MI\nscos N\nY,s' Igt. Sushasmoetar g sellhave s fts,! Oikrs udh-sos hrirmk sy wirentis, we fe mhhs won ea athtyant\nGrlerrt\nFRht t fim?.Euk I \nYidseg, arrirt bh uwe,;gy asisd wut ime tot,e pe oasu"
+  },
+  {
+   "name": "4 heads · 1 attention · 1 feed-forward · skip",
+   "change_en": "the baseline with skip connections",
+   "change_zh": "基線加上 skip connection",
+   "n_head": 4,
+   "n_attn": 1,
+   "n_ffwd": 1,
+   "residual": true,
+   "head_size": 8,
+   "params": 8609,
+   "records": [
+    {
+     "step": 0,
+     "train_loss": 4.8411359786987305,
+     "val_loss": 4.866006374359131
+    },
+    {
+     "step": 500,
+     "train_loss": 3.498147964477539,
+     "val_loss": 3.540048599243164
+    },
+    {
+     "step": 1000,
+     "train_loss": 3.1155154705047607,
+     "val_loss": 3.1778316497802734
+    },
+    {
+     "step": 1500,
+     "train_loss": 2.980470895767212,
+     "val_loss": 3.0259218215942383
+    },
+    {
+     "step": 2000,
+     "train_loss": 2.892045497894287,
+     "val_loss": 2.921377658843994
+    },
+    {
+     "step": 2500,
+     "train_loss": 2.808504343032837,
+     "val_loss": 2.834439754486084
+    },
+    {
+     "step": 3000,
+     "train_loss": 2.747955322265625,
+     "val_loss": 2.7819550037384033
+    },
+    {
+     "step": 3500,
+     "train_loss": 2.700479030609131,
+     "val_loss": 2.719681739807129
+    },
+    {
+     "step": 4000,
+     "train_loss": 2.64543080329895,
+     "val_loss": 2.6754441261291504
+    },
+    {
+     "step": 4500,
+     "train_loss": 2.622406005859375,
+     "val_loss": 2.6504509449005127
+    },
+    {
+     "step": 4999,
+     "train_loss": 2.587106943130493,
+     "val_loss": 2.6242787837982178
+    }
+   ],
+   "seconds": 25.729503870010376,
+   "sample": "\nS::\nMth\nALse a bemtatde,\n\nT ke\nSst somel wlthardl ns coy'r sry no thath ads couren may tout fore orr m:.VIa\nApept:\nThed:\nSothe iero dn mise yeg bece chydpf Eedesh:\nvey heswe, hanguwe bere chin th Nay "
+  },
+  {
+   "name": "4 heads · 2 attention · 1 feed-forward · skip",
+   "change_en": "two attention layers with skip connections",
+   "change_zh": "兩層 attention 加上 skip connection",
+   "n_head": 4,
+   "n_attn": 2,
+   "n_ffwd": 1,
+   "residual": true,
+   "head_size": 8,
+   "params": 11681,
+   "records": [
+    {
+     "step": 0,
+     "train_loss": 4.508904457092285,
+     "val_loss": 4.50736665725708
+    },
+    {
+     "step": 500,
+     "train_loss": 3.2786672115325928,
+     "val_loss": 3.3114278316497803
+    },
+    {
+     "step": 1000,
+     "train_loss": 3.030632972717285,
+     "val_loss": 3.0764474868774414
+    },
+    {
+     "step": 1500,
+     "train_loss": 2.894564628601074,
+     "val_loss": 2.938662052154541
+    },
+    {
+     "step": 2000,
+     "train_loss": 2.8115792274475098,
+     "val_loss": 2.840573787689209
+    },
+    {
+     "step": 2500,
+     "train_loss": 2.738084077835083,
+     "val_loss": 2.7574431896209717
+    },
+    {
+     "step": 3000,
+     "train_loss": 2.6915438175201416,
+     "val_loss": 2.7104382514953613
+    },
+    {
+     "step": 3500,
+     "train_loss": 2.640782356262207,
+     "val_loss": 2.6539905071258545
+    },
+    {
+     "step": 4000,
+     "train_loss": 2.604524612426758,
+     "val_loss": 2.6151435375213623
+    },
+    {
+     "step": 4500,
+     "train_loss": 2.5633134841918945,
+     "val_loss": 2.5999562740325928
+    },
+    {
+     "step": 4999,
+     "train_loss": 2.5511748790740967,
+     "val_loss": 2.5532495975494385
+    }
+   ],
+   "seconds": 37.85407733917236,
+   "sample": "\nhend than, sous thas,\ntee amet\nNRpo-uhyost an velisy he sthe cceeyomise tie\nYr Hertov keavirs 'thin seangle'tvetf p, anre sak; qiy comy Euh fon wes re sth itxe\nJ\nDFxh-ARGno vave ben?\n'ed an noespes\n\nc"
+  },
+  {
+   "name": "4 heads · 1 attention · 4 feed-forward · skip",
+   "change_en": "four feed-forward layers with skip connections",
+   "change_zh": "四層 feed-forward 加上 skip connection",
+   "n_head": 4,
+   "n_attn": 1,
+   "n_ffwd": 4,
+   "residual": true,
+   "head_size": 8,
+   "params": 11777,
+   "records": [
+    {
+     "step": 0,
+     "train_loss": 5.505173206329346,
+     "val_loss": 5.523952007293701
+    },
+    {
+     "step": 500,
+     "train_loss": 3.305020809173584,
+     "val_loss": 3.347867488861084
+    },
+    {
+     "step": 1000,
+     "train_loss": 3.040524959564209,
+     "val_loss": 3.08969783782959
+    },
+    {
+     "step": 1500,
+     "train_loss": 2.8877294063568115,
+     "val_loss": 2.9342968463897705
+    },
+    {
+     "step": 2000,
+     "train_loss": 2.807696580886841,
+     "val_loss": 2.8338255882263184
+    },
+    {
+     "step": 2500,
+     "train_loss": 2.715188503265381,
+     "val_loss": 2.7322893142700195
+    },
+    {
+     "step": 3000,
+     "train_loss": 2.6422839164733887,
+     "val_loss": 2.6792144775390625
+    },
+    {
+     "step": 3500,
+     "train_loss": 2.6195456981658936,
+     "val_loss": 2.617860794067383
+    },
+    {
+     "step": 4000,
+     "train_loss": 2.5589704513549805,
+     "val_loss": 2.576997756958008
+    },
+    {
+     "step": 4500,
+     "train_loss": 2.5312182903289795,
+     "val_loss": 2.5566225051879883
+    },
+    {
+     "step": 4999,
+     "train_loss": 2.5140480995178223,
+     "val_loss": 2.5373446941375732
+    }
+   ],
+   "seconds": 27.13199806213379,
+   "sample": "\nThen'r st se sis\nY, mbegat anshandowiar g selldave, ththy thiars termyof huramk sthof?\nAThs, we hinches won ea athtsant breerrt\nFRht t fim?.\n\n\nHe \nYinse isard?\nt be ure, gy asisorant is D-ot, dee o pe"
+  },
+  {
+   "name": "4 heads · 1 attention · 1 feed-forward · skip · LayerNorm",
+   "change_en": "the baseline with skip connections and LayerNorm",
+   "change_zh": "基線加上 skip connection 和 LayerNorm",
+   "n_head": 4,
+   "n_attn": 1,
+   "n_ffwd": 1,
+   "residual": true,
+   "norm": true,
+   "head_size": 8,
+   "params": 8801,
+   "records": [
+    {
+     "step": 0,
+     "train_loss": 4.423340320587158,
+     "val_loss": 4.4414215087890625
+    },
+    {
+     "step": 500,
+     "train_loss": 3.519676923751831,
+     "val_loss": 3.554492712020874
+    },
+    {
+     "step": 1000,
+     "train_loss": 3.1779661178588867,
+     "val_loss": 3.2326090335845947
+    },
+    {
+     "step": 1500,
+     "train_loss": 3.053623676300049,
+     "val_loss": 3.0992181301116943
+    },
+    {
+     "step": 2000,
+     "train_loss": 2.9502604007720947,
+     "val_loss": 2.9846205711364746
+    },
+    {
+     "step": 2500,
+     "train_loss": 2.8565468788146973,
+     "val_loss": 2.882800817489624
+    },
+    {
+     "step": 3000,
+     "train_loss": 2.7808849811553955,
+     "val_loss": 2.812042474746704
+    },
+    {
+     "step": 3500,
+     "train_loss": 2.721370220184326,
+     "val_loss": 2.7383718490600586
+    },
+    {
+     "step": 4000,
+     "train_loss": 2.658750057220459,
+     "val_loss": 2.6833648681640625
+    },
+    {
+     "step": 4500,
+     "train_loss": 2.6306798458099365,
+     "val_loss": 2.6512374877929688
+    },
+    {
+     "step": 4999,
+     "train_loss": 2.588089942932129,
+     "val_loss": 2.6189393997192383
+    }
+   ],
+   "seconds": 31.896945238113403,
+   "sample": "\nSI:\nMth\nALsS a bemtatde,\n\nT ke\nSst somel wltharol ns cay hesry nd amath ad thouren may toud S:\nARorr m:.lond pear:\nThed slotho iero dn mise yeg bece chydpe Eedese:\nvey heswe, owisthe bere chin t sishe"
+  },
+  {
+   "name": "4 heads · 2 attention · 1 feed-forward · skip · LayerNorm",
+   "change_en": "two attention layers with skip connections and LayerNorm",
+   "change_zh": "兩層 attention 加上 skip connection 和 LayerNorm",
+   "n_head": 4,
+   "n_attn": 2,
+   "n_ffwd": 1,
+   "residual": true,
+   "norm": true,
+   "head_size": 8,
+   "params": 11937,
+   "records": [
+    {
+     "step": 0,
+     "train_loss": 4.324934482574463,
+     "val_loss": 4.318560600280762
+    },
+    {
+     "step": 500,
+     "train_loss": 3.3505699634552,
+     "val_loss": 3.3768036365509033
+    },
+    {
+     "step": 1000,
+     "train_loss": 3.1394166946411133,
+     "val_loss": 3.181872844696045
+    },
+    {
+     "step": 1500,
+     "train_loss": 2.9693961143493652,
+     "val_loss": 3.0099382400512695
+    },
+    {
+     "step": 2000,
+     "train_loss": 2.8438804149627686,
+     "val_loss": 2.8697829246520996
+    },
+    {
+     "step": 2500,
+     "train_loss": 2.7489545345306396,
+     "val_loss": 2.771728754043579
+    },
+    {
+     "step": 3000,
+     "train_loss": 2.6915175914764404,
+     "val_loss": 2.710902690887451
+    },
+    {
+     "step": 3500,
+     "train_loss": 2.632460832595825,
+     "val_loss": 2.6461944580078125
+    },
+    {
+     "step": 4000,
+     "train_loss": 2.5895395278930664,
+     "val_loss": 2.601377487182617
+    },
+    {
+     "step": 4500,
+     "train_loss": 2.54716157913208,
+     "val_loss": 2.5834178924560547
+    },
+    {
+     "step": 4999,
+     "train_loss": 2.5348827838897705,
+     "val_loss": 2.536687135696411
+    }
+   ],
+   "seconds": 66.20697283744812,
+   "sample": "\nheer thaong mus the?\nWthe amet\nThpo-Chyort an belisy he sthe cceeye featire\nYro wrtov ke virs yhand searile'tvetf p, arre sak; fiy I myis, rat y tan on.\nCovexl\nJ\nDFxh-ARGir vave ben?\n'coy th\n\n\nTpesOKc"
+  },
+  {
+   "name": "4 heads · 1 attention · 4 feed-forward · skip · LayerNorm",
+   "change_en": "four feed-forward layers with skip connections and LayerNorm",
+   "change_zh": "四層 feed-forward 加上 skip connection 和 LayerNorm",
+   "n_head": 4,
+   "n_attn": 1,
+   "n_ffwd": 4,
+   "residual": true,
+   "norm": true,
+   "head_size": 8,
+   "params": 12161,
+   "records": [
+    {
+     "step": 0,
+     "train_loss": 4.319911956787109,
+     "val_loss": 4.3276214599609375
+    },
+    {
+     "step": 500,
+     "train_loss": 3.316580295562744,
+     "val_loss": 3.351083278656006
+    },
+    {
+     "step": 1000,
+     "train_loss": 3.0745532512664795,
+     "val_loss": 3.1162726879119873
+    },
+    {
+     "step": 1500,
+     "train_loss": 2.8876616954803467,
+     "val_loss": 2.9251482486724854
+    },
+    {
+     "step": 2000,
+     "train_loss": 2.7868990898132324,
+     "val_loss": 2.807081937789917
+    },
+    {
+     "step": 2500,
+     "train_loss": 2.6966912746429443,
+     "val_loss": 2.7111220359802246
+    },
+    {
+     "step": 3000,
+     "train_loss": 2.6280694007873535,
+     "val_loss": 2.6569113731384277
+    },
+    {
+     "step": 3500,
+     "train_loss": 2.606545925140381,
+     "val_loss": 2.602191209793091
+    },
+    {
+     "step": 4000,
+     "train_loss": 2.5497848987579346,
+     "val_loss": 2.5632312297821045
+    },
+    {
+     "step": 4500,
+     "train_loss": 2.5254769325256348,
+     "val_loss": 2.5473601818084717
+    },
+    {
+     "step": 4999,
+     "train_loss": 2.5083515644073486,
+     "val_loss": 2.530751943588257
+    }
+   ],
+   "seconds": 47.83191704750061,
+   "sample": "\nThen'c st se sist mam I thandshandowiar g selldave s fth, thiars termyoy h irmk sthof?\nAThs, we hindhes won en athty norureerrt\nFSht t fim?\nSuke, \nYid.\nY, ard?\nY be ure, gy asisorant is D-ot, dee o pe"
+  }
+ ]
+}
